@@ -6,8 +6,7 @@ total graph tau(M_n(F_q)) for small n and q, together with numerical checks of
 two lemmas of paper I.
 
 Paper I: D. Dolžan, R. Škrekovski, *Domination versus covering in total graphs
-of finite rings*. Paper II: D. Dolžan, R. Škrekovski, *Covering 2x2 matrices
-over finite fields by translates of the singular matrices*.
+of finite rings*. Paper II: D. Dolžan, R. Škrekovski, *Covering matrix rings over finite fields by translates of the singular matrices*.
 
 | ring | result | method | folder | runtime | relation to the papers |
 |---|---|---|---|---|---|

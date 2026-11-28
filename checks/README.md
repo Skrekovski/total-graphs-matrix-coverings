@@ -1,7 +1,6 @@
 # Checks of statements of Paper II
 
-Paper II: D. Dolžan, R. Škrekovski, *Covering 2×2 matrices over finite fields by
-translates of the singular matrices* (manuscript in preparation).
+Paper II: D. Dolžan, R. Škrekovski, *Covering matrix rings over finite fields by translates of the singular matrices* (manuscript in preparation).
 
 Paper II proves κ(M₂(F_q)) ≥ 2q − q/p for q = p^h, so κ(M₂(F_p)) = 2p − 1 for every
 prime p. Its proof is computer-free. The scripts in this folder are numerical

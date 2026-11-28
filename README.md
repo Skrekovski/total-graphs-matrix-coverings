@@ -4,7 +4,7 @@ This repository holds supplementary material for two manuscripts by D. Dolžan a
 (both in preparation):
 
 * **Paper I:** *Domination versus covering in total graphs of finite rings*.
-* **Paper II:** *Covering 2×2 matrices over finite fields by translates of the singular matrices*.
+* **Paper II:** *Covering matrix rings over finite fields by translates of the singular matrices*.
 
 The manuscripts themselves are not included. Statement numbers such as "Paper II, Thm 1.2"
 refer to the current versions of the manuscripts.

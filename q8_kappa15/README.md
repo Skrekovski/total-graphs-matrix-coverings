@@ -10,8 +10,7 @@ that cover M₂(F_q), and τ(R) is the total graph of the ring R. This confirms 
 κ(M₂(F_q)) ≥ 2q − q/p of the companion paper [DS2] (which gives only 12 for q = 8) and not
 covered by its treatment of q ≤ 5.
 
-**Which paper statement it supports.** It complements [DS2] (Covering 2×2 matrices over finite
-fields by translates of the singular matrices) and [DS1, Theorem 1.1, Proposition 3.1]
+**Which paper statement it supports.** It complements [DS2] (Covering matrix rings over finite fields by translates of the singular matrices) and [DS1, Theorem 1.1, Proposition 3.1]
 (Domination versus covering in total graphs of finite rings): in characteristic two γ = κ, and the
 canonical set D₀ gives γ_t ≤ 15. It is not used in the proofs of either paper.
 
@@ -80,5 +79,4 @@ Software used for the logs: Python 3.14.2, python-sat 1.9.dev25 (CaDiCaL 1.5.3).
 
 - [DS1] D. Dolžan, R. Škrekovski, Domination versus covering in total graphs of finite rings,
   manuscript (2026).
-- [DS2] D. Dolžan, R. Škrekovski, Covering 2×2 matrices over finite fields by translates of the
-  singular matrices, manuscript (2026).
+- [DS2] D. Dolžan, R. Škrekovski, Covering matrix rings over finite fields by translates of the singular matrices, manuscript (2026).

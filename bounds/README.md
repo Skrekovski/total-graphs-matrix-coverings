@@ -1,7 +1,7 @@
 # Further bounds and generalisations (not in the papers)
 
 Supplementary notes to [DS1] (Domination versus covering in total graphs of finite rings) and
-[DS2] (Covering 2×2 matrices over finite fields by translates of the singular matrices).
+[DS2] (Covering matrix rings over finite fields by translates of the singular matrices).
 κ(M_n(F_q)) denotes the least number of translates of the singular matrices covering M_n(F_q);
 the conjecture is κ(M_n(F_q)) = n(q−1)+1. None of the results here is used in the papers.
 
@@ -93,5 +93,4 @@ with the stored logs. Not re-run (long): `bad_J_prime.py 5 8`, `bad_search 7 12`
 
 - [DS1] D. Dolžan, R. Škrekovski, Domination versus covering in total graphs of finite rings,
   manuscript (2026).
-- [DS2] D. Dolžan, R. Škrekovski, Covering 2×2 matrices over finite fields by translates of the
-  singular matrices, manuscript (2026).
+- [DS2] D. Dolžan, R. Škrekovski, Covering matrix rings over finite fields by translates of the singular matrices, manuscript (2026).

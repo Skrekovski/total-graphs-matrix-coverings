@@ -8,7 +8,7 @@ singular matrices that cover M₂(F_q). Then
 The upper bound comes from the canonical covering {0} ∪ {xE₁ⱼ}. The equalities for γ and γ_t follow from
 D. Dolžan, R. Škrekovski, *Domination versus covering in total graphs of finite rings*, Thm. 1.1(b) and Prop. 3.1:
 for odd q, γ(τ(M₂(F_q))) = min{κ, 2q−2} and κ ≤ γ_t ≤ 2q−1.
-The companion paper *Covering 2×2 matrices over finite fields by translates of the singular matrices*
+The companion paper *Covering matrix rings over finite fields by translates of the singular matrices*
 (Thm. 1.2, Thm. 5.6) gives only κ(M₂(F₉)) ≥ 15. Its concluding remarks say that q = 9 needs an argument
 across several planes. This folder supplies that argument, for q = 9 only.
 
