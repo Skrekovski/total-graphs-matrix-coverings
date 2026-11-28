@@ -35,6 +35,32 @@ Each folder has a README. It gives the exact statement, the files that certify e
 the reproduction commands, the expected output and the runtimes. The mathematical notes are in
 `note/` or `notes/` as LaTeX source and compiled PDF.
 
+## Material by paper
+
+### Paper I: *Domination versus covering in total graphs of finite rings*
+
+Independent checks only; the proofs in Paper I do not depend on them.
+
+| Statement in Paper I | Files |
+|---|---|
+| Thm 1.1(a),(c) and the table at the end of Section 4: γ, κ, γ_t of τ(M₂(F_q)), q ≤ 5 | `small_rings/M2_small_q/m2_parameters.py`, `run_domsearch_n2.sh`, `logs/` |
+| Example 3.6: two commutative rings of order 9 | `small_rings/M2_small_q/small_commutative_rings.py` |
+| Lemma 5.1 (coincidence) and Lemma 5.2 (restricted sum) | `small_rings/paper1_lemma_checks/check_pair_lemma.py`, `check_sum_lemma.py`, `check_sum_n2.py`, `run_all.sh` |
+| Thm 1.2 (γ = κ for n ≥ 3), instance M₃(F₃): γ = κ = 7 | `small_rings/M3_F3/` (`program_A/`, `program_B/`, `domination_check/`) |
+| γ(τ(M₂(F₈))) = 15 and, with Thm 1.1(b), γ(τ(M₂(F₉))) = 16 | `q8_kappa15/note/kappa_M2_F8.pdf`, `q9_kappa17/note/q9_kappa17.pdf` |
+
+### Paper II: *Covering matrix rings over finite fields by translates of the singular matrices*
+
+| Statement in Paper II | Files |
+|---|---|
+| Lemma 5.4 (digit lemma) | `checks/digit_lemma.py` |
+| Lemma 5.3 and Prop. 5.5 (planar bound), exhaustive for small q | `checks/planar_bruteforce.c`, `checks/planar_bruteforce_gf.py` |
+| Remark after Cor. 5.7 (Baer and hyperoval examples) | `checks/xb.py`, `checks/xb_monomials.py`, `checks/check_derivative.py` |
+| Section 2.4 (evidence): κ(M₂(F₈)) = 15 | `q8_kappa15/` (note + `scripts/q8_constants.py`, `scripts/pg28_blocking_bound.py`) |
+| Section 2.4: κ(M₂(F₉)) = 17 | `q9_kappa17/` (`note/`, `planar/`, `classes/`, `lift_linear/collision_certificates.json`, `lift_sat/`, `independent_checks/`) |
+| Section 2.4: κ(M₃(F₃)) = 7, κ(M₄(F₂)) = 5, κ(M₃(F₄)) ≥ 9 | `small_rings/M3_F3/`, `small_rings/M4_F2/` (`certificate_M4F2.json`, `verify_certificate.py`), `small_rings/M3_F4/` |
+| Further bounds, second proof for primes, t-fold coverings | `bounds/notes/lower_bounds_M2.pdf`, `bounds/notes/polynomial_method.pdf`, `bounds/notes/t_fold_coverings.pdf` |
+
 ## Software
 
 The computations were run on an Apple arm64 laptop (macOS) with:
