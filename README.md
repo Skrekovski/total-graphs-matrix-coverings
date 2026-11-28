@@ -13,7 +13,7 @@ Let κ(M_n(F_q)) be the least number of additive translates of the set of singul
 that cover M_n(F_q). Equivalently, it is the least size of a set D such that every matrix X has
 some d ∈ D with X + d singular. It is also the least size of a rank-metric covering code of
 n×n matrices with covering radius n−1. The canonical set {0} ∪ {xE_{1j}} gives
-κ(M_n(F_q)) ≤ n(q−1)+1, and we conjecture that equality holds. Paper I relates κ to the
+κ(M_n(F_q)) ≤ n(q−1)+1, and we conjecture that equality holds (Paper II, Conjecture 1.1). Paper I relates κ to the
 domination number γ and the total domination number γ_t of the total graph τ(M_n(F_q)).
 Paper II proves κ(M₂(F_q)) ≥ 2q − q/p for q = p^h, and hence κ(M₂(F_p)) = 2p − 1.
 
