@@ -1,0 +1,14 @@
+CHECK n=3 q=2 t=1 k=3 r=1: UNSAT (0.0s) 
+CHECK n=3 q=2 t=1 k=3 r=2: UNSAT (0.0s) 
+CHECK n=3 q=2 t=1 k=3 r=3: UNSAT (0.0s) 
+(run stopped by the wall-clock limit)
+CHECK n=3 q=2 t=2 k=5 r=3: UNSAT (0.1s) 
+CHECK n=2 q=4 t=2 k=9 r=2: UNSAT (0.0s) 
+(run stopped by the wall-clock limit)
+CHECK n=2 q=4 t=3 k=14 r=2: UNSAT (0.0s) 
+TAU n=3 q=3 t=1: 7
+TAU n=3 q=3 t=2: 9
+TAU n=3 q=3 t=3: 13
+TAU n=3 q=3 t=4: 16
+TAU n=3 q=3 t=5: 18
+TAU n=3 q=3 t=6: 22

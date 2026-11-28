@@ -1,0 +1,25 @@
+n=3 q=3 m=6 part=B  |M|=19683 singular=8451 invertible=11232
+universe 11232, candidates 19682, |T[x]| min 8451 max 8451
+tables built 8.1s
+level 1: x0=6643, 8451 candidates in 15 orbits
+  level2: |H|=36 x1=851 |Stab_H(x1)|=36 |K|=6174 orbits=462
+orbit 8 rep 851 size 624: sols 0 nodes 1 462 2076914 1021828 0  1452.7s
+  level2: |H|=32 x1=853 |Stab_H(x1)|=32 |K|=5895 orbits=477
+orbit 9 rep 853 size 702: sols 0 nodes 1 477 2033003 1017026 0  1201.8s
+  level2: |H|=32 x1=858 |Stab_H(x1)|=32 |K|=5595 orbits=455
+orbit 10 rep 858 size 702: sols 0 nodes 1 455 1923958 859020 0  1102.7s
+  level2: |H|=32 x1=863 |Stab_H(x1)|=32 |K|=5322 orbits=434
+orbit 11 rep 863 size 702: sols 0 nodes 1 434 1718244 748358 0  899.4s
+  level2: |H|=192 x1=900 |Stab_H(x1)|=192 |K|=4815 orbits=100
+orbit 12 rep 900 size 117: sols 0 nodes 1 100 363059 171654 0  193.4s
+  level2: |H|=216 x1=910 |Stab_H(x1)|=216 |K|=4968 orbits=95
+orbit 13 rep 910 size 104: sols 0 nodes 1 95 350662 180876 0  164.8s
+  level2: |H|=22464 x1=13286 |Stab_H(x1)|=22464 |K|=4941 orbits=10
+orbit 14 rep 13286 size 1: sols 0 nodes 1 10 38590 41967 0  26.8s
+level-2 orbits total 2033
+r2 nodes pruned 7659519, big candidates total 4040729
+RESULT NONE  solutions=0  total 5049.7s
+
+real	294m14.408s
+user	83m31.271s
+sys	0m38.480s

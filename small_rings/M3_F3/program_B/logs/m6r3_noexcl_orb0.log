@@ -1,0 +1,4 @@
+n=3 m=6 R=3 N=19683 singular=8451
+gens=300 tries=300 admissible d3 reps=21
+orbit 0 rep=6666 rank=2 size=234: found=0 nodes=71427853 lastcalls=71419401 time=142s
+DONE n=3 m=6 R=3 orbits 0..0: TOTAL found=0 nodes=71427853 time=142s

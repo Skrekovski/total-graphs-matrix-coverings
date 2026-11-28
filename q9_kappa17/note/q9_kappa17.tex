@@ -1,0 +1,815 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,textwidth=16cm,textheight=23cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Mat}{M_2(\F_q)}
+\DeclareMathOperator{\PG}{PG}
+\DeclareMathOperator{\AG}{AG}
+\DeclareMathOperator{\exc}{exc}
+\newcommand{\PM}{\mathrm{PM}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\file}[1]{\texttt{#1}}
+\emergencystretch=2em
+
+\title{The covering number of $M_2(\F_9)$ is $17$}
+\author{David Dol\v{z}an and Riste \v{S}krekovski}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $\kappa(M_2(\F_q))$ be the least number of additive translates of
+the set of singular matrices that cover $M_2(\F_q)$. It is known that
+$\kappa(M_2(\F_q))\le 2q-1$, and equality has been conjectured for all
+$q$. We prove, with the help of a computer, that
+$\kappa(M_2(\F_9))=17$. Consequently the domination number of the total
+graph of $M_2(\F_9)$ equals $16$. The proof reduces a hypothetical
+covering with $16$ elements to a finite model in one plane of
+$\PG(3,9)$, which is decided by a SAT solver, and excludes the three
+surviving planar configurations (nine classes up to symmetry) by an
+exact linear-algebra certificate. This note accompanies the programs
+and certificates in the folder \file{q9\_kappa17/} of the supplementary
+repository.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{S:intro}
+
+A set $D\subseteq M_n(\F_q)$ is a \emph{singular-sum covering set} if
+every $X\in M_n(\F_q)$ has some $d\in D$ with $X+d$ singular, and
+$\kappa(M_n(\F_q))$ is the least size of such a set. The canonical set
+$\{0\}\cup\{xE_{1j}:x\in\F_q^\times\}$ shows
+$\kappa(M_n(\F_q))\le n(q-1)+1$, and it is conjectured that equality
+holds~\cite{DS2}. For $n=2$ the conjecture is known for all primes $q$
+and for $q=4$~\cite{DS2}; for $q=p^h$ the general lower bound is
+$\kappa(M_2(\F_q))\ge2q-q/p$~\cite{DS2}, which for $q=9$ gives $15$.
+
+\begin{theorem}\label{T:main}
+$\kappa(M_2(\F_9))=17$. Consequently
+$\gamma(\tau(M_2(\F_9)))=16$ and $\gamma_t(\tau(M_2(\F_9)))=17$.
+\end{theorem}
+
+The consequences follow from~\cite[Theorem~1.1(b) and
+Proposition~3.1]{DS1}: for odd $q$,
+$\gamma(\tau(\Mat))=\min\{\kappa(\Mat),2q-2\}$ and
+$\kappa(\Mat)\le\gamma_t(\tau(\Mat))\le2q-1$.
+
+Since a covering with fewer than $16$ elements can be enlarged by adding
+arbitrary elements, it suffices to exclude coverings with exactly $16$
+elements. The proof has three steps.
+\begin{enumerate}
+\item[(1)] \emph{Planar step.} A covering with $16$ elements induces in a
+suitable plane $\rho$ through a fixed line $L$ of $\PG(3,9)$ a weight
+function satisfying a list of proved necessary conditions, the planar
+model $\PM(9,16)$ with $E_\rho\le1$ (Sections~\ref{S:general}--\ref{S:planar}). After a
+reduction by symmetry into $252$ cases, a SAT solver shows that only
+cases $20$, $56$ and $71$ have solutions.
+\item[(2)] \emph{Enumeration step.} All solutions of these three cases
+are enumerated ($64$, $64$ and $24$ solutions) and reduced modulo
+$A\Gamma L(2,9)$ to nine classes.
+\item[(3)] \emph{Lifting step.} For each class, no covering has this
+multiset of first columns. This is proved by a linear condition on the
+second columns (Lemma~\ref{L:fibre}) together with a line-collision
+argument (Lemma~\ref{L:collision}); the certificates are small and are
+checked in a fraction of a second. Independently, an exhaustive
+enumeration of the remaining linear spaces, and for seven of the nine
+classes also a SAT encoding of the lifting problem, confirm the result.
+\end{enumerate}
+
+\section{The line model}\label{S:model}
+
+Since $X+d$ is singular if and only if $X-(-d)$ is singular, we call a
+set $\mathcal X\subseteq\Mat$ a \emph{covering} if every
+$Y\in\Mat$ satisfies $\det(Y-X)=0$ for some $X\in\mathcal X$; the
+minimum size of a covering is $\kappa(\Mat)$. Translations
+$X\mapsto X+T$, maps $X\mapsto PXQ$ with $P,Q\in\mathrm{GL}_2(\F_q)$,
+transposition and entrywise field automorphisms preserve coverings.
+Repetitions are allowed in a covering (a multiset); this does not change
+the minimum.
+
+View $\PG(3,q)$ as the projective space of $\F_q^2\oplus\F_q^2$, let
+$L$ be the line of $\{(0,w)\}$, and for $X\in\Mat$ let $L_X$ be the line
+of $\{(v,Xv)\}$. Then $X\mapsto L_X$ is a bijection onto the lines skew
+to $L$, and $L_X$ meets or equals $L_Y$ if and only if
+$\det(X-Y)=0$. So $\mathcal X$ is a covering if and only if every line
+skew to $L$ meets a member of $\mathcal C=\{L_X:X\in\mathcal X\}$.
+Throughout, $\mathcal C$ is a covering with $m$ members and $S$ is the
+union of the members.
+\begin{enumerate}
+\item[(F1)] A member meets every plane through $L$ in exactly one
+point, which is not on $L$.
+\item[(F2)] Two coplanar lines meet; so a plane containing a line
+disjoint from $S$ contains no member.
+\end{enumerate}
+For a point $Y$ let $\mu(Y)$ be the number of members through $Y$, for
+a plane $\pi$ let $k(\pi)$ be the number of members in $\pi$, and for a
+line $g$ let $w(g)$ be the number of members meeting $g$. A line
+$g\ne L$ meeting $L$ is \emph{free} if $g\cap S=\varnothing$; a plane
+$\sigma\not\supseteq L$ is \emph{good} if it contains a free line. A
+good plane contains no member, so every member meets it in one point,
+and we put
+$\exc(\sigma)=m-|S\cap\sigma|=\sum_{Y\in\sigma}(\mu(Y)-1)^+$. For a
+plane $\rho\supset L$ put $E_\rho=\sum_{Y\in\rho}(\mu(Y)-1)^+$ and
+$E=\sum_{\rho\supset L}E_\rho=\sum_Y(\mu(Y)-1)^+$; dually
+$E^*=\sum_\pi(k(\pi)-1)^+$. Let $J$ be the number of intersecting pairs
+of members.
+
+\emph{Duality.} A polarity maps the lines skew to $L$ onto the lines
+skew to the polar line of $L$ and preserves meeting; composing with a
+collineation we obtain a covering $\mathcal C^*$ with $m$ members in
+which points on $j$ members correspond to planes containing $j$
+members. (In matrix terms this is transposition.) So every statement
+proved for all coverings with $m$ members has a dual.
+
+\emph{Matrix coordinates.} The plane $\rho_v=\{(\lambda v,w)\}$ through
+$L$ meets $L_X$ in the point with affine coordinate $Xv$. For $v=e_1$
+the points of $\mathcal C$ in $\rho_{e_1}$ are the \emph{first columns}
+of the elements of $\mathcal X$.
+
+We use the following results from the literature.
+\begin{enumerate}
+\item[(J)] (Jamison~\cite{Ja}, Brouwer and Schrijver~\cite{BS}) A set of
+points of $\AG(2,q)$ meeting every line has at least $2q-1$ points.
+\item[(Br)] (Bruen~\cite{Br}) A nontrivial blocking set of $\PG(2,q)$
+(meeting every line, containing no line) has at least $q+\sqrt q+1$
+points, with equality only for Baer subplanes. So $b(9)=13$.
+\item[(B9)] (Pambianco and Storme~\cite{PS}) $\PG(2,9)$ has no minimal
+nontrivial blocking set with $14$ points, and the minimal nontrivial
+blocking sets with $15$ points are classified.
+\end{enumerate}
+Moreover (missing points,~\cite[Lemma~4.1]{DS2}): if $m\le2q-2$ and
+$g\ne L$ meets $L$ in $R$, then $g\setminus\{R\}\not\subseteq S$.
+
+\section{Coverings with at most $2q-2$ members}\label{S:general}
+
+In this section $q\le m\le2q-2$ (recall $\kappa(\Mat)\ge q$).
+
+\begin{lemma}\label{L:direction}
+Let $\zeta\not\supseteq L$ be a plane containing no member, $Q=\zeta\cap L$,
+and let $t^*\ge1$ be the number of lines of $\zeta$ through $Q$
+disjoint from $S$. Then $m\ge2q-t^*$. Similarly, if $Z\notin S\cup L$,
+$\rho=\langle Z,L\rangle$, and $t\ge1$ lines of $\rho$ through $Z$ are
+disjoint from $S$, then $m\ge2q-t$.
+\end{lemma}
+
+\begin{proof}
+Every member meets $\zeta$ in one point $P_c\ne Q$, and every line of
+$\zeta$ not through $Q$ is skew to $L$, hence contains some $P_c$. Fix
+one line $g_0$ of $\zeta$ through $Q$ disjoint from $S$, and add one
+point $\ne Q$ on each of the other $t^*-1$ such lines. The resulting at
+most $m+t^*-1$ points of the affine plane $\zeta\setminus g_0$ meet every
+affine line, so $m+t^*-1\ge2q-1$ by (J). For the second statement,
+project from $Z$ onto a plane $\pi\not\ni Z$ and put $\ell_0=\rho\cap\pi$.
+Each member $c$ gives a line $c'=\langle Z,c\rangle\cap\pi\ne\ell_0$; a
+point $X\in\pi\setminus\ell_0$ lies on some $c'$ since $ZX$ is skew to
+$L$; a point $X\in\ell_0$ lies on some $c'$ if and only if $ZX$ meets
+$S$. Dualising $\pi$ we are in the situation of the first statement
+with $t^*=t$.
+\end{proof}
+
+\begin{theorem}[line bound (G)]\label{T:G}
+Every line $g\ne L$ meeting $L$ satisfies $w(g)\le m-q$. In particular
+$\mu(Y)\le m-q$ and $k(\pi)\le m-q$ for every point $Y$ and plane $\pi$.
+\end{theorem}
+
+\begin{proof}
+Put $R_0=g\cap L$ and $\tau=\langle g,L\rangle$.
+\emph{Case 1: there are a point $w\in g\setminus(S\cup L)$ and a plane
+$\sigma\supset g$, $\sigma\ne\tau$, containing no member.} The $q$ lines
+of $\sigma$ through $w$ other than $g$ are skew to $L$, so each meets a
+member $c$ in the point $c\cap\sigma$, which is not on $g$; different
+lines give different members, none of which meets $g$. So
+$m-w(g)\ge q$.
+\emph{Case 2: otherwise.} Then $w(g)\ge q$: either all $q$ points of
+$g\setminus\{R_0\}$ lie in $S$, or each of the $q$ planes
+$\sigma\supset g$, $\sigma\ne\tau$, contains a member, which meets $g$.
+By (F1) at most $m-w(g)\le q-2$ members meet $\tau$ outside $g$, so one
+of the $q-1$ lines of $\tau$ through $R_0$ other than $g,L$, say $g'$,
+is disjoint from $S$. If $g\setminus\{R_0\}\subseteq S$, take
+$Z\in g'\setminus\{R_0\}$: every line of $\tau$ through $Z$ other than
+$g'$ meets $g\setminus\{R_0\}$, so $t=1$ in Lemma~\ref{L:direction} and
+$m\ge2q-1$, a contradiction. Otherwise every plane $\sigma\supset g$,
+$\sigma\ne\tau$, contains a member $c_\sigma$. Let $\zeta\supset g'$ be a
+plane other than $\tau$; it contains no member by (F2) and
+$\zeta\cap L=\{R_0\}$. A line $h\ne g'$ of $\zeta$ through $R_0$ spans
+with $g$ a plane $\sigma\ne\tau$, and $c_\sigma$ meets $h$. So $t^*=1$
+and again $m\ge2q-1$. The last assertion follows since the members
+through $Y$ meet every line through $Y$, and by duality.
+\end{proof}
+
+A polynomial $f\in\F_q[z]$ of degree $m\ge q$ is \emph{lacunary} if its
+coefficients of $z^j$ vanish for $m-q+1\le j\le q-1$. This is preserved
+by affine substitutions $z\mapsto\alpha z+\beta$, and a lacunary $f$
+with all roots in $\F_q$ has at most $m-q+1$ distinct roots.
+
+\begin{theorem}[lacunary theorem (O)]\label{T:lac}
+Let $\mathcal X$ be a covering of $\Mat$ with $q\le m\le 2q-2$ elements,
+$\psi$ a nonzero row and $a$ a nonzero column. Then
+$\prod_{X\in\mathcal X}(z-\psi Xa)$ is lacunary. Consequently, for every
+plane $\rho\supset L$ and every $R\in L$, at most $m-q+1$ of the $q$
+lines of $\rho$ through $R$ other than $L$ meet $S$; in particular
+there are at least $2q-1-m\ge1$ free lines through $R$ in $\rho$.
+\end{theorem}
+
+\begin{proof}
+This is~\cite[Lemmas~5.1--5.3]{DS2}; we sketch the argument. Translate
+so that $0\in\mathcal X$, put $\mathcal X'=\mathcal X\setminus\{0\}$ and
+$G(y)=\prod_{B\in\mathcal X'}\det(I-yB)$. Then $G(0)=1$ and $G(y)=0$ for
+invertible $y$ (cover $y^{-1}$). Using $\det(I-yB)=1-\mathrm{tr}(yB)+\det
+B\det y$ and $\det(y)^q=\det y$, $G$ is represented by a polynomial of
+degree $\le m+q-2$. For a monomial $\nu$ of degree $k\le3q-3-m$, the sum
+of $\nu G$ over $\Mat$ vanishes, so does its sum over singular $y=a\psi$
+(each rank-one matrix has $q-1\equiv-1$ representations and $0$ has
+$2q^2-1\equiv-1$). Since $\det(I-a\psi B)=1-\psi Ba$, comparing the
+coefficient of $a^{(q-1,q-1)}\psi^{(q-1,q-1)}$ shows that the elementary
+symmetric polynomials $e_j$ of the values $\psi Ba$ vanish identically
+for $m-q+1\le j\le q-1$. For the geometric statement take
+$\rho=\{(\lambda a,w)\}$; the lines of $\rho$ through $R=(0,w_0)$ other
+than $L$ are $\psi w=\lambda$ with $\psi w_0=0$, and $L_X$ meets the
+line with $\lambda=\psi Xa$.
+\end{proof}
+
+\begin{lemma}[excess lemma]\label{L:excess}
+Put $e=m-q-r$, where $q+r+1=b(q)$ is the least size of a nontrivial
+blocking set of $\PG(2,q)$.
+\begin{enumerate}
+\item[(i)] For every good plane $\sigma$ with $Q=\sigma\cap L$, the set
+$(S\cap\sigma)\cup\{Q\}$ is a nontrivial blocking set of $\sigma$; hence
+$\exc(\sigma)\le e$.
+\item[(ii)] $\mu(Y)\le e+1$ and $k(\pi)\le e+1$ for all $Y$, $\pi$.
+\item[(iv)] \textup{(Baer lemma)} If $q\ge9$ is a square and
+$e=m-q-\sqrt q\ge1$, then $\mu(Y)\le e$ and $k(\pi)\le e$ for all $Y$,
+$\pi$. For $q=9$, $m=16$ this gives $\mu\le4$ and $k\le4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Lines of $\sigma$ through $Q$ contain $Q$, and the other lines are
+skew to $L$. A line not through $Q$ meets the free line of $\sigma$
+outside $S\cup\{Q\}$, and a line through $Q$ has a point outside
+$S\cup\{Q\}$ by the missing-point lemma. So
+$|S\cap\sigma|+1\ge q+r+1$.
+(ii) Let $Y\in S$ and choose $\rho\supset L$ with $Y\notin\rho$. By (J),
+$\rho$ contains a free line $n$, and $\langle n,Y\rangle$ is good; $Y$
+alone contributes $\mu(Y)-1$ to its excess. Use duality for planes.
+(iv) Suppose $\mu(Y)=e+1$ and put $\rho_Y=\langle Y,L\rangle$. Let $R\in L$
+and $\rho\ne\rho_Y$ a plane through $L$. By Theorem~\ref{T:lac} there is
+a free line $n\subset\rho$ through $R$; the plane
+$\sigma=\langle n,Y\rangle$ is good, $\sigma\cap L=\{R\}$ and
+$|S\cap\sigma|\le m-e=q+\sqrt q$. By (i) and (Br),
+$(S\cap\sigma)\cup\{R\}$ is a Baer subplane containing $R$ and $Y$, so
+$RY$ contains $\sqrt q-1$ points of $S$ other than $Y$, all in
+$\rho_Y$. The $q+1$ lines $RY$ are distinct, so $|S\cap\rho_Y|-1\ge
+(q+1)(\sqrt q-1)$, whereas only $m-e-1=q+\sqrt q-1$ members avoid $Y$
+and each meets $\rho_Y$ once. Since $(q+1)(\sqrt q-1)>q+\sqrt q-1$ for
+$q\ge9$, this is a contradiction. Use duality for planes.
+\end{proof}
+
+\section{A plane with at most one double point}\label{S:onedouble}
+
+This section proves that a $16$-covering of $M_2(\F_9)$ has a plane
+$\rho\supset L$ with $E_\rho\le1$. For $Y\in S$ and $R\in L$ let
+$s(Y,R)=|YR\cap S|$.
+
+\begin{lemma}\label{L:dir}
+For every $Y\in S$, with $\rho_Y=\langle Y,L\rangle$,
+$\sum_{R\in L}s(Y,R)=q+m-E_{\rho_Y}$.
+\end{lemma}
+
+\begin{proof}
+The lines $YR$, $R\in L$, partition $\rho_Y\setminus\{Y\}$, and
+$|S\cap\rho_Y|=m-E_{\rho_Y}$ by (F1).
+\end{proof}
+
+\begin{lemma}\label{L:plane}
+Let $n$ be a free line, $R=n\cap L$, $\rho=\langle n,L\rangle$, and let
+$\sigma\ne\rho$ be a plane through $n$.
+\begin{enumerate}
+\item[(a)] No member lies in $\sigma$, and
+$\exc(\sigma)=\sum_{Y\in\sigma}(\mu(Y)-1)^+$.
+\item[(b)] The $q$ planes $\sigma\ne\rho$ through $n$ partition
+$S\setminus\rho$, so $\sum_\sigma\exc(\sigma)=E-E_\rho$.
+\item[(c)] The number $\ell(\sigma)$ of lines of $\sigma$ through $R$
+meeting $S$ satisfies $\ell(\sigma)\le m-q+1-\exc(\sigma)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A member in $\sigma$ would meet $n$. (b) A point $Y\in S\setminus\rho$
+lies only in the plane $\langle n,Y\rangle$, and $\sigma\cap\rho=n$ misses
+$S$. (c) Let $t$ be the number of lines of $\sigma$ through $R$ disjoint
+from $S$. Lines of $\sigma$ not through $R$ are skew to $L$ and meet $S$.
+Adding one point on each of the $t-1$ free lines through $R$ other than
+$n$ gives $|S\cap\sigma|+t-1$ points of the affine plane
+$\sigma\setminus n$ meeting every line, so $|S\cap\sigma|+t-1\ge2q-1$ by
+(J), that is, $\ell(\sigma)=q+1-t\le|S\cap\sigma|-q+1$.
+\end{proof}
+
+Put $\Phi_1(s)=1-s$, $\Phi_2(s)=5-2s$ and $\Phi_j(s)=2j+3-3s$ for
+$j\ge3$.
+
+\begin{lemma}[key lemma]\label{L:key}
+For $\sigma$ as in Lemma~\ref{L:plane},
+$T(\sigma):=\sum_{Y\in S\cap\sigma}\Phi_{\mu(Y)}(s(Y,R))\le2m-6q+6$.
+\end{lemma}
+
+\begin{proof}
+Let $l$ run over the $\ell=\ell(\sigma)$ lines of $\sigma$ through $R$
+meeting $S$, $s_l=|l\cap S|$, $N=|S\cap\sigma|=\sum_ls_l=m-\exc$ with
+$\exc=\exc(\sigma)$. For $j\ge2$ put
+$\theta_j=\Phi_j-\Phi_1-(j-1)$, so $\theta_2(s)=3-s$ and
+$\theta_j(s)=j+3-2s$ for $j\ge3$. Since
+$\sum_{Y}s(Y,R)=\sum_ls_l^2$,
+\[
+-T(\sigma)=\sum_l(s_l^2-s_l)-\exc-\sum_{\mu(Y)\ge2}\theta_{\mu(Y)}(s(Y,R)).
+\]
+From $s^2-s=(s-2)^2+3s-4$, $(s-2)^2\ge s-2$ for integers $s\ge2$ and
+$(1-2)^2=(1-2)+2$, we get $\sum_l(s_l^2-s_l)\ge2a+4N-6\ell$, where $a$ is
+the number of lines with $s_l=1$. For $j\ge2$ we have
+$\theta_j(1)\le(j-1)+2$, $\theta_j(2)=j-1$ and $\theta_j(s)\le j-1$ for
+$s\ge3$; so $\sum\theta\le\exc+2a'$, where $a'\le a$ counts the lines with
+$s_l=1$ whose point is multiple. Hence
+$-T(\sigma)\ge2(a-a')+4N-6\ell-2\exc\ge 4(m-\exc)-6(m-q+1-\exc)-2\exc
+=6q-6-2m$, using Lemma~\ref{L:plane}(c).
+\end{proof}
+
+\begin{lemma}\label{L:planesum}
+For a plane $\rho'\supset L$ with $\varepsilon'=E_{\rho'}$,
+\[
+F(\rho'):=\sum_{Y\in S\cap\rho'}\sum_{R\in L}\Phi_{\mu(Y)}(s(Y,R))
+=m-m^2+(m+3q+3)\varepsilon'+\sum_{Y\in\rho',\,\mu(Y)\ge4}(\mu(Y)-3)(m-q-2-\varepsilon').
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\Phi_j(s)=A_j-B_js$ with $(A_j,B_j)=(1,1)$, $(5,2)$ and $(2j+3,3)$
+for $j\ge3$. By Lemma~\ref{L:dir} a point of multiplicity $j$
+contributes $(q+1)A_j-B_j(q+m-\varepsilon')$, which equals
+$1-m+\varepsilon'$ for $j=1$ and exceeds it by
+$(j-1)(3q+4-m+\varepsilon')+(j-3)^+(m-q-2-\varepsilon')$ for $j\ge2$. There
+are $m-\varepsilon'$ points in $S\cap\rho'$ and
+$\sum(\mu-1)=\varepsilon'$; summing gives the formula.
+\end{proof}
+
+\begin{theorem}\label{T:A}
+Let $q\le m\le2q-2$. For every plane $\rho\supset L$,
+$\sum_{\rho'\ne\rho}F(\rho')\le q(q+1)(2m-6q+6)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{T:lac} choose for every $R\in L$ a free line
+$n_R\subset\rho$ through $R$. For $Y\in S\setminus\rho$ and $R\in L$ the
+line $YR$ lies in $\sigma=\langle n_R,Y\rangle$, the only plane through
+$n_R$ containing $Y$ (Lemma~\ref{L:plane}(b)). Hence
+$\sum_R\sum_{\sigma\supset n_R,\sigma\ne\rho}T(\sigma)=\sum_{Y\in
+S\setminus\rho}\sum_R\Phi_{\mu(Y)}(s(Y,R))=\sum_{\rho'\ne\rho}F(\rho')$.
+The left side has $q(q+1)$ terms, each at most $2m-6q+6$.
+\end{proof}
+
+\begin{theorem}\label{T:B}
+Let $\mathcal C$ be a covering of $M_2(\F_9)$ with $16$ members, and for
+a plane $\rho\supset L$ let $n_4(\rho)$ be the number of points of
+$\rho$ on four members.
+\begin{enumerate}
+\item[(a)] $\mu(Y)+\mu(Y')\le7$ for distinct $Y,Y'$ in a plane through
+$L$; in particular $n_4(\rho)\le1$.
+\item[(b)] For every $\rho\supset L$,
+$46(E-E_\rho)\le720+\sum_{\rho'\ne\rho,\,n_4(\rho')=1}(E_{\rho'}-5)$.
+\item[(c)] $E-E_\rho\le15$ for every $\rho$, and $E\le16$.
+\item[(d)] Some plane $\rho_0\supset L$ has $E_{\rho_0}\le1$. At least two
+planes through $L$ have $E_\rho\le1$ and at least five have
+$E_\rho\le2$.
+\item[(e)] $J\le2E\le32$; there are at most $5$ points on four members
+and at most $8$ points on at least three members.
+\item[(f)] The dual statements hold for $E^*$ and the planes through the
+points of $L$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{L:excess}(iv), $\mu\le4$. (a) The line $YY'$ meets $L$ and
+is met by at least $\mu(Y)+\mu(Y')$ members; apply Theorem~\ref{T:G} with
+$m-q=7$. (b) By (a) and Lemma~\ref{L:planesum},
+$F(\rho')=-240+46\varepsilon'+n_4(\rho')(5-\varepsilon')$, and
+Theorem~\ref{T:A} gives
+$-2160+46(E-E_\rho)+\sum_{\rho'\ne\rho}n_4(\rho')(5-\varepsilon')\le-1440$.
+(c) Put $D=E-E_\rho$. If no $\rho'\ne\rho$ has a quadruple point,
+$46D\le720$. Otherwise the sum in (b) is at most $D-5$, so
+$45D\le715$. In both cases $D\le15$, and summing over the ten planes
+$9E=\sum_\rho(E-E_\rho)\le150$. (d) $\sum_\rho E_\rho=E\le16$ over ten
+planes. (e) $\binom\mu2\le2(\mu-1)$ for $\mu\le4$; a quadruple point
+contributes $3$ to $E$ and a point on $\ge3$ members at least $2$.
+(f) Duality preserves all hypotheses.
+\end{proof}
+
+\section{The planar model}\label{S:planar}
+
+Let $\rho\supset L$ be a plane. By (F1) the members meet
+$\rho\setminus L\cong\AG(2,q)$ in a weight function $\mu_\rho$ of total
+weight $m$; the weight $w(g)$ of a line $g\ne L$ of $\rho$ is the sum
+of $\mu_\rho$ over $g\setminus L$. Let $T_\rho$ be the set of points $Z$
+of weight $0$ on a free line of $\rho$; by (J), $T_\rho\ne\varnothing$.
+
+\begin{lemma}[pencil lemma (F)]\label{L:pencil}
+Let $Z\in T_\rho$, $n_0$ a free line through $Z$, and $a$ an affine
+coordinate on the pencil of lines of $\rho$ through $Z$ with $n_0$ at
+infinity. Then $\prod_{g\ni Z,\,g\ne n_0}(z-a(g))^{w(g)}$ is lacunary.
+In particular at most $m-q+1$ lines through $Z$ have positive weight.
+\end{lemma}
+
+\begin{proof}
+First, if a multiset $\{(a_i,b_i)\}$ of $m$ points of $\AG(2,q)$ meets
+every nonvertical line, then $\prod_i(z-a_i)$ is lacunary: the
+polynomial $H(u,v)=\prod_i(v+a_iu-b_i)$ vanishes on $\F_q^2$; reducing
+modulo $u^q-u$ and then $v^q-v$ gives $H=(u^q-u)F+(v^q-v)G$ with $\deg
+F,\deg G\le m-q$, and comparing homogeneous parts of degree $m$ gives
+$\prod_i(v+a_iu)=u^qF_{m-q}+v^qG_{m-q}$; put $u=-1$, $v=z$.
+
+Now project from $Z$ onto a plane $\pi\not\ni Z$; put
+$\ell_0=\rho\cap\pi$ and $X_0=n_0\cap\pi$. Every member $c$ gives a line
+$c'=\langle Z,c\rangle\cap\pi\ne\ell_0$; every point of
+$\pi\setminus\ell_0$ lies on some $c'$; $X_0$ lies on no $c'$ (otherwise
+$c$ would meet $n_0$); a point $X\in\ell_0$ lies on exactly $w(ZX)$ of
+the lines $c'$. In the dual plane the lines $c'$ are a multiset $U$ of
+$m$ points off the line $X_0^*$; with $X_0^*$ at infinity, the lines
+$X^*$, $X\in\ell_0\setminus\{X_0\}$, form the vertical parallel class,
+every nonvertical line contains a point of $U$, and the vertical line
+$X^*$ carries $w(ZX)$ points of $U$.
+\end{proof}
+
+For $Z\in T_\rho$ the multiset of positive weights of the lines through
+$Z$ is the \emph{profile} of $Z$. For a minimal nontrivial blocking set
+$B'$ of $\PG(2,q)$ and $P\in B'$, the profile of $B'$ at $P$ is the
+multiset of $|l\cap B'|-1$ over the non-tangent lines $l\ni P$. If two
+members pass through $Y\in\rho$, the plane they span meets $\rho$ in a
+line $g\ni Y$, a \emph{trace line} of $Y$.
+
+\begin{lemma}[profile lemma (P), (T), (S)]\label{L:profile}
+Let $m\le 2q-2$ and $Z\in T_\rho$. There is a minimal nontrivial
+blocking set $B'$ of $\PG(2,q)$ with $|B'|\le m+1$ and $P\in B'$ such
+that the profile of $Z$ is the profile of $B'$ at $P$ plus
+$e_Z=m+1-|B'|$ units. Moreover:
+\begin{enumerate}
+\item[(T)] For a set of points $Y\in\rho$ with $\mu(Y)\ge2$ and one
+chosen trace line $g_Y$ for each of them, at most $e_Z$ of the lines
+$g_Y$ pass through $Z$.
+\item[(S)] If $q$ is a square and $B'$ is a Baer subplane, the lines
+through $Z$ contain a Baer subpencil of $\sqrt q+1$ lines of weight at
+least $\sqrt q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the notation of the previous proof and let $\mathfrak B$ be the
+multiset $U\cup\{\ell_0^*\}$ of $m+1$ points. Its support meets every
+line, since the lines $X^*$, $X\in\ell_0$, pass through $\ell_0^*$. If it
+contained a line $X^*$, every line of $\pi$ through $X$ would be
+$\ell_0$ or some $c'$. For $X\notin\ell_0$ the line $XX_0\ne\ell_0$ would
+be some $c'$, which is impossible. For $X\in\ell_0$, each of the $q$
+planes through $ZX$ other than $\rho$ would contain a member meeting
+$ZX$; for $X=X_0$ this contradicts the freeness of $n_0$, and otherwise
+$w(ZX)\ge q>m-q$, against Theorem~\ref{T:G}. So the support contains a
+minimal nontrivial blocking set $B'$, and $P=\ell_0^*\in B'$, as the only
+point of $\mathfrak B$ on $X_0^*$. Choosing one member for each point of
+$B'\setminus\{P\}$ realises the profile of $B'$ at $P$, and the remaining
+$e_Z$ members are extra units.
+
+(T) Members $c$ spanning the same plane $\tau$ with $Z$ give one point of
+$U$ of multiplicity $k_\tau$, and
+$\sum_\tau(k_\tau-1)=m-|\mathrm{supp}\,U|\le m-(|B'|-1)=e_Z$. Let
+$Z\in g_Y$, and let $\tau$ be the plane spanned by two members through
+$Y$ with $\tau\cap\rho=g_Y$. Then $Z\in\tau$, so these two members give the
+same point of $U$; assign $Y$ to $\tau$. Distinct points $Y$
+assigned to the same $\tau$ use disjoint pairs of members of $\tau$
+(members through distinct points of $\rho$ are distinct), so $\tau$
+receives at most $\lfloor k_\tau/2\rfloor\le k_\tau-1$ points. Hence the
+number of lines $g_Y$ through $Z$ is at most $\sum_\tau(k_\tau-1)\le e_Z$.
+
+(S) The $\sqrt q+1$ lines of the Baer subplane $B'$ through $P$ form a
+Baer subpencil, each with $\sqrt q$ further points of $B'$; the map
+$ZX\mapsto X\mapsto X^*$ is a projectivity, so these lines correspond to
+a Baer subpencil at $Z$.
+\end{proof}
+
+\begin{definition}\label{D:PM}
+Let $q\le m\le2q-2$. The planar model $\PM(q,m)$ asks for a weight
+function $\mu:\AG(2,q)\to\mathbb Z_{\ge0}$ of total weight $m$ such that,
+with $T$ the set of points of weight $0$ on a line of weight $0$:
+\begin{enumerate}
+\item[(A)] every line has weight at most $m-q$;
+\item[(O)] for every parallel class, with weights $w_k$ in an affine
+coordinate $k$, $\prod_k(z-k)^{w_k}$ is lacunary (so at least $2q-1-m$
+lines of each class have weight $0$);
+\item[(F)] for every $Z\in T$ and every weight-$0$ line $n_0\ni Z$, the
+pencil at $Z$ satisfies the conclusion of Lemma~\ref{L:pencil};
+\item[(P)] for every $Z\in T$, the profile of $Z$ is the profile at a
+point of a minimal nontrivial blocking set $B'$ with $|B'|\le m+1$, plus
+$m+1-|B'|$ units;
+\item[(T)] every point of weight $\ge2$ has a chosen line through it,
+and for every $Z\in T$ at most $m+1-|B'|$ chosen lines pass through $Z$,
+with $B'$ as in (P);
+\item[(S)] for square $q$, if $B'$ in (P) is a Baer subplane, the lines
+through $Z$ contain a Baer subpencil of lines of weight $\ge\sqrt q$.
+\end{enumerate}
+$\PM(q,m;E_0,\mu_0)$ additionally asks $\sum_Y(\mu(Y)-1)^+\le E_0$ and
+$\mu\le\mu_0$.
+\end{definition}
+
+\begin{proposition}\label{P:PM}
+If a covering of $M_2(\F_9)$ with $16$ members exists, then for some
+plane $\rho\supset L$ the function $\mu_\rho$ is a solution of
+$\PM(9,16;1,4)$.
+\end{proposition}
+
+\begin{proof}
+Take $\rho$ with $E_\rho\le1$ (Theorem~\ref{T:B}(d)); $\mu\le4$ is
+Lemma~\ref{L:excess}(iv). (A) is Theorem~\ref{T:G}, (O) is
+Theorem~\ref{T:lac} (the parallel classes of $\rho\setminus L$ are the
+pencils at the points of $L$), (F) is Lemma~\ref{L:pencil}, and
+(P), (T), (S) are Lemma~\ref{L:profile}.
+\end{proof}
+
+\subsection*{Profiles of minimal blocking sets of $\PG(2,9)$}
+Condition (P) for $q=9$, $m=16$ needs the profiles of minimal
+nontrivial blocking sets with $s\le17$ points.
+\begin{itemize}
+\item $s=13$: Baer subplanes by (Br), profile $(3,3,3,3)$.
+\item $s=14$: none, by (B9).
+\item $s=15$: by (B9) the profiles $(5,5,1,1,1,1)$, $(5,2,2,2,2,1)$,
+$(4,4,2,2,1,1)$.
+\item $s=16$: twelve profiles, obtained by a complete SAT enumeration of
+all realisable profiles.
+\item $s=17$: here $e_Z=0$, and every partition of $16$ into at most $8$
+parts that are at most $7$ is allowed. This is a superset of the
+possible profiles, since by (A) every weight is at most $7$ and by (F)
+at most $m-q+1=8$ lines through $Z$ have positive weight.
+\end{itemize}
+The lists for $s=13,14,15$ were also re-derived by the same SAT
+enumeration, and the list for $s=16$ was confirmed by a second solver.
+
+\subsection*{Reduction by symmetry}
+All conditions of $\PM(q,m;E_0,\mu_0)$ are invariant under
+$A\Gamma L(2,q)$, and the stabiliser of a point induces $P\Gamma L(2,q)$
+on its pencil. By (F) the pencil at $Z\in T$ belongs to the family
+$\mathcal F$ of weight functions on $\PG(1,q)$ with a zero that are
+lacunary with respect to each of their zeros; $\mathcal F$ is
+$P\Gamma L(2,q)$-invariant. For $q=9$, $m=16$ we have $|\mathcal
+F|=205740$, in $252$ orbits $O_0,\dots,O_{251}$ (ordered by decreasing
+lexicographically largest element). In a solution choose $Z\in T$ whose
+pencil lies in an orbit of least index $i$ and move $Z$ to the origin.
+\emph{Case $i$}: the pencil at the origin is a fixed representative of
+$O_i$, and no point of $T$ has its pencil in an orbit $O_j$, $j<i$
+(condition (R)). The plane $\rho$ is chosen first (with $E_\rho\le1$),
+and the normalisation is made inside $\rho$.
+
+\section{The lifting step}\label{S:lift}
+
+Right multiplication $X\mapsto XP$, $P\in\mathrm{GL}_2(\F_q)$, induces the
+collineation $(v,w)\mapsto(P^{-1}v,w)$ fixing $L$, which maps $\rho_v$ to
+$\rho_{P^{-1}v}$ and preserves all quantities $\mu$, $k$, $E_\rho$. So we
+may assume that the plane chosen in Proposition~\ref{P:PM} is
+$\rho=\rho_{e_1}$, and then the points of $\mathcal C$ in $\rho$ are the
+first columns. Given a multiset $X_1=\{a_1,\dots,a_m\}$ of points of
+$\F_q^2$, the lifting problem $\LP(q,m,X_1)$ asks for second columns
+$b_1,\dots,b_m$ such that $\{(a_i\,|\,b_i)\}$ is a covering. The maps
+$X\mapsto PX^\sigma+T$ ($P\in\mathrm{GL}_2(\F_q)$, $\sigma$ a field
+automorphism, $T$ a translation) are collineations fixing $L$ that
+preserve coverings and induce $A\Gamma L(2,q)$ on first columns, so the
+solvability of $\LP$ depends only on the $A\Gamma L(2,q)$-class of $X_1$.
+The maps $X\mapsto XQ+(0\,|\,t)$ with
+$Q=\left(\begin{smallmatrix}1&s\\0&\lambda\end{smallmatrix}\right)$,
+$\lambda\ne0$, preserve coverings and first columns.
+
+\begin{corollary}\label{C:lift}
+If $M_2(\F_9)$ has a covering with $16$ members, then for some case $i$
+of $\PM(9,16;1,4)$ there is a solution $\mu$ in case $i$ such that
+$\LP(9,16,X_1)$ is solvable for every $A\Gamma L(2,9)$-image $X_1$ of
+$\mu$.
+\end{corollary}
+
+\begin{lemma}[next-to-leading fibre lemma]\label{L:fibre}
+Let $q\ge3$ and let $D=\{d_i=(a_i\,|\,b_i)\}$ be a multiset of $m\le2q-1$
+matrices such that, for a fixed $x\in\F_q^2$, every matrix with first
+column $x$ is covered. For $u\in\F_q^2$ put $w_i=a_i-x$,
+$L_i(u)=\det(w_i,u)$ and $c_i=\det(w_i,b_i)$. Then
+\[
+H_x(u)=\sum_ic_i\prod_{j\ne i}L_j(u)
+\]
+has vanishing coefficients of $u_0^ku_1^{m-1-k}$ for
+$\max(0,m-q)\le k\le q-1$. These are homogeneous linear equations in the
+entries of the $b_i$.
+\end{lemma}
+
+\begin{proof}
+For the matrix $Y=(x\,|\,u)$ we have $\det(Y-d_i)=\det(-w_i,u-b_i)$, so
+(after $u\mapsto -u$, which multiplies every factor by $-1$) the
+covering of the fibre means that $f_x(u)=\prod_i(L_i(u)+c_i)$ vanishes on
+$\F_q^2$. Hence its reduction modulo $(u_0^q-u_0,u_1^q-u_1)$ is $0$.
+Reduction lowers the degree of a monomial by a positive multiple of
+$q-1\ge2$ or leaves it unchanged; since $\deg f_x\le m$, a reduced
+monomial of degree $m-1$ with both exponents less than $q$ can only come
+from the same monomial in $f_x$. The homogeneous part of degree $m-1$ of
+$f_x$ is $H_x$, and it is linear in $b$.
+\end{proof}
+
+For $x$ outside the first-column multiset and each $i$ choose a nonzero
+row $\varphi_i$ with $\varphi_i(a_i-x)=0$, normalised as $(1,0)$ if the
+first entry of $a_i-x$ is $0$ and as $(-w_1/w_0,1)$ otherwise. Member
+$i$ covers, in the fibre over $x$, exactly the affine line
+$\{u:\varphi_iu=\varphi_ib_i\}$, since $\det(x-a_i,u-b_i)=0$ if and only
+if $u-b_i$ is parallel to $w_i$.
+
+\begin{lemma}[line-collision lemma]\label{L:collision}
+Let $K$ be a linear space containing all second-column vectors
+$b=(b_1,\dots,b_m)$ of coverings with the given first columns. Fix $x$
+outside the first-column multiset. For a normal $\varphi$ let $t_\varphi$
+be the number of distinct linear functionals $b\mapsto\varphi_ib_i$ on
+$K$ among the indices $i$ with $\varphi_i=\varphi$. If for some
+$\varphi$ we have $t_\varphi<q$ and $\sum_{\psi\ne\varphi}t_\psi<q$, then
+no covering has these first columns.
+\end{lemma}
+
+\begin{proof}
+For every $b\in K$ the covered lines with normal $\varphi$ are at most
+$t_\varphi<q$, so some line $\ell$ with normal $\varphi$ is not among
+them. Every covered line with another normal meets $\ell$ in one point,
+so at most $\sum_{\psi\ne\varphi}t_\psi<q$ points of $\ell$ are covered,
+and the fibre over $x$ is not covered.
+\end{proof}
+
+By Lemma~\ref{L:fibre} we may take for $K$ the kernel of the linear
+equations over all $x$. The maps $b_i\mapsto b_i+t$,
+$b_i\mapsto b_i+sa_i$ and $b_i\mapsto\lambda b_i$ preserve coverings and
+first columns; using them we may further normalise $b_1=0$ and one
+coordinate of some $b_j$ with $a_j\ne a_1$ (three linear equations), and
+consider $K$ up to scalars. The counts $t_\varphi$ do not depend on this
+normalisation, since translations and shears change all intercepts with
+a given normal by the same amount.
+
+\section{The computations}\label{S:comp}
+
+All SAT computations use PySAT~\cite{PySAT} with CaDiCaL~1.5.3 and, where
+stated, Kissat~4.0.4. Field elements of $\F_9=\F_3[i]$, $i^2=-1$, are
+coded as $a+3b\leftrightarrow a+bi$. File names refer to the folder
+\file{q9\_kappa17/} of the repository.
+
+\subsection*{Step 1: the planar model}
+$\PM(9,16;1,4)$ with conditions (A), (O), (F), (P), (T), (S) and (R) was
+encoded for each of the $252$ cases (\file{planar/G2\_q9\_planar\_sat.py},
+options \texttt{PTSOFR}, \texttt{EMAX=1}, profile file
+\file{planar/profiles\_relax17.txt}). With CaDiCaL, $249$ cases are
+unsatisfiable and cases $20$, $56$, $71$ are satisfiable
+(\file{planar/logs/relaxE1\_cadical/}); the running times range from
+$32$\,s to $4.3$\,h per case. A second run with Kissat on the identical
+model (\file{planar/logs/relaxE1\_kissat/}, cases $0$--$169$ at the time
+of writing) and an earlier Kissat sample (cases $174$, $180$, $186$,
+$192$, $198$, $228$, $246$, $250$, $251$) agree with CaDiCaL on all $179$
+cases they decided, including the three satisfiable ones.
+
+Independently, the family $\mathcal F$ and its $252$ orbits, with sizes,
+order and representatives, were recomputed by a separate program from
+all $1440$ elements of $P\Gamma L(2,9)$; and a separate checker of the
+conditions of $\PM(9,16;1,4)$ agreed with the SAT encoding on $27\,000$
+test configurations near the solutions, and on exhaustive enumerations of
+$\PM(4,6)$ and $\PM(5,8)$ (\file{independent\_checks/planar\_recheck/}).
+
+\subsection*{Step 2: enumeration and classification}
+All solutions of cases $20$, $56$, $71$ were enumerated with blocking
+clauses on the full weight function ($64$, $64$ and $24$ solutions,
+\file{classes/case*\_allsat.log}, \file{classes/case*\_all.txt}) and
+reduced modulo the full group $A\Gamma L(2,9)$ of order $933\,120$ by
+\file{classes/G2\_q9\_canon.py} (lexicographically largest image as
+canonical form). The result is nine classes:
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+case & class & solutions in case & stabiliser order\\
+\midrule
+$20$ & A & $48$ & $6$\\
+$20$ & B & $16$ & $12$\\
+$56$ & 1, 2, 3, 4, 5 & $16,8,16,16,8$ & $6,12,2,2,4$\\
+$71$ & 1, 2 & $16,8$ & $3,6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+An independent implementation of $A\Gamma L(2,9)$ confirmed that the
+union of the normalised images of the nine representatives is exactly
+the set of $152$ enumerated solutions.
+
+\subsection*{Step 3: exclusion of the nine classes}
+For each representative (\file{classes/case*\_class*.txt}) the
+equations of Lemma~\ref{L:fibre} were generated over $\F_9$ and solved
+exactly (\file{lift\_linear/}). After normalisation the kernel has
+dimension $7$ (case $20$ and case $56$, classes $1,2$) or $5$ (the
+others); the rank of the system is $25$ or $27$ over $\F_9$, confirmed
+as $50$ or $54$ after expansion over $\F_3$. In every case some fibre
+$x$ and normal $\varphi$ satisfy Lemma~\ref{L:collision}:
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+class & $\dim K$ & fibre $x$ & line counts $t_\psi$ per normal\\
+\midrule
+case20 A & $7$ & $(0,6)$ & $3,1,1,1$\\
+case20 B & $7$ & $(0,7)$ & $7,1,1,1$\\
+case56 1 & $7$ & $(1,2)$ & $3,1,1,1$\\
+case56 2 & $7$ & $(1,2)$ & $3,1,1,1$\\
+case56 3 & $5$ & $(0,6)$ & $1,1,1,1,1$\\
+case56 4 & $5$ & $(0,6)$ & $1,1,1,1,1$\\
+case56 5 & $5$ & $(0,6)$ & $1,2,1,1$\\
+case71 1 & $5$ & $(0,6)$ & $1,1,1,1,1$\\
+case71 2 & $5$ & $(0,6)$ & $1,1,1,1,1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The certificates are stored in
+\file{lift\_linear/collision\_certificates.json}. Three independent
+confirmations:
+\begin{enumerate}
+\item an exhaustive enumeration in C of $0$ and all projective points of
+each normalised kernel ($597\,872$ resp.\ $7\,382$ choices), testing the
+covering property on all fibres, finds no covering
+(\file{lift\_linear/exact\_lift.c}); one dimension-$5$ class was also
+enumerated with direct determinant evaluation in Python;
+\item a separate implementation, sharing no code, builds the equations
+by direct multiplication, computes the kernel without normalisation, and
+finds certificates in the same fibres
+(\file{independent\_checks/lift\_linear\_recheck/});
+\item a SAT encoding of the full lifting problem, with redundant
+constraints derived from Theorems~\ref{T:G}, \ref{T:lac}, \ref{T:B},
+Lemma~\ref{L:plane}(c) and Lemma~\ref{L:profile}, is unsatisfiable for
+seven of the nine classes (case $20$ A, B; case $56$ classes $1,2,3,5$;
+case $71$ class $1$; \file{lift\_sat/logs/}); the runs for case $56$
+class $4$ and case $71$ class $2$ were not completed.
+\end{enumerate}
+Positive controls: $24$ images of the canonical $17$-covering under
+invertible left and right multiplications and translations satisfy the
+linear equations and are recognised as coverings by the C program; on
+hand-built fibres covered by $16$ lines the equations of
+Lemma~\ref{L:fibre} hold, and on random $16$-sets they fail.
+
+\begin{proof}[Proof of Theorem~\ref{T:main}]
+Suppose that a covering with at most $16$ elements exists; adding
+elements we may assume it has $16$. By Proposition~\ref{P:PM} and the
+case reduction, some case of $\PM(9,16;1,4)$ has a solution $\mu$ such
+that $\LP(9,16,X_1)$ is solvable for every $A\Gamma L(2,9)$-image $X_1$
+of $\mu$ (Corollary~\ref{C:lift}). By Step~1 the case is $20$, $56$ or
+$71$; by Step~2, $\mu$ is an image of one of the nine representatives;
+by Step~3 and Lemmas~\ref{L:fibre} and~\ref{L:collision}, the lifting
+problem for that representative has no solution. Hence
+$\kappa(M_2(\F_9))\ge17$, and the canonical covering gives equality.
+\end{proof}
+
+\section{Dependencies and verification}\label{S:verify}
+
+\emph{Literature:} the theorem of Jamison and Brouwer--Schrijver (J);
+Bruen's theorem (Br) on blocking sets of size $q+\sqrt q+1$; the
+results of Pambianco and Storme (B9) on minimal blocking sets of
+$\PG(2,9)$ with $14$ and $15$ points (the corresponding profile lists
+were also re-derived by computer); the missing-point lemma and the
+lacunary theorem from~\cite{DS2}; and~\cite{DS1} for the consequence on
+domination.
+
+\emph{Computation:} the $249$ unsatisfiable planar cases rely on the SAT
+solver CaDiCaL without proof certificates; a second solver (Kissat)
+has so far confirmed $176$ of them (and the three satisfiable cases). The encodings of (P), (T), (S) were checked by
+code review and on the accepted solutions; the encodings of (A), (O),
+(F), (R) and of $E_\rho\le1$ were in addition tested against an
+independent checker. The lifting step does not rely on a SAT solver: it
+is certified by the exact linear algebra of Step~3, which takes less than
+one second to verify. Instructions for reproducing every step are in
+\file{q9\_kappa17/README.md}.
+
+\begin{thebibliography}{99}
+\bibitem{BS} A.~E. Brouwer, A.~Schrijver, The blocking number of an
+affine space, \emph{J. Combin. Theory Ser. A} \textbf{24} (1978)
+251--253.
+\bibitem{Br} A.~A. Bruen, Baer subplanes and blocking sets, \emph{Bull.
+Amer. Math. Soc.} \textbf{76} (1970) 342--344.
+\bibitem{DS1} D.~Dol\v{z}an, R.~\v{S}krekovski, Domination versus
+covering in total graphs of finite rings, manuscript (2026).
+\bibitem{DS2} D.~Dol\v{z}an, R.~\v{S}krekovski, Covering $2\times2$
+matrices over finite fields by translates of the singular matrices,
+manuscript (2026).
+\bibitem{PySAT} A.~Ignatiev, A.~Morgado, J.~Marques-Silva, PySAT: a
+Python toolkit for prototyping with SAT oracles, in: \emph{SAT 2018},
+Lecture Notes in Comput. Sci. \textbf{10929} (2018) 428--437.
+\bibitem{Ja} R.~E. Jamison, Covering finite fields with cosets of
+subspaces, \emph{J. Combin. Theory Ser. A} \textbf{22} (1977) 253--266.
+\bibitem{PS} F.~Pambianco, L.~Storme, Minimal blocking sets in
+$\PG(2,9)$, \emph{Ars Combin.} \textbf{89} (2008).
+\end{thebibliography}
+
+\end{document}

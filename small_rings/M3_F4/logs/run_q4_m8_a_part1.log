@@ -1,0 +1,7 @@
+obnf q=4 m=8 kappa2=7 mergebudget=1 STAR=0 cfg=cfg/cfg_q4_m8.txt range 0..234
+cfg 0 [0 1 1 66 67 70 74 78] R:1792(1006191 nodes) G:31(1054749) J:6726010 nodes, hyp0-solutions 48992, coverings 0  time 6.84+16.92s
+cfg 1 [0 1 66 66 67 70 74 78] R:1984(986802 nodes) G:37(1054764) J:7373806 nodes, hyp0-solutions 49856, coverings 0  time 6.72+19.16s
+cfg 2 [0 1 66 66 67 71 75 79] R:1792(986418 nodes) G:31(1054752) J:6591934 nodes, hyp0-solutions 48992, coverings 0  time 6.71+17.02s
+cfg 3 [0 1 66 66 70 71 74 78] R:1984(986802 nodes) G:37(1067724) J:6140406 nodes, hyp0-solutions 49856, coverings 0  time 6.86+18.14s
+cfg 4 [0 1 4 4 99 101 104 110] R:1792(984195 nodes) G:31(1078581) J:6714699 nodes, hyp0-solutions 48992, coverings 0  time 7.54+18.69s
+cfg 5 [0 0 1 2 3 20 24 29] R:1984(869175 nodes) G:37(866781) J:622329 nodes, hyp0-solutions 99712, coverings 0  time 6.23+7.11s

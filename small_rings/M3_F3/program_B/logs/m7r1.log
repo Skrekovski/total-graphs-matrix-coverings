@@ -1,0 +1,10 @@
+n=3 m=7 R=1 N=19683 singular=8451
+gens=300 tries=107169 admissible d3 reps=2
+FOUND (verify=1): 0 6561 13122 18 9 486 243
+FOUND (verify=1): 0 6561 13122 18 9 486 252
+FOUND (verify=1): 0 6561 13122 18 9 486 261
+FOUND (verify=1): 0 6561 13122 18 9 486 6804
+FOUND (verify=1): 0 6561 13122 18 9 486 6813
+orbit 0 rep=13122 rank=1 size=1: found=4860 nodes=986 lastcalls=835 time=0s
+orbit 1 rep=16767 rank=1 size=48: found=1395 nodes=471 lastcalls=395 time=0s
+DONE n=3 m=7 R=1 orbits 0..1: TOTAL found=6255 nodes=1457 time=0s

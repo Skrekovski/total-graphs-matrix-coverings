@@ -1,0 +1,21 @@
+n=3 q=3 m=6 part=A  |M|=19683 singular=8451 invertible=11232
+universe 11231, candidates 11231, |T[x]| min 3888 max 4942
+tables built 3.8s
+level 1: x0=0, 4941 candidates in 10 orbits
+  level2: |H|=192 x1=6561 |Stab_H(x1)|=192 |K|=4698 orbits=94
+orbit 0 rep 82 size 117: sols 0 nodes 1 94 267672 657019 0  107.7s
+  level2: |H|=192 x1=6642 |Stab_H(x1)|=192 |K|=3855 orbits=80
+orbit 1 rep 1 size 117: sols 0 nodes 1 80 256099 81060 0  103.4s
+  level2: |H|=24 x1=6596 |Stab_H(x1)|=24 |K|=3835 orbits=401
+orbit 2 rep 35 size 936: sols 0 nodes 1 401 1245164 374885 0  495.4s
+  level2: |H|=24 x1=7200 |Stab_H(x1)|=24 |K|=3459 orbits=366
+orbit 3 rep 37 size 936: sols 0 nodes 1 366 1041789 216692 0  395.7s
+  level2: |H|=22464 x1=830 |Stab_H(x1)|=216 |K|=3241 orbits=57
+orbit 4 rep 0 size 1: sols 0 nodes 1 57 152333 54048 0  54.0s
+level-2 orbits total 998
+r2 nodes pruned 2617691, big candidates total 1383704
+RESULT NONE  solutions=0  total 1160.0s
+
+real	26m59.356s
+user	19m7.277s
+sys	0m12.684s

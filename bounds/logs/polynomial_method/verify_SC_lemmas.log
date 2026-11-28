@@ -1,0 +1,5 @@
+p = 3 {'equiv': 960, 'bad_checked': 220} all assertions passed
+p = 5 {'equiv': 3000, 'bad_checked': 1184} all assertions passed
+p = 7 {'equiv': 1500, 'bad_checked': 574} all assertions passed
+p = 11 {'equiv': 150, 'bad_checked': 150} all assertions passed
+p = 13 {'equiv': 69, 'bad_checked': 69} all assertions passed

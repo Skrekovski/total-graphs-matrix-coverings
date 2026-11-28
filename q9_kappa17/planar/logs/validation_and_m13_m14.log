@@ -1,0 +1,55 @@
+== validation q=5 m=8 (kappa(M_2(F_5))=9 known) ==
+CASE 0 configuration at (0,0): (3, 3, 1, 0, 1, 0)
+RESULT q=5 m=8 options=OFR Jmax=-1: UNSAT (0.0s)
+CASE 1 configuration at (0,0): (3, 2, 2, 1, 0, 0)
+RESULT q=5 m=8 options=OFR Jmax=-1: UNSAT (0.0s)
+== validation q=7 m=11 (kappa(M_2(F_7))>=12 known) ==
+CASE 0 configuration at (0,0): (4, 4, 1, 0, 0, 0, 1, 1)
+RESULT q=7 m=11 options=OFR Jmax=-1: UNSAT (0.4s)
+CASE 1 configuration at (0,0): (4, 2, 2, 1, 0, 2, 0, 0)
+RESULT q=7 m=11 options=OFR Jmax=-1: UNSAT (0.2s)
+CASE 2 configuration at (0,0): (3, 3, 3, 0, 1, 1, 0, 0)
+RESULT q=7 m=11 options=OFR Jmax=-1: UNSAT (0.1s)
+== q=9 m=13 ==
+CASE 0 configuration at (0,0): (4, 3, 3, 0, 0, 0, 0, 0, 0, 3)
+RESULT q=9 m=13 options=OFR Jmax=-1: UNSAT (1.1s)
+CASE 1 configuration at (0,0): (3, 3, 3, 1, 0, 0, 0, 0, 0, 3)
+RESULT q=9 m=13 options=OFR Jmax=-1: UNSAT (1.2s)
+== q=9 m=14 ==
+CASE 0 configuration at (0,0): (5, 5, 1, 0, 0, 1, 0, 0, 1, 1)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (11.7s)
+CASE 1 configuration at (0,0): (5, 3, 3, 0, 0, 0, 0, 0, 0, 3)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (13.2s)
+CASE 2 configuration at (0,0): (5, 2, 2, 2, 0, 0, 2, 0, 0, 1)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (10.0s)
+CASE 3 configuration at (0,0): (4, 4, 3, 0, 0, 0, 0, 0, 0, 3)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (21.9s)
+CASE 4 configuration at (0,0): (4, 4, 2, 1, 1, 0, 0, 0, 2, 0)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (12.7s)
+CASE 5 configuration at (0,0): (4, 3, 3, 1, 0, 0, 0, 0, 0, 3)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (10.5s)
+CASE 6 configuration at (0,0): (3, 3, 3, 2, 0, 0, 0, 0, 0, 3)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (5.3s)
+CASE 7 configuration at (0,0): (3, 3, 3, 1, 1, 0, 0, 0, 0, 3)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (6.7s)
+CASE 8 configuration at (0,0): (3, 3, 3, 1, 0, 0, 1, 0, 0, 3)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (4.2s)
+== second solver (glucose4), q=9 m=13 and m=14 ==
+RESULT q=9 m=13 options=OFR Jmax=-1: UNSAT (0.4s)
+RESULT q=9 m=13 options=OFR Jmax=-1: UNSAT (0.9s)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (12.0s)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (7.4s)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (5.2s)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (18.1s)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (13.7s)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (13.0s)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (5.8s)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (4.4s)
+RESULT q=9 m=14 options=OFR Jmax=-1: UNSAT (2.6s)
+== q=4 m=6: planar solutions and lift (kappa(M_2(F_4))=7 known) ==
+ALLSAT q=4 m=6 options=POF Jmax=-1 CASE=None: 3 solutions, complete (0.0s)
+LIFT q=4 m=6 options=AOPE file=sols4_6.txt: 3 instances, 3 UNSAT, 0 SAT
+LIFT q=4 m=6 options=- file=sols4_6.txt: 3 instances, 3 UNSAT, 0 SAT
+== lift positive controls: cone coverings q=4 (m=7), q=5 (m=9) ==
+LIFT q=4 m=7 options=- file=sol_cone4.txt: 1 instances, 0 UNSAT, 1 SAT
+LIFT q=5 m=9 options=- file=sol_cone5.txt: 1 instances, 0 UNSAT, 1 SAT

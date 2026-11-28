@@ -1,0 +1,15 @@
+p=5 m=7 k=2: weight functions satisfying (O): 8125; satisfying (O)+(F): 8125
+   N=1 distinct points: 25 solutions (0 of them with all line weights <= k)
+   N=2 distinct points: 1200 solutions (0 of them with all line weights <= k)
+   N=3 distinct points: 6900 solutions (0 of them with all line weights <= k)
+real 0.65
+p=5 m=8 k=3: weight functions satisfying (O): 80025; satisfying (O)+(F): 74025
+   N=1 distinct points: 25 solutions (0 of them with all line weights <= k)
+   N=2 distinct points: 1800 solutions (0 of them with all line weights <= k)
+   N=3 distinct points: 20700 solutions (0 of them with all line weights <= k)
+   N=4 distinct points: 51500 solutions (0 of them with all line weights <= k)
+real 2.25
+p=7 m=8 k=1: weight functions satisfying (O): 2401; satisfying (O)+(F): 2401
+   N=1 distinct points: 49 solutions (0 of them with all line weights <= k)
+   N=2 distinct points: 2352 solutions (0 of them with all line weights <= k)
+real 206.59

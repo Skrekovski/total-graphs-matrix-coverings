@@ -1,0 +1,16 @@
+q  parameter  value  witness (matrices [[a,b],[c,d]] as a,b,c,d)   time
+2  kappa       3    0000 0010 1001   0.0s (2 cases, 4 SAT calls)
+2  gamma       3    0000 0010 1001   0.0s (gamma = kappa (characteristic 2))
+2  gamma_t     3    0000 0010 1000   0.0s (9 cases, 1 SAT calls, search started at kappa)
+3  kappa       5    0000 0002 0010 0020 1001   0.0s (2 cases, 8 SAT calls)
+3  gamma       4    0000 1001 1101 1201   0.0s (16 cases, 37 SAT calls)
+3  gamma_t     5    0000 0100 0200 1000 2201   0.0s (16 cases, 1 SAT calls, search started at kappa)
+4  kappa       7    0000 0002 0003 0010 0020 0030 1001   148.9s (2 cases, 12 SAT calls)
+4  gamma       7    0000 0002 0003 0010 0020 0030 1001   0.0s (gamma = kappa (characteristic 2))
+4  gamma_t     7    0000 1000 2000 3000 3310 3320 3330   1.9s (25 cases, 1 SAT calls, search started at kappa)
+total time 151.0s
+
+real	2m31.023s
+user	2m29.760s
+sys	0m0.625s
+

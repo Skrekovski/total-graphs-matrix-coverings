@@ -1,0 +1,15 @@
+n=3 m=6 R=2 N=19683 singular=8451
+gens=300 tries=2378591 admissible d3 reps=12
+orbit 0 rep=10935 rank=1 size=12: found=0 nodes=478901 lastcalls=477934 time=2s
+orbit 1 rep=13284 rank=2 size=1: found=0 nodes=294727 lastcalls=294021 time=1s
+orbit 2 rep=13635 rank=2 size=144: found=0 nodes=257624 lastcalls=256918 time=1s
+orbit 3 rep=16470 rank=2 size=288: found=0 nodes=359343 lastcalls=358493 time=1s
+orbit 4 rep=17223 rank=2 size=432: found=0 nodes=185704 lastcalls=185073 time=1s
+orbit 5 rep=17577 rank=2 size=24: found=0 nodes=467029 lastcalls=466083 time=1s
+orbit 6 rep=17658 rank=2 size=8: found=0 nodes=327223 lastcalls=326457 time=1s
+orbit 7 rep=17739 rank=2 size=16: found=0 nodes=476879 lastcalls=475915 time=2s
+orbit 8 rep=17901 rank=2 size=6: found=0 nodes=337695 lastcalls=336911 time=1s
+orbit 9 rep=17928 rank=2 size=864: found=0 nodes=263053 lastcalls=262338 time=1s
+orbit 10 rep=18063 rank=2 size=12: found=0 nodes=337806 lastcalls=337022 time=1s
+orbit 11 rep=19565 rank=2 size=1944: found=0 nodes=189916 lastcalls=189276 time=0s
+DONE n=3 m=6 R=2 orbits 0..11: TOTAL found=0 nodes=3975900 time=13s

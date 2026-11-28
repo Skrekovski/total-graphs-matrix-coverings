@@ -1,0 +1,49 @@
+### 4 2 9
+q=4 t=2 k=9: orbits [96, 24, 36, 96, 2], fibre constraints 1280, clauses 196430
+  case 0 (orbit size 96): UNSAT (3.9s)
+  case 1 (orbit size 24): UNSAT (1.0s)
+  case 2 (orbit size 36): UNSAT (0.8s)
+  case 3 (orbit size 96): UNSAT (0.0s)
+  case 4 (orbit size 2): UNSAT (0.0s)
+RESULT ALL UNSAT
+### 4 3 14
+q=4 t=3 k=14: orbits [96, 24, 36, 96, 2], fibre constraints 1280, clauses 317534
+(run stopped by the wall-clock limit)
+TIMEOUT/ERR 4 3 14
+### 3 5 12
+q=3 t=5 k=12: orbits [36, 12, 12, 18, 1], fibre constraints 432, clauses 23396
+  case 0 (orbit size 36): UNSAT (6.0s)
+  case 1 (orbit size 12): UNSAT (0.7s)
+  case 2 (orbit size 12): UNSAT (0.0s)
+  case 3 (orbit size 18): UNSAT (0.0s)
+  case 4 (orbit size 1): UNSAT (0.0s)
+RESULT ALL UNSAT
+### 3 5 13
+q=3 t=5 k=13: orbits [36, 12, 12, 18, 1], fibre constraints 432, clauses 23506
+  case 0 (orbit size 36): UNSAT (52.6s)
+  case 1 (orbit size 12): UNSAT (2.1s)
+  case 2 (orbit size 12): UNSAT (0.0s)
+  case 3 (orbit size 18): UNSAT (0.0s)
+  case 4 (orbit size 1): UNSAT (0.0s)
+RESULT ALL UNSAT
+### 3 5 14
+q=3 t=5 k=14: orbits [36, 12, 12, 18, 1], fibre constraints 432, clauses 23612
+  case 0 (orbit size 36): UNSAT (762.0s)
+  case 1 (orbit size 12): UNSAT (11.1s)
+  case 2 (orbit size 12): UNSAT (0.0s)
+  case 3 (orbit size 18): UNSAT (0.0s)
+  case 4 (orbit size 1): UNSAT (0.0s)
+RESULT ALL UNSAT
+### 4 5 19
+q=4 t=5 k=19: orbits [96, 24, 36, 96, 2], fibre constraints 1280, clauses 176650
+(run stopped by the wall-clock limit)
+TIMEOUT/ERR 4 5 19
+### 4 5 20
+q=4 t=5 k=20: orbits [96, 24, 36, 96, 2], fibre constraints 1280, clauses 221882
+(run stopped by the wall-clock limit)
+TIMEOUT/ERR 4 5 20
+### 5 2 13
+q=5 t=2 k=13: orbits [200, 40, 80, 200, 100, 2, 1], fibre constraints 3000, clauses 1896888
+(run stopped by the wall-clock limit)
+TIMEOUT/ERR 5 2 13
+### 5 3 18

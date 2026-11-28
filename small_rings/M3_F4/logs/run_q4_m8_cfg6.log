@@ -1,0 +1,3 @@
+obnf q=4 m=8 kappa2=7 mergebudget=1 STAR=0 NORANK1=0 cfg=cfg/cfg_q4_m8.txt range 6..6
+cfg 6 [0 52 65 89 130 239 24 24] R:1792(1109778 nodes) G:1792(1109778) J:173080 nodes, hyp0-solutions 97208, coverings 0  time 8.84+14.32s
+DONE q=4 m=8 cfgs 6..6: J-nodes 173080 hyp0-solutions 97208 coverings 0 star-rejected 0 rank1-rejected 0 time 23.2s

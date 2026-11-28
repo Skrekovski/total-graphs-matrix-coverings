@@ -1,0 +1,25 @@
+PGammaL(2,9) on directions: order 1440
+FAM size 205740 orbits 252
+orbit sizes [180, 720, 720, 720, 1440, 360, 360, 180, 360, 1440, 720, 1440, 1440, 720, 720, 720, 720, 360, 720, 720, 120, 1440, 720, 1440, 1440, 720, 720, 1440, 360, 360, 720, 360, 180, 720, 720, 240, 360, 360, 1440, 720, 360, 360, 90, 1440, 720, 1440, 720, 720, 720, 360, 720, 1440, 1440, 1440, 720, 720, 360, 1440, 1440, 1440, 720, 720, 720, 1440, 720, 1440, 720, 1440, 720, 720, 720, 720, 360, 1440, 1440, 1440, 1440, 720, 1440, 1440, 720, 720, 720, 180, 720, 720, 720, 720, 120, 720, 720, 1440, 720, 720, 360, 180, 720, 360, 360, 360, 1440, 360, 180, 360, 180, 720, 1440, 360, 720, 360, 1440, 1440, 1440, 1440, 1440, 1440, 1440, 720, 1440, 720, 720, 1440, 1440, 1440, 720, 1440, 1440, 720, 720, 720, 1440, 720, 360, 1440, 720, 720, 720, 720, 720, 1440, 720, 360, 720, 1440, 720, 360, 720, 360, 1440, 1440, 1440, 720, 1440, 720, 360, 1440, 180, 720, 720, 720, 720, 360, 720, 720, 720, 240, 720, 30, 1440, 1440, 1440, 1440, 720, 720, 360, 720, 360, 1440, 360, 720, 360, 720, 1440, 360, 360, 360, 360, 180, 720, 360, 1440, 720, 1440, 720, 360, 720, 1440, 360, 360, 720, 720, 1440, 180, 360, 1440, 1440, 720, 1440, 720, 1440, 1440, 720, 1440, 1440, 720, 720, 1440, 720, 240, 1440, 1440, 1440, 1440, 720, 1440, 1440, 720, 720, 120, 180, 720, 360, 360, 240, 720, 720, 360, 720, 720, 720, 720, 720, 360, 90, 360, 90, 360, 1440, 360, 720, 180, 360]
+partitions of 16, <=8 parts, max<=7: 120 missing from file: 0
+Baer sublines: 30
+AGammaL(2,9) order 933120
+case 20: 64 ALLSAT solutions; independent checker: {'OK': 64}
+  classA: stabiliser 6, normalised images 48, accepted by checker 48, rejected 0
+  classB: stabiliser 12, normalised images 16, accepted by checker 16, rejected 0
+  classes pairwise inequivalent: True; union of accepted normalised images == ALLSAT set: True; rejected reasons {}
+  my canonisation of the ALLSAT set: 2 classes, sizes [16, 48], all equal to class-file reps: True
+case 56: 64 ALLSAT solutions; independent checker: {'OK': 64}
+  class1: stabiliser 6, normalised images 16, accepted by checker 16, rejected 0
+  class2: stabiliser 12, normalised images 8, accepted by checker 8, rejected 0
+  class3: stabiliser 2, normalised images 16, accepted by checker 16, rejected 0
+  class4: stabiliser 2, normalised images 16, accepted by checker 16, rejected 0
+  class5: stabiliser 4, normalised images 8, accepted by checker 8, rejected 0
+  classes pairwise inequivalent: True; union of accepted normalised images == ALLSAT set: True; rejected reasons {}
+  my canonisation of the ALLSAT set: 5 classes, sizes [8, 8, 16, 16, 16], all equal to class-file reps: True
+case 71: 24 ALLSAT solutions; independent checker: {'OK': 24}
+  class1: stabiliser 3, normalised images 16, accepted by checker 16, rejected 0
+  class2: stabiliser 6, normalised images 8, accepted by checker 8, rejected 0
+  classes pairwise inequivalent: True; union of accepted normalised images == ALLSAT set: True; rejected reasons {}
+  my canonisation of the ALLSAT set: 2 classes, sizes [8, 16], all equal to class-file reps: True
+

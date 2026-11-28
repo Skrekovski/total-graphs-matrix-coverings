@@ -1,0 +1,6 @@
+n=3 q=3 N=19683 singular=8451 m=6
+r=1 |G_r|=373248 orbits(d3)=15
+ r=1 d3 orbit 3/15 rep=13122 size=1 stab=373248(used 301) orbits4=15 nodes4=2 t=1.0s
+ r=1 d3 orbit 4/15 rep=9 size=24 stab=15552(used 305) orbits4=49 nodes4=6 t=1.2s
+ r=1 d3 orbit 5/15 rep=729 size=24 stab=15552(used 305) orbits4=65 nodes4=8 t=1.4s
+RESULT n=3 q=3 m=6 r=1..1: NO COVERING  (nodes3=3 nodes4=16 leaves=77 found=0 time=1.4s)

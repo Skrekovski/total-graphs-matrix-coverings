@@ -1,0 +1,18 @@
+RESULT case20_classA.txt dim=7 projective_assignments=597872 coverings=0
+REJECTION_FIBRES case20_classA.txt: (0,6):597872
+RESULT case20_classB.txt dim=7 projective_assignments=597872 coverings=0
+REJECTION_FIBRES case20_classB.txt: (0,7):597872
+RESULT case56_class1.txt dim=7 projective_assignments=597872 coverings=0
+REJECTION_FIBRES case56_class1.txt: (0,3):596414 (0,4):1134 (0,5):162 (1,2):162
+RESULT case56_class2.txt dim=7 projective_assignments=597872 coverings=0
+REJECTION_FIBRES case56_class2.txt: (0,3):596414 (0,4):1134 (0,5):162 (1,2):162
+RESULT case56_class3.txt dim=5 projective_assignments=7382 coverings=0
+REJECTION_FIBRES case56_class3.txt: (0,6):7382
+RESULT case56_class4.txt dim=5 projective_assignments=7382 coverings=0
+REJECTION_FIBRES case56_class4.txt: (0,6):7382
+RESULT case56_class5.txt dim=5 projective_assignments=7382 coverings=0
+REJECTION_FIBRES case56_class5.txt: (0,6):7382
+RESULT case71_class1.txt dim=5 projective_assignments=7382 coverings=0
+REJECTION_FIBRES case71_class1.txt: (0,6):7382
+RESULT case71_class2.txt dim=5 projective_assignments=7382 coverings=0
+REJECTION_FIBRES case71_class2.txt: (0,6):7382

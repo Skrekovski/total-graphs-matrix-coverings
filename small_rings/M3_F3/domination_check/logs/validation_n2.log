@@ -1,0 +1,66 @@
+q=2 m=2 A RESULT NONE | NOSYM: RESULT NONE
+q=2 m=2 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=2 m=3 A RESULT NONE | NOSYM: RESULT NONE
+q=2 m=3 B STOP after first solution | NOSYM: STOP after first solution
+q=2 m=4 A RESULT NONE | NOSYM: RESULT NONE
+q=2 m=4 B STOP after first solution | NOSYM: STOP after first solution
+q=2 m=5 A RESULT NONE | NOSYM: RESULT NONE
+q=2 m=5 B STOP after first solution | NOSYM: STOP after first solution
+q=2 m=6 A RESULT NONE | NOSYM: RESULT NONE
+q=2 m=6 B STOP after first solution | NOSYM: STOP after first solution
+q=2 m=7 A RESULT NONE | NOSYM: RESULT NONE
+q=2 m=7 B STOP after first solution | NOSYM: STOP after first solution
+q=2 m=8 A RESULT NONE | NOSYM: RESULT NONE
+q=2 m=8 B STOP after first solution | NOSYM: STOP after first solution
+q=2 m=9 A RESULT NONE | NOSYM: RESULT NONE
+q=2 m=9 B STOP after first solution | NOSYM: STOP after first solution
+q=3 m=2 A RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=3 m=2 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=3 m=3 A RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=3 m=3 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=3 m=4 A STOP after first solution | NOSYM: STOP after first solution
+q=3 m=4 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=3 m=5 A STOP after first solution | NOSYM: STOP after first solution
+q=3 m=5 B STOP after first solution | NOSYM: STOP after first solution
+q=3 m=6 A STOP after first solution | NOSYM: STOP after first solution
+q=3 m=6 B STOP after first solution | NOSYM: STOP after first solution
+q=3 m=7 A STOP after first solution | NOSYM: STOP after first solution
+q=3 m=7 B STOP after first solution | NOSYM: STOP after first solution
+q=3 m=8 A STOP after first solution | NOSYM: STOP after first solution
+q=3 m=8 B STOP after first solution | NOSYM: STOP after first solution
+q=3 m=9 A STOP after first solution | NOSYM: STOP after first solution
+q=3 m=9 B STOP after first solution | NOSYM: STOP after first solution
+q=4 m=2 A RESULT NONE | NOSYM: RESULT NONE
+q=4 m=2 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=4 m=3 A RESULT NONE | NOSYM: RESULT NONE
+q=4 m=3 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=4 m=4 A RESULT NONE | NOSYM: RESULT NONE
+q=4 m=4 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=4 m=5 A RESULT NONE | NOSYM: RESULT NONE
+q=4 m=5 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=4 m=6 A RESULT NONE | NOSYM: RESULT NONE
+q=4 m=6 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.1s
+q=4 m=7 A RESULT NONE | NOSYM: RESULT NONE
+q=4 m=7 B STOP after first solution | NOSYM: STOP after first solution
+q=4 m=8 A RESULT NONE | NOSYM: RESULT NONE
+q=4 m=8 B STOP after first solution | NOSYM: STOP after first solution
+q=4 m=9 A RESULT NONE | NOSYM: RESULT NONE
+q=4 m=9 B STOP after first solution | NOSYM: STOP after first solution
+q=5 m=2 A RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=2 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=3 A RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=3 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=4 A RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=4 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=5 A RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=5 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=6 A RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=6 B RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.0s
+q=5 m=7 A RESULT NONE  solutions=0  total 0.0s | NOSYM: RESULT NONE  solutions=0  total 0.7s
+q=5 m=7 B RESULT NONE  solutions=0  total 0.1s | NOSYM: RESULT NONE  solutions=0  total 2.8s
+q=5 m=8 A STOP after first solution | NOSYM: STOP after first solution
+q=5 m=8 B RESULT NONE  solutions=0  total 4.7s | NOSYM: RESULT NONE  solutions=0  total 427.3s
+q=5 m=9 A STOP after first solution | NOSYM: STOP after first solution
+q=5 m=9 B STOP after first solution | NOSYM: STOP after first solution
+
+[exited with code 0]

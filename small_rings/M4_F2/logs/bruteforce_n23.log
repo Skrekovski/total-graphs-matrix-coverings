@@ -1,0 +1,3 @@
+n=2: coverings with 2 members containing 0: 0; canonical 3-set covers: True; total dominating: True
+n=3: coverings with 3 members containing 0: 0; canonical 4-set covers: True; total dominating: True
+kappa(M_2(F_2)) = 3, kappa(M_3(F_2)) = 4: OK

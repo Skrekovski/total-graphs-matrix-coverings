@@ -1,0 +1,11 @@
+q=9 m=15 k=6: free lines 24 (incl. L), open points 76, closed empty points 0, occupied points 15
+Theorem 1 violations (free v): 0    Proposition 3 violations: 0
+(weight of v, b(v), set of j in (k,q) with c_j(v,.) not identically 0 on rational points) : number of lines
+   (0, 0, ()) : 24
+   (2, 0, ()) : 54
+   (3, 0, ()) : 12
+   (6, 0, ()) : 1
+
+real	0m0.874s
+user	0m0.860s
+sys	0m0.011s

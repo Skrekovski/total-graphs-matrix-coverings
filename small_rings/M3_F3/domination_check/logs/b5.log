@@ -1,0 +1,41 @@
+n=3 q=3 m=5 part=B  |M|=19683 singular=8451 invertible=11232
+universe 11232, candidates 19682, |T[x]| min 8451 max 8451
+tables built 7.2s
+level 1: x0=6643, 8451 candidates in 15 orbits
+  level2: |H|=192 x1=6644 |Stab_H(x1)|=192 |K|=8451 orbits=173
+orbit 0 rep 2 size 117: sols 0 nodes 1 173 365 0  0.3s
+  level2: |H|=16 x1=6591 |Stab_H(x1)|=16 |K|=8391 orbits=1230
+orbit 1 rep 30 size 1404: sols 0 nodes 1 1230 173 0  1.1s
+  level2: |H|=24 x1=6595 |Stab_H(x1)|=24 |K|=7788 orbits=806
+orbit 2 rep 34 size 936: sols 0 nodes 1 806 96 0  0.7s
+  level2: |H|=24 x1=6716 |Stab_H(x1)|=24 |K|=7410 orbits=768
+orbit 3 rep 38 size 936: sols 0 nodes 1 768 107 0  0.7s
+  level2: |H|=192 x1=6725 |Stab_H(x1)|=192 |K|=7026 orbits=145
+orbit 4 rep 164 size 117: sols 0 nodes 1 145 44 0  0.2s
+  level2: |H|=192 x1=819 |Stab_H(x1)|=192 |K|=6570 orbits=137
+orbit 5 rep 819 size 117: sols 0 nodes 1 137 5 0  0.2s
+  level2: |H|=24 x1=822 |Stab_H(x1)|=24 |K|=6888 orbits=715
+orbit 6 rep 822 size 936: sols 0 nodes 1 715 14 0  0.6s
+  level2: |H|=24 x1=829 |Stab_H(x1)|=24 |K|=6444 orbits=665
+orbit 7 rep 829 size 936: sols 0 nodes 1 665 12 0  0.5s
+  level2: |H|=36 x1=851 |Stab_H(x1)|=36 |K|=6174 orbits=462
+orbit 8 rep 851 size 624: sols 0 nodes 1 462 9 0  0.4s
+  level2: |H|=32 x1=853 |Stab_H(x1)|=32 |K|=5895 orbits=477
+orbit 9 rep 853 size 702: sols 0 nodes 1 477 11 0  0.3s
+  level2: |H|=32 x1=858 |Stab_H(x1)|=32 |K|=5595 orbits=455
+orbit 10 rep 858 size 702: sols 0 nodes 1 455 11 0  0.3s
+  level2: |H|=32 x1=863 |Stab_H(x1)|=32 |K|=5322 orbits=434
+orbit 11 rep 863 size 702: sols 0 nodes 1 434 11 0  0.3s
+  level2: |H|=192 x1=900 |Stab_H(x1)|=192 |K|=4815 orbits=100
+orbit 12 rep 900 size 117: sols 0 nodes 1 100 1 0  0.1s
+  level2: |H|=216 x1=910 |Stab_H(x1)|=216 |K|=4968 orbits=95
+orbit 13 rep 910 size 104: sols 0 nodes 1 95 1 0  0.1s
+  level2: |H|=22464 x1=13286 |Stab_H(x1)|=22464 |K|=4941 orbits=10
+orbit 14 rep 13286 size 1: sols 0 nodes 1 10 0 0  9.5s
+level-2 orbits total 6672
+r2 nodes pruned 6485, big candidates total 860
+RESULT NONE  solutions=0  total 22.5s
+
+real	0m31.942s
+user	0m22.216s
+sys	0m0.334s

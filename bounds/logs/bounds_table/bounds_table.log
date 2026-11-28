@@ -1,0 +1,66 @@
+c_0 = 1.667314 (root of 8x^3+29x^2-49x-36),  sqrt7-1 = 1.645751
+[1] arithmetic in the proof of kappa >= b(q)+1
+  ok   8(F_q(V)+38(q+1)) = -352-4736x-2028x^2-300x^3-15x^4 (x=q-7), and -q^2+13q-4 <= 38, for 7 <= q < 400
+  ok   F_q''(V) = -(q+1)^2, F_q increasing convexity sign, F_q'(V) = (5q+9)(3q^2-10q-1)/4, 7 <= q < 400
+[2] values quoted in the note
+  ok   pair count: 26,41,44,52,80,105,133,166,327 for q=16,25,27,32,49,64,81,101,199
+  ok   cubic bound: 27,42,45,53,82,107,135,168,332,427,1707 for q=16,...,199,256,1024
+  ok   pair count >= b(q)+1 (Bruen/Blokhuis form) for all prime powers 16 <= q < 3000
+       equality cases: [17, 19]
+       min over prime powers 25 <= q < 3000 of m_0(q) - c_0 q = -0.5231
+  ok   m_0(q) >= c_0 q - 0.53 for all prime powers 25 <= q < 3000
+       prime powers q < 600 where the criterion C0 is not monotone in m above m_0: []
+[3] leading term of Psi(q, xq)
+  ok   |Psi(q,m)/q^4 - G(m/q)| = O(1/q) on samples (x = 1.6, 5/3, 1.7, 2)
+[4] comparison of the bounds (best bound listed; b(q)+1 uses the lower bounds of Bruen and Blokhuis for b(q))
+     q    p  h |  b(q)+1  pair3D  cubic  2q-q/p | best      2q-1
+     3    3  1 |       5       4      5       5 | b(q)+1/cubic/2q-q/p     5
+     4    2  2 |       7       6      6       6 | b(q)+1             7
+     5    5  1 |       9       8      8       9 | b(q)+1/2q-q/p      9
+     7    7  1 |      13      11     12      13 | b(q)+1/2q-q/p     13
+     8    2  3 |      13      13     13      12 | b(q)+1/pair3D/cubic    15
+     9    3  2 |      14      14     15      15 | cubic/2q-q/p      17
+    11   11  1 |      19      18     18      21 | 2q-q/p            21
+    13   13  1 |      22      21     22      25 | 2q-q/p            25
+    16    2  4 |      22      26     27      24 | cubic             31
+    17   17  1 |      28      28     28      33 | 2q-q/p            33
+    19   19  1 |      31      31     32      37 | 2q-q/p            37
+    23   23  1 |      37      38     38      45 | 2q-q/p            45
+    25    5  2 |      32      41     42      45 | 2q-q/p            49
+    27    3  3 |      35      44     45      45 | cubic/2q-q/p      53
+    29   29  1 |      46      47     48      57 | 2q-q/p            57
+    31   31  1 |      49      51     52      61 | 2q-q/p            61
+    32    2  5 |      40      52     53      48 | cubic             63
+    37   37  1 |      58      61     62      73 | 2q-q/p            73
+    41   41  1 |      64      67     68      81 | 2q-q/p            81
+    43   43  1 |      67      70     72      85 | 2q-q/p            85
+    47   47  1 |      73      77     78      93 | 2q-q/p            93
+    49    7  2 |      58      80     82      91 | 2q-q/p            97
+    53   53  1 |      82      87     88     105 | 2q-q/p           105
+    59   59  1 |      91      97     98     117 | 2q-q/p           117
+    61   61  1 |      94     100    102     121 | 2q-q/p           121
+    64    2  6 |      74     105    107      96 | cubic            127
+    81    3  4 |      92     133    135     135 | cubic/2q-q/p     161
+   101  101  1 |     154     166    168     201 | 2q-q/p           201
+   121   11  2 |     134     199    202     231 | 2q-q/p           241
+   125    5  3 |     139     205    208     225 | 2q-q/p           249
+   128    2  7 |     142     210    213     192 | cubic            255
+   169   13  2 |     184     278    282     325 | 2q-q/p           337
+   199  199  1 |     301     327    332     397 | 2q-q/p           397
+   243    3  5 |     261     400    405     405 | cubic/2q-q/p     485
+   256    2  8 |     274     421    427     384 | cubic            511
+   343    7  3 |     364     564    572     637 | 2q-q/p           685
+   512    2  9 |     537     842    854     768 | cubic           1023
+   625    5  4 |     652    1028   1042    1125 | 2q-q/p          1249
+   729    3  6 |     758    1199   1215    1215 | cubic/2q-q/p    1457
+  1024    2 10 |    1058    1685   1707    1536 | cubic           2047
+  summary over prime powers q <= 1024 (class, best bound(s)): count
+     ('p=2,h>=2', 'b(q)+1') 1
+     ('p=2,h>=2', 'b(q)+1/pair3D/cubic') 1
+     ('p=2,h>=2', 'cubic') 7
+     ('p=3,h>=2', 'cubic/2q-q/p') 5
+     ('p>=5,h>=2', '2q-q/p') 12
+     ('prime', '2q-q/p') 168
+     ('prime', 'b(q)+1/2q-q/p') 2
+     ('prime', 'b(q)+1/cubic/2q-q/p') 1
+ALL CHECKS PASSED

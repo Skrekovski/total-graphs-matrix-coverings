@@ -1,0 +1,584 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\file}[1]{\texttt{#1}}
+\title{The polynomial method for $\kappa(M_n(\F_q))$:\\
+a fibre Nullstellensatz criterion, and a second proof of\\
+$\kappa(M_2(\F_p))=2p-1$ for every prime $p$}
+\author{D.~Dol\v{z}an and R.~\v{S}krekovski}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $D\subseteq M_n(\F_q)$ let $W(D)=\{X:\det(X+d)\ne0\ \forall d\in D\}$ and let
+$\kappa(M_n(\F_q))$ be the least $|D|$ with $W(D)=\varnothing$; it is conjectured that
+$\kappa=n(q-1)+1$. We apply the Combinatorial Nullstellensatz~\cite{Alon} not to
+$f_D=\prod_d\det(X+d)$ on all of $M_n$ (where the leading form $\det^m$ is useless) but
+to its restriction to the \emph{rank-one fibres} $X_0+\F_q^n r^{T}$, on which every factor is
+affine-linear. This gives a criterion whose threshold is exactly $|D|\le n(q-1)$
+(Proposition~\ref{P:crit}). For $n=2$ and $q=p$ prime the criterion says that for every column
+$v$ the form $\prod_{d\in D}(x_0+x_1(dv)_1+x_2(dv)_2)$ lies in $(x_0^p,x_1^p,x_2^p)$
+(Lemma~\ref{L:J}). We prove that a product of at most $2p-2$ linear forms lying in this ideal
+has $p$ factors through a common point (Theorem~\ref{T:SC}; the proof uses a vanishing
+Jacobian). Together with an elementary lemma on rank-one hyperplanes this gives a second
+proof of
+\[
+\kappa(M_2(\F_p))=2p-1\qquad\text{for every prime }p
+\]
+(Theorem~\ref{T:main}); a different proof, based on R\'edei-type lacunary polynomials and
+Lucas' theorem, is given in~\cite{DS2}. Every step has also been tested numerically
+(Section~\ref{S:num}). For prime powers the method gives necessary conditions but not the
+conjecture ($q=4$: hyperovals are genuine exceptions to the key classification). For $n\ge3$
+the criterion certifies every tested set, and all $3$-subsets of $M_3(\F_2)$ exhaustively.
+A Delsarte-type linear programming bound for the bilinear forms scheme is weak: it gives only
+$q+1$ for $n=2$ (Table~\ref{Tab:LP}). Approaches that do not work are recorded, with reasons,
+in Section~\ref{S:dead}. This note is supplementary material to~\cite{DS1,DS2}.
+\end{abstract}
+
+\tableofcontents
+
+\paragraph{Notation.} $q$ is a prime power, $p$ a prime. For a multiset $D$ of matrices,
+$m=|D|$ counts multiplicities. For $y,u\in\F_q^2$ put $y\wedge u=y_1u_2-y_2u_1$.
+The standard facts used are: $\sum_{t\in\F_q}t^{j}=0$ for $0\le j\le q-2$ (with $0^0=1$) and
+$\sum_{t\in\F_q}t^{q-1}=-1$.
+
+\section{The fibre criterion}\label{S:crit}
+
+\begin{lemma}[top form]\label{L:top}
+Let $f\in\F_q[u_1,\dots,u_k]$ have degree $t$ and vanish on $\F_q^k$. Then its homogeneous
+part $f_t$ of degree $t$ lies in the ideal $(u_1^q,\dots,u_k^q)$.
+\end{lemma}
+\begin{proof}
+Replacing repeatedly a monomial divisible by $u_i^q$ by the same monomial with $u_i^q$ replaced
+by $u_i$ writes $f=\sum_i(u_i^q-u_i)h_i+r$ with $\deg h_i\le t-q$ and $r$ reduced (all exponents
+$\le q-1$). Then $r$ vanishes on $\F_q^k$, so $r=0$. Comparing parts of degree $t$ gives
+$f_t=\sum_iu_i^q(h_i)_{t-q}$.
+\end{proof}
+
+Note that $(u_1^q,\dots,u_k^q)$ is invariant under linear substitutions over $\F_q$ and is a
+monomial ideal: a form lies in it if and only if each of its monomials has an exponent $\ge q$.
+
+\begin{proposition}[fibre criterion]\label{P:crit}
+Let $D$ be a multiset in $M_n(\F_q)$, $X_0\in M_n(\F_q)$ and $r\in\F_q^n\setminus\{0\}$. Put
+\[
+G(u)=\prod_{d\in D}r^{T}\adj(X_0+d)\,u\in\F_q[u_1,\dots,u_n].
+\]
+If $G\notin(u_1^q,\dots,u_n^q)$, then $X_0+ur^{T}\in W(D)$ for some $u\in\F_q^n$.
+In particular $W(D)\ne\varnothing$. The hypothesis can hold only if $|D|\le n(q-1)$.
+\end{proposition}
+\begin{proof}
+For every matrix $M$, $\det(M+ur^{T})=\det M+r^{T}\adj(M)u$. Hence
+$f(u)=\prod_{d}\det(X_0+d+ur^{T})$ is a product of $|D|$ polynomials of degree $\le1$ whose
+linear parts multiply to $G$. If $G\ne0$, then $\deg f=|D|$ and $f_{|D|}=G$, so by
+Lemma~\ref{L:top} $f$ does not vanish identically on $\F_q^n$. A form of degree $>n(q-1)$
+in $n$ variables always lies in the ideal.
+\end{proof}
+
+So the threshold $n(q-1)$ of the conjecture appears as the top degree $n(q-1)$ of the reduced
+monomials in $n$ variables, exactly as in the Jamison/Brouwer--Schrijver theorem; the
+difference is that here the hyperplanes have prescribed \emph{directions} and arbitrary
+positions, and one is free to choose the fibre.
+
+\paragraph{The case $n=2$.} For a multiset $\cP$ of points of $\F_q^2$ define
+\[
+F_\cP(x_0,x_1,x_2)=\prod_{P\in\cP}(x_0+P_1x_1+P_2x_2),\qquad
+G_{\cP,a}(u)=\prod_{P\in\cP}\bigl((P-a)\wedge u\bigr)\quad(a\in\F_q^2).
+\]
+Since $(P-a)\wedge u=x_0+P_1x_1+P_2x_2$ for $x_1=u_2$, $x_2=-u_1$, $x_0=-a_1x_1-a_2x_2$,
+\begin{equation}\label{E:restr}
+G_{\cP,a}(u_1,u_2)=F_\cP(-a_1x_1-a_2x_2,\,x_1,\,x_2)\big|_{x_1=u_2,\ x_2=-u_1},
+\end{equation}
+that is, $G_{\cP,a}$ is the restriction of $F_\cP$ to the plane $x_0+a_1x_1+a_2x_2=0$.
+
+\begin{definition}\label{D:bad}
+A multiset $\cP$ of points of $\F_q^2$ is \emph{bad} if $G_{\cP,a}\in(u_1^q,u_2^q)$ for every
+$a\in\F_q^2$, and \emph{good} otherwise.
+\end{definition}
+
+\begin{corollary}\label{C:n2}
+Let $D$ be a multiset in $M_2(\F_q)$, $v\in\F_q^2\setminus\{0\}$ and $a\in\F_q^2$. If
+$G_{Dv,a}\notin(u_1^q,u_2^q)$, where $Dv=\{dv:d\in D\}$ (a multiset), then there is
+$X\in W(D)$ with $Xv=-a$. Consequently, if $D$ is a covering, then $Dv$ is bad for every
+$v\ne0$, and (apply this to $D^{T}$) so is $\{d^{T}v:d\in D\}$.
+\end{corollary}
+\begin{proof}
+Choose $v'$ with $\det[v\ v']=1$. The matrices $X$ with $Xv=-a$ are parametrised by $u=Xv'$,
+and $\det(X+d)=\det[(X+d)v,(X+d)v']=(dv-a)\wedge(u+dv')$ is affine-linear in $u$ with linear
+part $(dv-a)\wedge u$. Apply Lemma~\ref{L:top} as in Proposition~\ref{P:crit}.
+\end{proof}
+
+For $m=2q-2$ the condition $G_{\cP,a}\in(u_1^q,u_2^q)$ is the single equation
+``coefficient of $u_1^{q-1}u_2^{q-1}$ is zero'', equivalently
+\begin{equation}\label{E:sum}
+\sum_{\ell\ni a}\ \prod_{P\in\cP}\ell(P)=0,
+\end{equation}
+the sum being over the $q+1$ lines through $a$ (each given by an affine function $\ell$; the
+product does not depend on its normalisation because the degree is $2(q-1)$). Only lines
+missing $\cP$ contribute. In particular \emph{a point lying on exactly one line that misses
+$\cP$ certifies $W(D)\ne\varnothing$}. If $\cP$ met every line, it would be an affine blocking
+set and Jamison's theorem would give $|\cP|\ge2q-1$; thus the criterion is a weighted
+refinement of the Jamison bound in the planes through $L_\infty$.
+
+\section{Prime fields: from lines to the ideal $(x_0^p,x_1^p,x_2^p)$}
+
+From now on $p$ is a prime, $S=\F_p[x_0,x_1,x_2]$ and $J=(x_0^p,x_1^p,x_2^p)$.
+
+\begin{lemma}\label{L:J}
+Let $\cP$ be a multiset of $m\le2p-2$ points of $\F_p^2$. Then $\cP$ is bad if and only if
+$F_\cP\in J$.
+\end{lemma}
+\begin{proof}
+If $F_\cP\in J$, then by \eqref{E:restr} every $G_{\cP,a}$ lies in the image of $J$, which is
+contained in $(x_1^p,x_2^p)$ because $(-a_1x_1-a_2x_2)^p=-a_1x_1^p-a_2x_2^p$.
+
+Conversely, let $\cP$ be bad and write $F_\cP=\bar F+(\text{element of }J)$ with
+$\bar F=\sum_\alpha c_\alpha x^\alpha$ over the exponent vectors with all $\alpha_i\le p-1$ and
+$|\alpha|=m$. Then $\bar F(-a_1x_1-a_2x_2,x_1,x_2)\in(x_1^p,x_2^p)$ for all $a\in\F_p^2$. For
+$i,j\le p-1$ with $i+j=m$, the coefficient of $x_1^ix_2^j$ in it is
+\[
+\sum_{\alpha:\ \alpha_1\le i,\ \alpha_2\le j}(-1)^{\alpha_0}c_\alpha\binom{\alpha_0}{i-\alpha_1}
+ a_1^{\,i-\alpha_1}a_2^{\,j-\alpha_2}.
+\]
+This is a polynomial in $(a_1,a_2)$ with exponents $\le p-1$, in which distinct $\alpha$ give
+distinct monomials, and it vanishes on $\F_p^2$; hence every coefficient is zero. Given
+$\alpha$, a pair $(i,j)$ with $\alpha_1\le i\le p-1$, $\alpha_2\le j\le p-1$, $i+j=m$ exists
+because $\alpha_1+\alpha_2\le m\le2p-2$. As $\alpha_0\le p-1$, the binomial coefficient is a
+unit modulo $p$. So $c_\alpha=0$ for all $\alpha$.
+\end{proof}
+
+For a prime power $q=p^h$, $h\ge2$, the last step fails (the binomial coefficients may vanish
+modulo $p$), and the two notions differ; see Remark~\ref{R:q4}.
+
+\section{Products of linear forms in $J$}\label{S:SC}
+
+\begin{theorem}\label{T:SC}
+Let $p$ be a prime and let $F=\prod_{i=1}^m\ell_i$ be a product of $m\le2p-2$ nonzero linear
+forms $\ell_i\in S$. Assume that $F\in J$ and that $F(O)\ne0$ for some $O\in\F_p^3$. Then
+$m\ge p$ and there is $w\in\F_p^3\setminus\{0\}$ such that $\ell_i(w)=0$ for at least $p$
+indices $i$.
+\end{theorem}
+
+The hypothesis $F(O)\ne0$ cannot be dropped: the product of the $p+1$ lines through a point,
+$x_0^px_1-x_0x_1^p$, lies in $J$. The proof occupies the rest of this section. Since $J$
+contains no nonzero form of degree $<p$, we have $m\ge p$; put $b=m-p\in\{0,\dots,p-2\}$ and
+argue by induction on $b$.
+
+\paragraph{Step 0: the vector $\bA$.} $F=x_0^pA_0+x_1^pA_1+x_2^pA_2$ with forms $A_i$ of degree
+$b$. The $A_i$ are unique: since $\deg F<2p$, no monomial of $F$ has two exponents $\ge p$, so
+each monomial of $F$ is assigned to exactly one $x_i^p$. Write $\bA=(A_0,A_1,A_2)$ and
+$F=\bA\cdot x^{(p)}$, where $x^{(p)}=(x_0^p,x_1^p,x_2^p)$. For $g\in\GL_3(\F_p)$ we have
+$(gx)^{(p)}=g\,x^{(p)}$, hence
+\begin{equation}\label{E:cov}
+F(gx)=\bA'(x)\cdot x^{(p)},\qquad \bA'(x)=g^{T}\bA(gx),\qquad
+\Jac(\bA')(x)=\det(g)^2\,\Jac(\bA)(gx),
+\end{equation}
+where $\Jac(\bA)=\det(\partial A_i/\partial x_j)$. So all hypotheses and the conclusion are
+invariant under $\GL_3(\F_p)$.
+
+If $b=0$, the $A_i=c_i$ are constants and $F=\sum c_ix_i^p=(\sum c_ix_i)^p$; all $\ell_i$ are
+proportional and any $w\ne0$ in their common kernel works. Let $b\ge1$. Write
+$F=c\prod_{i=1}^{m'}L_i^{\mu_i}$ with pairwise non-proportional linear forms $L_i$. If some
+$\mu_i\ge p$ we are done, so assume $\mu_i\le p-1$ for all $i$.
+
+\paragraph{Step 1: at most $b+1$ distinct factors.} Put $E=x_0A_0+x_1A_1+x_2A_2$, a form of
+degree $b+1\le p-1$. Since $t^p=t$ on $\F_p$, $E(u)=F(u)$ for all $u\in\F_p^3$. Thus
+$E(O)\ne0$, so $E\ne0$, and $E$ vanishes at all $\F_p$-points of each plane $L_i=0$. The
+restriction of $E$ to that plane is a binary form of degree $\le p-1$ with $p+1$ projective
+zeros, hence zero, so $L_i\mid E$. Therefore $\prod_{i\le m'}L_i$ divides $E$ and
+\begin{equation}\label{E:mprime}
+m'\le b+1 .
+\end{equation}
+
+\paragraph{Step 2: local shape at a factor.} Fix $i$, write $\mu=\mu_i$, and use \eqref{E:cov}
+to assume $L_i=x_2$. Then $F=x_2^\mu F_1$ with $x_2\nmid F_1$. As $J$ is a monomial ideal and
+$\mu<p$, every monomial of $F_1$ lies in $(x_0^p,x_1^p,x_2^{p-\mu})$, so
+$F_1=x_0^pA_0'+x_1^pA_1'+x_2^{p-\mu}A_2'$ and, by the uniqueness in Step~0,
+\begin{equation}\label{E:local}
+A_0=x_2^{\mu}A_0',\qquad A_1=x_2^{\mu}A_1',\qquad
+F_1(x_0,x_1,0)=x_0^p\alpha_0+x_1^p\alpha_1,\quad \alpha_j:=A_j'(x_0,x_1,0).
+\end{equation}
+
+\paragraph{Step 3: the Jacobian vanishes.} Keep the coordinates of Step~2 and let $e_3=(0,0,1)$. The Jacobian
+matrix has rows $\nabla A_j=x_2^\mu\nabla A_j'+\mu x_2^{\mu-1}A_j'e_3$ ($j=0,1$) and
+$\nabla A_2$; expanding the determinant by multilinearity gives
+\begin{equation}\label{E:jac}
+\Jac(\bA)=x_2^{2\mu}\det(\nabla A_0',\nabla A_1',\nabla A_2)
++\mu x_2^{2\mu-1}\bigl(A_0'\det(e_3,\nabla A_1',\nabla A_2)+A_1'\det(\nabla A_0',e_3,\nabla A_2)\bigr),
+\end{equation}
+because the term with two rows $e_3$ vanishes. Hence $L_i^{2\mu_i-1}\mid\Jac(\bA)$ for every
+$i$ (by \eqref{E:cov}), and $\prod_iL_i^{2\mu_i-1}$, of degree $2m-m'$, divides $\Jac(\bA)$,
+which has degree $3(b-1)$. By \eqref{E:mprime},
+$2m-m'\ge2p+b-1>3b-3$ (as $b\le p-2$). Therefore
+\[
+\Jac(\bA)=0 .
+\]
+
+\paragraph{Step 4: conclusion.} Fix a factor, in the coordinates of Step~2. Dividing
+\eqref{E:jac} by $x_2^{2\mu-1}$, reducing modulo $x_2$ and using $\mu\not\equiv0\pmod p$ we get,
+with $\gamma=A_2(x_0,x_1,0)$ (a binary form of degree $b$) and $\partial_j=\partial/\partial x_j$,
+\[
+\partial_1\gamma\,(\alpha_0\partial_0\alpha_1-\alpha_1\partial_0\alpha_0)
+-\partial_0\gamma\,(\alpha_0\partial_1\alpha_1-\alpha_1\partial_1\alpha_0)=0 .
+\]
+Put $U=\alpha_0\partial_0\alpha_1-\alpha_1\partial_0\alpha_0$ and
+$U'=\alpha_0\partial_1\alpha_1-\alpha_1\partial_1\alpha_0$. Euler's identity for the binary forms
+$\alpha_0,\alpha_1$ (both of degree $b-\mu$) gives $x_0U+x_1U'=0$, so $U=x_1\omega$ and
+$U'=-x_0\omega$ for a form $\omega$. The displayed identity becomes
+$\omega\,(x_1\partial_1\gamma+x_0\partial_0\gamma)=b\,\omega\,\gamma=0$, and $b\not\equiv0\pmod p$.
+So $\gamma=0$ or $\omega=0$.
+
+\emph{Case $\omega=0$.} Then $\alpha_0\,d\alpha_1=\alpha_1\,d\alpha_0$. By \eqref{E:local} and
+$x_2\nmid F_1$, $(\alpha_0,\alpha_1)\ne(0,0)$. Write $\alpha_j=g\beta_j$ with
+$\gcd(\beta_0,\beta_1)=1$ (if one $\alpha_j$ is zero take the other as $g$). Then
+$\beta_0\,d\beta_1=\beta_1\,d\beta_0$, so $\beta_1$ divides each partial derivative of $\beta_1$,
+which has smaller degree; hence $d\beta_1=0$, and likewise $d\beta_0=0$. Forms of degree $<p$
+with zero differential are constants. Thus
+\[
+F_1(x_0,x_1,0)=g\cdot(\beta_0x_0^p+\beta_1x_1^p)=g\cdot(\beta_0x_0+\beta_1x_1)^p,\qquad
+(\beta_0,\beta_1)\in\F_p^2\setminus\{0\}.
+\]
+The left-hand side is the product of the restrictions to $x_2=0$ of the factors of $F_1$; by
+unique factorisation at least $p$ of them are proportional to $\beta_0x_0+\beta_1x_1$ on
+$x_2=0$, that is, they vanish at $w=(\beta_1,-\beta_0,0)$. This is the required point.
+
+\emph{Case $\gamma=0$.} Then $x_2$ divides $A_0,A_1,A_2$; write $\bA=x_2\bA''$. So
+$F/x_2=\bA''\cdot x^{(p)}\in J$ is a product of $m-1=p+(b-1)$ linear forms and does not vanish
+at $O$. By the induction hypothesis $p$ of its factors vanish at a common point $w\ne0$.
+
+This completes the proof of Theorem~\ref{T:SC}. \qed
+
+\begin{remark}[what the proof shows about the structure]\label{R:arr}
+(i) The converse is clear: if the factors through a point $w$ multiply to a binary form lying
+in the two-variable ideal, then $F\in J$ regardless of the other factors. The exhaustive
+computations of Section~\ref{S:num} confirm for $p\le7$ that all members of $J$ arise in this
+way.
+(ii) Steps 0 and 2 show that $F=c\prod L_i^{\mu_i}\in J$ if and only if there is a nonzero
+vector $\bA$ of forms of degree $m-p$ with $\bA\times\nabla L_i\equiv0\pmod{L_i^{\mu_i}}$ for all
+$i$; such an $\bA$ is unique up to a scalar. In the language of hyperplane arrangements, $\bA$
+is $\prod L_i^{\mu_i}$ times a logarithmic $1$-form of the multiarrangement $(\mathcal A,\mu)$
+which takes the value $1$ on the Frobenius derivation $\theta=\sum x_i^p\partial_i$; so $F\in J$
+means that $\theta$ generates a free direct summand of the module of logarithmic derivations
+$D(\mathcal A,\mu)$. Theorem~\ref{T:SC} says that for at most $2p-2$ lines (with
+multiplicity) and a point off all lines this happens only through a single point of
+multiplicity $\ge p$. This viewpoint is not needed for the proof but may be the right
+language for the extensions in Section~\ref{S:ext}.
+(iii) In the dual (affine) picture of Definition~\ref{D:bad}: a bad multiset of $m\le2p-2$
+points of $\AG(2,p)$ has at most $m-p+1$ distinct points, and has a line carrying at least $p$
+of its points (with multiplicity).
+\end{remark}
+
+\section{Rank-one hyperplanes}
+
+The following is equivalent to the known bound that, in the line model of~\cite{DS2}, a line
+meeting the distinguished line meets at most $m-q$ members of a covering; we give a short
+self-contained proof based on Corollary~\ref{C:n2}. It holds for all prime powers.
+
+\begin{proposition}\label{P:heavy}
+Let $D$ be a multiset in $M_2(\F_q)$ with $m=|D|\le2q-2$. If there are a nonzero row $\varphi$, a
+nonzero column $v$ and $\lambda\in\F_q$ such that $\varphi dv=\lambda$ for at least $m-q+1$
+members $d\in D$, then $W(D)\ne\varnothing$.
+\end{proposition}
+\begin{proof}
+Since $W(PDQ+c)=P\,W(D)\,Q-c$ for $P,Q\in\GL_2(\F_q)$, we may assume $\varphi=e_2^{T}$, $v=e_1$,
+$\lambda=0$. Let $T=\{d\in D:d_{21}=0\}$ and $N=D\setminus T$, so $|N|\le q-1$. Suppose
+$W(D)=\varnothing$ and consider $X=\begin{pmatrix}x&y\\0&z\end{pmatrix}$. For $d\in T$,
+$\det(X+d)=(x+d_{11})(z+d_{22})$; for $d\in N$, $\det(X+d)$ vanishes for exactly one $y$. Hence,
+if $(x,z)$ satisfies $x\ne-d_{11}$ and $z\ne-d_{22}$ for all $d\in T$, at most $q-1$ values of
+$y$ are covered, a contradiction. So $\{d_{11}:d\in T\}=\F_q$ or $\{d_{22}:d\in T\}=\F_q$;
+in both cases $|T|\ge q$ and $|N|\le q-2$.
+
+Assume the first. The multiset $\cP=De_1$ contains all points $(t,0)$, $t\in\F_q$, and the
+points coming from $N$ lie off this line $\ell_0$. One of the $q-1$ lines parallel to $\ell_0$
+misses $\cP$; let $a$ be a point on it. Each of the other $q$ lines through $a$ meets $\ell_0$ in a point of $\cP$.
+So $G_{\cP,a}(u)\ne0$ exactly for $u\in\F_q^*e$, $e=(1,0)$. Let $H$ be the
+$(2q-2-m)$-th power of one linear factor of $G_{\cP,a}$. Then $G_{\cP,a}H$ has degree $2q-2$ and
+$\sum_{u\in\F_q^2}(G_{\cP,a}H)(u)=(q-1)(G_{\cP,a}H)(e)\ne0$, whereas the sum over $\F_q^2$ of any
+form of degree $2q-2$ in $(u_1^q,u_2^q)$ is $0$. Thus $G_{\cP,a}\notin(u_1^q,u_2^q)$,
+contradicting Corollary~\ref{C:n2}. In the second case apply the same argument to $D^{T}$ and
+$v=e_2$.
+\end{proof}
+
+\section{The main theorem}\label{S:main}
+
+\begin{theorem}\label{T:main}
+For every prime $p$, $\kappa(M_2(\F_p))=2p-1$.
+\end{theorem}
+\begin{proof}
+The upper bound is the standard covering $\{0\}\cup\{xE_{11},xE_{12}:x\ne0\}$. Let $D$ be a
+covering with $m\le2p-2$ elements and put $\cP=De_1$. By Corollary~\ref{C:n2}, $\cP$ is bad,
+so $F_\cP\in J$ by Lemma~\ref{L:J}. Moreover $F_\cP(1,0,0)=1$. By Theorem~\ref{T:SC} there is
+$w\ne0$ with $w_0+w_1(de_1)_1+w_2(de_1)_2=0$ for at least $p$ members $d$; here
+$\varphi:=(w_1,w_2)\ne0$, since otherwise $w_0=0$. So $\varphi de_1=-w_0$ for at least
+$p\ge m-p+1$ members of $D$, and Proposition~\ref{P:heavy} gives $W(D)\ne\varnothing$, a
+contradiction.
+\end{proof}
+
+\begin{corollary}\label{C:cons}
+Let $p$ be a prime.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item The conjecture $\kappa(M_n(\F_q))=n(q-1)+1$ holds for $M_2(\F_p)$; in rank-metric terms
+$K_R(p^2,2,1)=2p-1$.
+\item If $p$ is odd, then $\gamma(\tau(M_2(\F_p)))=2p-2$, by~\cite[Theorem~1.1(b)]{DS1}:
+$\gamma=\min\{\kappa,2q-2\}$ for odd $q$.
+\item $\kappa(M_n(\F_p))\ge2p-1$ for all $n\ge2$, by monotonicity in $n$~\cite[Theorem~6.1]{DS2}.
+\item For example, $\kappa(M_2(\F_{11}))=21$, $\kappa(M_2(\F_{13}))=25$,
+$\kappa(M_2(\F_{17}))=33$.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[what a covering of size $\le2q-2$ must satisfy for every $q$]\label{R:constraints}
+Corollary~\ref{C:n2} holds for all prime powers. For $m=2q-2$ it says: for every $v\ne0$ and
+every $a\in\F_q^2$, equation \eqref{E:sum} holds for $\cP=Dv$, and the same for $D^{T}$. For
+$m<2q-2$ all coefficients of $u_1^ju_2^{m-j}$, $m-q+1\le j\le q-1$, of $G_{Dv,a}$ vanish. These
+are $2(q+1)q^2$ polynomial conditions per coefficient; they contain the lacunary conditions on
+the parallel classes of the planes through $L_\infty$ (the cases of ``$a$ at infinity''). In geometric terms: in each plane through $L_\infty$,
+no affine point off $S$ lies on exactly one line of that plane missing $S$, and the weighted
+sum \eqref{E:sum} over the free lines through each point vanishes (and dually, for the lines
+and planes through each point of $L_\infty$). They could be added to the SAT
+model (the ``exactly one free line'' part is purely combinatorial).
+\end{remark}
+
+\section{Numerical verification}\label{S:num}
+
+The scripts are in \file{bounds/scripts/polynomial\_method/} of this repository, and the logs,
+with the same names and extension \file{.log}, in \file{bounds/logs/polynomial\_method/}.
+One CPU core was used.
+
+\begin{itemize}[nosep]
+\item \file{criterionA\_n2.py}: Corollary~\ref{C:n2} tested by brute force. For $q=3$ all
+$82160$ sets $D\ni0$ with $|D|=4$ (and all $3160$ with $|D|=3$): every firing pair $(v,a)$ has
+an uncovered $X$ with $Xv=-a$, and \emph{every} set has a firing pair; random sets for
+$q=4$ ($m=6$) and $q=5$ ($m=7,8$): no violation.
+\item \file{bad\_multisets.py} ($q=2,3,4$, directly from Definition~\ref{D:bad}) and
+\file{bad\_J\_prime.py} ($p=3,5$; all $10\,518\,300$ multisets of $8$ points of $\AG(2,5)$,
+no symmetry or lemma used): for $p=5$, $m=8$ there are $74025$ bad multisets, with
+multiplicity patterns $(5,\dots)$, $(6,\dots)$, $(7,1)$, $(8)$ and the patterns $(3,2,2,1)$,
+$(3,3,1,1)$ ($900$ multisets, e.g.\ $8$ points on one line); for $p=3$ and for $p=5$,
+$m\le6$ only multisets with a $p$-fold point occur. That each bad multiset has $p$ points on
+a line whose sub-multiset is itself bad was checked with \file{bad\_search.c}.
+\item \file{bad\_search.c} ($p=5,7$, all $p\le m\le2p-2$; uses \eqref{E:mprime} and the
+$2$-transitivity of the affine group to normalise the support): for $p=7$, $m=12$,
+$87\,936\,541$ normalised multisets were tested, $1\,523\,573$ are in $J$, \emph{none} has all
+lines carrying $\le m-p$ points, and each contains a collinear bad sub-multiset. This is
+Theorem~\ref{T:SC} for $p\le7$ (log \file{bad\_search\_p5\_p7.log}).
+\item \file{verify\_SC\_lemmas.py}: on several thousand random and structured multisets for
+$p=3,5,7,11,13$: Lemma~\ref{L:J} (both definitions agree), $E=F$ on $\F_p^3$, every distinct
+factor divides $E$, \eqref{E:mprime}, $\Jac(\bA)=0$, and existence of a line with $\ge p$ points,
+for all multisets found in $J$. All assertions passed.
+\item \file{test\_theorem\_n2.py}: for $p=3,5,7,11,13$ and structured families of size $2p-2$
+(the standard covering minus one element, the dominating set of~\cite[Proposition~2.1]{DS1},
+sets with $p$ members in a rank-one hyperplane or with a common column, perturbations, random
+sets): $W(D)\ne\varnothing$ in every case, a pair $(v,a)$ fires in every case, and whenever no
+$a$ fires for some $v$ the projection $Dv$ has a line with $\ge p$ points.
+\item \file{light\_bad\_q4.py}, \file{criterionA\_n3.py}, \file{lp\_covering\_bilinear.py},
+\file{affine\_hull\_test.py}: see Sections~\ref{S:ext}, \ref{S:LP}, \ref{S:dead}.
+\end{itemize}
+
+\section{Extensions: prime powers and $n\ge3$}\label{S:ext}
+
+\begin{remark}[prime powers; the case $q=4$]\label{R:q4}
+For $q=p^h$, $h\ge2$, Corollary~\ref{C:n2} and Proposition~\ref{P:heavy} remain valid, so a
+covering with $m\le2q-2$ has all projections $Dv$ bad and \emph{light} (every line carries at
+most $m-q$ points). The analogue of Theorem~\ref{T:SC} (``bad implies not light'') is
+\emph{false} for $q=4$: an exhaustive search (\file{light\_bad\_q4.py}) shows that the light bad
+multisets of $m\le6$ points of $\AG(2,4)$ are exactly the $48$ affine hyperovals ($m=6$; from a
+point off a hyperoval every line carries $0$ or $2$ points, so $G_{\cP,a}$ is a square and its
+only possibly nonzero coefficients are those of $u_1^{2i}u_2^{6-2i}$, all in the ideal). Doubled multisets $2\cP'$ are also bad in
+characteristic $2$ but are not light. For $q=4$ the conjecture still follows: if all $Dv$ are
+hyperovals, then $dv\ne d'v$ for all $d\ne d'$ and all $v$, so all differences are invertible
+and $D$ gives a maximal partial spread of size $7<2q$, contradicting Glynn's bound as in~\cite[Lemma~4.2]{DS2}. For $q=8,9,\dots$ the classification of light bad multisets is open.
+In the proof of Theorem~\ref{T:SC} primality is used three times: in Lemma~\ref{L:J} (binomial
+coefficients), in ``forms of degree $<p$ with zero differential are constant'', and in
+$\mu,b\not\equiv0$. A proof for $q=p^h$ has to describe the forms that lie in $J_q+(\lambda)$
+for all rational lines $\lambda$ but have small degree relative to $q$; subplane and
+hyperoval-like configurations will appear. \textbf{Open problem:} classify light bad multisets
+of at most $2q-2$ points of $\AG(2,q)$; for $q=9$, $m=16$ this would give a
+computer-free treatment of $\kappa(M_2(\F_9))$.
+\end{remark}
+
+\begin{remark}[$n\ge3$]\label{R:n3}
+Proposition~\ref{P:crit} holds for all $n$ with the correct threshold $n(q-1)$. For $n=3$ and
+a fibre in which the first two columns of $XQ$ are fixed to $-a\in M_{3\times2}$, the form is
+$G(u)=\prod_d(c_d\cdot u)$, where $c_d$ is the cross product of the two columns of
+$(dQ)_{[1,2]}-a$. Numerically (\file{criterionA\_n3.py}):
+\begin{itemize}[nosep]
+\item $M_3(\F_2)$, exhaustive over all $130\,305$ sets $\{0,A,B\}$: the column criterion fires
+for $130\,158$ of them and the row criterion for the remaining $147$. So \emph{the criterion
+alone proves $\kappa(M_3(\F_2))=4$} (computer-assisted).
+\item $M_3(\F_3)$, $|D|=6$: the standard covering minus any element, perturbations of it,
+sets inside $\{x_{31}=x_{32}=0\}$ and random sets (43 sets tested): a pair fires in every case,
+and every firing fibre contains an uncovered matrix.
+\end{itemize}
+A second, coarser fibre is available: fixing only the first column $-a$ of $X$ leaves the
+other $n-1$ columns $x_2,\dots,x_n$ free, the top form of $f_D$ on this fibre is
+$H_a(x_2\wedge\dots\wedge x_n)$ with $H_a(y)=\prod_d((de_1-a)\cdot y)$, of degree
+$(n-1)m\le(n^2-n)(q-1)$, again exactly at the threshold. For a covering all these forms lie
+in $(x_{ij}^q)$. This shows that the objects to classify for $n\ge3$ are again multisets
+$De_1$ of at most $n(q-1)$ points of $\AG(n,q)$, now with the ideal pulled back along the
+Pl\"ucker map. A proof for $n=3$, $q$ prime, would need the analogue of Theorem~\ref{T:SC} for
+these pulled-back ideals and an analogue of Proposition~\ref{P:heavy}; neither has been
+attempted here.
+\end{remark}
+
+\section{Direction 2: linear programming in the bilinear forms scheme}\label{S:LP}
+
+For a code $C\subseteq M_n(\F_q)$ with $|C|=M$ and rank covering radius $\le n-1$ let
+$a_k$ be its inner distribution in the bilinear forms scheme $H_q(n,n)$ and, for
+$x\in M_n(\F_q)$, let $\beta(x)=(B_0,\dots,B_n)$, $B_i=\#\{c\in C:\rank(x-c)=i\}$. Covering
+means $B_0+\dots+B_{n-1}\ge1$; also $B_0\le1$ and $\sum B_i=M$. Let $h(\beta)$ be the fraction
+of $x$ with profile $\beta$. Then
+\begin{gather*}
+\sum_\beta h(\beta)=1,\qquad \sum_\beta h(\beta)\beta_i=\frac{Mv_i}{q^{n^2}},\qquad
+\sum_\beta h(\beta)\beta_i\beta_j=\frac{M}{q^{n^2}}\sum_ka_kp^k_{ij},\\
+\sum_ka_kQ_j(k)\ge0\quad(1\le j\le n),
+\end{gather*}
+with $a_0=1$, $\sum_ka_k=M$, $a_k,h\ge0$; $v_i$, $p^k_{ij}$, $Q_j(k)=P_j(k)$ are the valencies,
+intersection numbers and (self-dual) eigenvalues, computed from Delsarte's formula
+\[
+P_k(i)=\sum_{j}(-1)^{k-j}q^{jn+\binom{k-j}{2}}\binom{n-j}{n-k}_q\binom{n-i}{j}_q
+\]
+and checked by the orthogonality relations and integrality of $p^k_{ij}$. This LP uses all two-point
+information together with integrality of the local profiles; it contains the sphere-covering
+bound and all second-moment (``pair counting without geometry'') bounds. The least $M$ for
+which it is feasible (\file{lp\_covering\_bilinear.py}, HiGHS, floating point) is:
+
+\begin{table}[h]\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$n$&$q$&sphere bound&LP bound&$n(q-1)+1$&known $\kappa$\\
+\midrule
+2&2&2&3&3&3\\
+2&3&3&4&5&5\\
+2&4&4&5&7&7\\
+2&5&5&6&9&9\\
+2&7&7&8&13&13\\
+2&8&8&9&15&15\\
+2&9&9&10&17&17\\
+2&11&11&12&21&21 (Thm.~\ref{T:main})\\
+2&13&13&14&25&25 (Thm.~\ref{T:main})\\
+3&2&2&3&4&4\\
+3&3&3&4&7&7\\
+3&4&4&5&10&9--10\\
+4&2&2&3&5&5\\
+4&3&3&5&9&?\\
+5&2&2&4&6&?\\
+\bottomrule
+\end{tabular}
+\caption{Delsarte-type covering LP for $K_R(q^n,n,n-1)$.}\label{Tab:LP}
+\end{table}
+
+\noindent\textbf{Assessment.} The LP bound is $q+1$ for $n=2$ and about $q+1$ for $n\ge3$,
+i.e.\ the sphere-covering bound plus one. This agrees with three-point semidefinite
+experiments, which also give only $q+O(1)$ without geometric side constraints. The reason is
+structural: the scheme-theoretic data do not distinguish the cones $d+\mathrm{Sing}$ from the
+level sets $\{\det(X-b)=c\}$ in any way that survives averaging, and $q$ level sets partition
+the space. \emph{Dead end as a stand-alone tool.} LP/SDP becomes useful only with geometric
+side constraints; the new constraints of Remark~\ref{R:constraints} are natural
+candidates.
+
+\section{Direction 3 and dead ends}\label{S:dead}
+
+\paragraph{(a) Nullstellensatz on all of $M_n$, or on any subspace containing an invertible
+matrix.} If $f_D$ vanishes on a subspace $V$, its top form on $V$ lies in the ideal of $q$-th
+powers. If $V$ contains an invertible matrix, the top form is $(\det|_V)^m$, and
+$\det^q\in(x_{ij}^q)$ by Frobenius; so only $m\ge q$ follows. This covers $V=M_n$, field-like
+subspaces $K\cong\F_{q^n}$ and their translates, $K\oplus(\text{complement})$, block-triangular
+subspaces, and the sets $\{X:\varphi Xv=c\}$. On $M_2=K\oplus K\sigma$ one has
+$\det(a,b)=N(a)-N(b)$ and $\deg f_D=m(q+1)$ against the grid $\F_{q^2}^2$: the threshold
+$m\le2q-2$ appears again, but the relevant coefficient is $\pm\binom{2q-2}{q-1}\equiv0$.
+\emph{Conclusion: the subspace must consist of singular matrices}; the rank-one subspaces
+$\F_q^nr^{T}$ are the simplest such, and this is what works.
+
+\paragraph{(b) Inversion at a member (rank-sum bound).} With $c\in D$ and $X=Y^{-1}-c$,
+$g(Y)=\prod_{d\ne c}\det(I+Y(d-c))$ vanishes on $\GL_n(\F_q)$ and $g(0)=1$; restricting to a
+field $K$ gives $\sum_d\rank(d-c)\ge n(q-1)$ (known). Nothing more follows from degrees:
+$1-\det(Y)^{q-1}$ has degree $n(q-1)$, vanishes on $\GL_n$ and is $1$ at $0$.
+
+\paragraph{(c) Multiplicities (Ball--Serra, Bruen).} $f_D$ vanishes to order
+$\sum_d(n-\rank(X+d))$ at $X$; in the inverted picture $g$ vanishes on $\GL_n$ and to order
+$n$ at the points $-(d-c)^{-1}$. This cannot help by degree counting alone. Take $n=2$ and
+$t$ invertible differences, so that $\deg g\le2t$. The polynomial $(\det^{q-1}-1)h$ vanishes
+on $\GL_2$, is nonzero at $0$ and vanishes doubly at $t$ prescribed points of $\GL_2$ as soon
+as $h$ vanishes at these points and $h(0)\ne0$; such an $h$ of degree $e=2t-2(q-1)$ exists
+whenever $\binom{e+4}{4}>t+1$, that is, already for $t=q+O(q^{1/4})$, far below $2q-2$. The
+punctured Nullstellensatz with multiplicities therefore gives nothing beyond~(b).
+
+\paragraph{(d) $D$-independent functionals.}
+\begin{proposition}\label{P:nofun}
+Let $n=2$ and $m\ge q$. There is no function $\lambda:M_2(\F_q)\to\F_q$ such that
+$\Lambda(D)=\sum_X\lambda(X)f_D(X)\ne0$ for all multisets $D$ of size $m$.
+\end{proposition}
+\begin{proof}
+Fix $d_2,\dots,d_m$. As a function of $d_1$,
+$\Lambda=\alpha\det(d_1)+\langle\beta,d_1\rangle+\gamma$. If $\alpha\ne0$ this is a translate of
+a non-degenerate quadratic form in four variables plus a constant and has a zero; if $\alpha=0$,
+$\beta\ne0$ it is a non-constant affine function. So $\Lambda$ does not depend on $d_1$, and by
+symmetry it is a constant $c\ne0$. Expanding $f_D$ in the entries of $D$, the coefficient
+functions $\det(X)^j\cdot(\text{monomial})$ with $j<m$ must be killed by $\lambda$, in
+particular $\lambda(\det^{m-q+1})=0$; but $\det^m=\det^{m-q+1}$ as functions, so
+$c=\lambda(\det^m)=0$.
+\end{proof}
+Numerically (\file{affine\_hull\_test.py}): for $p=2,3,5$ and $m\ge p$ the zero function lies
+in the affine hull of $\{f_D:|D|=m\}$ (and $\dim\operatorname{span}\{f_D\}\ge575$ of $625$ for
+$p=5$, $m=8$). Hence every successful polynomial argument must choose its functional depending
+on $D$. Proposition~\ref{P:crit} does exactly this: the fibre $(v,a)$ is chosen after $D$, and
+the proof of Theorem~\ref{T:main} shows that a good fibre exists by analysing the ideal
+membership for all $a$ simultaneously.
+
+\paragraph{(e) The level-set barrier revisited.} A natural barrier (``a method that
+remains valid when cones are replaced by level sets $\{\det(X-b)=c\}$ gives at most $q$'') is
+respected: on a rank-one fibre a cone $\{\det(X+d)=0\}$ and a level set both restrict to
+lines, but the level sets $\det(X-b)=c$, $c\in\F_q$, restrict to $q$ \emph{parallel} lines,
+whose top form $\ell^q$ lies in the ideal. The criterion detects that cones with distinct
+vertices give non-parallel lines; this is the ``radius $0$'' information in algebraic form.
+
+\paragraph{(f) Counting consequences of badness alone.} From the structure in
+Section~\ref{S:SC} one gets cheap necessary conditions for a bad light multiset (at most
+$m-p+1$ distinct points, at most $m-p$ points per line, hence $m\ge p+\sqrt p$, a Bruen-type
+bound). These counting consequences are far too weak; the Jacobian argument is essential.
+
+\section{Concluding remarks}
+
+\begin{enumerate}[nosep]
+\item \textbf{Restriction to subspaces works with the right subspaces.} Field-like and other
+``large'' subspaces fail for the Frobenius reason in Section~\ref{S:dead}(a). Rank-one fibres
+work, give the exact threshold $n(q-1)$ for all $n$, and for $n=2$, $q$ prime lead to a
+complete proof of the conjecture (Theorem~\ref{T:main}).
+\item \textbf{Open directions.} For prime powers and $n=2$: classify light bad multisets
+(Remark~\ref{R:q4}). For $n=3$ and $q$ prime: find the analogue of Theorem~\ref{T:SC} for
+the forms of Remark~\ref{R:n3}; the exhaustive success for $M_3(\F_2)$ and the tests for
+$M_3(\F_3)$ are encouraging.
+\item \textbf{LP/Delsarte bounds alone are weak} (Table~\ref{Tab:LP}): they give $q+1$.
+\item \textbf{Global ideal, degree and multiplicity arguments fail in their global form}
+(Section~\ref{S:dead}(a)--(d)); their content survives only fibrewise.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{DS1} D.~Dol\v{z}an, R.~\v{S}krekovski, Domination versus covering in total graphs of
+finite rings, manuscript (2026).
+\bibitem{DS2} D.~Dol\v{z}an, R.~\v{S}krekovski, Covering $2\times2$ matrices over finite fields
+by translates of the singular matrices, manuscript (2026).
+\bibitem{Alon} N.~Alon, Combinatorial Nullstellensatz, \emph{Combin. Probab. Comput.}
+\textbf{8} (1999) 7--29.
+\end{thebibliography}
+
+\end{document}

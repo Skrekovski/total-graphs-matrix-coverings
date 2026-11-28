@@ -1,0 +1,23 @@
+n=3 q=3 N=19683 singular=8451 m=6
+r=2 |G_r|=15552 orbits(d3)=37
+ r=2 d3 orbit 3/37 rep=13284 size=1 stab=15552(used 305) orbits4=37 nodes4=18 t=1.0s
+ r=2 d3 orbit 4/37 rep=2511 size=6 stab=2592(used 324) orbits4=84 nodes4=42 t=1.2s
+ r=2 d3 orbit 5/37 rep=2592 size=6 stab=2592(used 324) orbits4=84 nodes4=39 t=1.5s
+ r=2 d3 orbit 6/37 rep=2673 size=6 stab=2592(used 324) orbits4=84 nodes4=36 t=1.8s
+ r=2 d3 orbit 7/37 rep=243 size=8 stab=1944(used 324) orbits4=112 nodes4=54 t=2.0s
+ r=2 d3 orbit 8/37 rep=2754 size=8 stab=1944(used 324) orbits4=112 nodes4=49 t=2.3s
+ r=2 d3 orbit 9/37 rep=2835 size=8 stab=1944(used 324) orbits4=112 nodes4=46 t=2.6s
+ r=2 d3 orbit 10/37 rep=81 size=12 stab=1296(used 324) orbits4=160 nodes4=67 t=2.9s
+ r=2 d3 orbit 11/37 rep=162 size=12 stab=1296(used 324) orbits4=160 nodes4=60 t=3.2s
+ r=2 d3 orbit 12/37 rep=2430 size=12 stab=1296(used 324) orbits4=160 nodes4=53 t=3.5s
+ r=2 d3 orbit 13/37 rep=3 size=72 stab=216(used 216) orbits4=354 nodes4=145 t=3.7s
+ r=2 d3 orbit 14/37 rep=27 size=72 stab=216(used 216) orbits4=354 nodes4=143 t=4.0s
+ r=2 d3 orbit 15/37 rep=90 size=72 stab=216(used 216) orbits4=354 nodes4=127 t=4.2s
+ r=2 d3 orbit 16/37 rep=171 size=72 stab=216(used 216) orbits4=354 nodes4=106 t=4.4s
+ r=2 d3 orbit 17/37 rep=810 size=72 stab=216(used 216) orbits4=354 nodes4=124 t=4.6s
+ r=2 d3 orbit 18/37 rep=891 size=72 stab=216(used 216) orbits4=354 nodes4=103 t=4.8s
+ r=2 d3 orbit 22/37 rep=36 size=432 stab=36(used 36) orbits4=1242 nodes4=113 t=4.9s
+ r=2 d3 orbit 23/37 rep=93 size=432 stab=36(used 36) orbits4=1782 nodes4=482 t=5.0s
+ r=2 d3 orbit 24/37 rep=837 size=432 stab=36(used 36) orbits4=1782 nodes4=473 t=5.2s
+ r=2 d3 orbit 36/37 rep=32 size=1944 stab=8(used 8) orbits4=5103 nodes4=246 t=5.2s
+RESULT n=3 q=3 m=6 r=2..2: NO COVERING  (nodes3=20 nodes4=2526 leaves=332900 found=0 time=5.2s)

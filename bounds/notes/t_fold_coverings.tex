@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\AG}{AG}
+\DeclareMathOperator{\PG}{PG}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Sing}{Sing}
+
+\title{A \texorpdfstring{$t$}{t}-fold generalization of the singular-sum covering conjecture}
+\author{D.~Dol\v{z}an and R.~\v{S}krekovski}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We study $t$-fold singular-sum coverings of $M_n(\F_q)$: sets $D$ such that every matrix
+$X$ has $X+d$ singular for at least $t$ members $d\in D$. Let $\kappa_t(M_n(\F_q))$ be the
+minimum size of such a set, so that $\kappa_1=\kappa$ is the covering number studied in~\cite{DS1,DS2}.
+Coverings whose members are supported in one row correspond exactly to $t$-fold blocking
+sets of affine hyperplanes in $\AG(n,q)$. This suggests the conjecture
+$\kappa_t(M_n(\F_q))=\tau_t(n,q)$, the minimum size of such a blocking set, for
+$1\le t\le q$; we also discuss the range $q<t\le q^{n-1}$, and the range $t>q^{n-1}$,
+where row-supported coverings do not exist. We prove the upper bound
+$\kappa_t\le\tau_t\le t(2q-t)+(n-2)t(q-1)$ for $t\le q$, the conjecture for $n=2$,
+$t=q$ and every $q$, and the lower bound $\kappa_t(M_2(\F_q))\ge q^2+t-q$ for $t>q$. Exhaustive
+computations confirm the conjecture in every case we could decide: $(n,q)=(2,2),(2,3)$ for all
+$t\le q$, $(2,4)$ for $t=1,2,4$, $(2,q)$ for $t=1$ and $q\le8$, and $(3,2)$ for all
+$t\le4=q^{n-1}$. For $t>q$ we find $\kappa_{q+1}(M_2(\F_q))=q^2+q$ and $\kappa_{q+2}(M_2(\F_q))=q^2+2q$ for
+$q=2,3$. This note is supplementary material to~\cite{DS1,DS2}.
+\end{abstract}
+\maketitle
+
+\section{Definitions and elementary facts}
+
+Throughout, $q$ is a prime power, $n\ge2$, and $\Sing_n\subseteq M_n(\F_q)$ is the set of
+singular matrices. For $D\subseteq M_n(\F_q)$ and $X\in M_n(\F_q)$ put
+\[
+c_D(X)=\#\{d\in D:\ X+d\in\Sing_n\}.
+\]
+
+\begin{definition}
+Let $t\ge1$. A set $D\subseteq M_n(\F_q)$ is a \emph{$t$-fold (singular-sum) covering} if
+$c_D(X)\ge t$ for every $X\in M_n(\F_q)$. Its minimum size is denoted $\kappa_t(M_n(\F_q))$,
+or $\kappa_t$ when $n,q$ are clear. Thus $\kappa_1=\kappa$ is the covering number
+of~\cite{DS1,DS2}, and $\kappa_t$ is the minimum size of a
+\emph{$t$-fold covering code} of radius $n-1$ in the rank metric.
+\end{definition}
+
+Since $c_{M_n(\F_q)}(X)=|\Sing_n|$ for every $X$, a $t$-fold covering exists if and only if
+$t\le|\Sing_n|=q^{n^2}-|\GL_n(\F_q)|$.
+
+\begin{lemma}\label{lem:basic}
+Let $D$ be a $t$-fold covering of $M_n(\F_q)$.
+\begin{enumerate}
+\item[(a)] For $h\in M_n(\F_q)$, $P,Q\in\GL_n(\F_q)$ and a field automorphism $\sigma$, the
+sets $D+h$, $-D$, $PDQ$, $D^{T}$ and $\sigma(D)$ are $t$-fold coverings.
+\item[(b)] $\kappa_{t+1}\ge\kappa_t+1$ for $t<|\Sing_n|$. Hence $\kappa_{s}\ge\kappa_t+(s-t)$ for $s\ge t$.
+\item[(c)] If $D_i$ is a $t_i$-fold covering $(i=1,2)$ and $|D_1|\,|D_2|<q^{n^2}$, then
+$\kappa_{t_1+t_2}\le|D_1|+|D_2|$.
+\item[(d)] Let $s=|\Sing_n|-t$. A set $D$ is a $t$-fold covering if and only if its complement
+$E$ satisfies $c_E(X)\le s$ for all $X$. Hence $\kappa_t=q^{n^2}-\pi_s$, where $\pi_s$ is the
+largest size of a set $E$ with $c_E\le s$ everywhere.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $c_{D+h}(X)=c_D(X+h)$, $c_{-D}(X)=c_D(-X)$, $c_{PDQ}(X)=c_D(P^{-1}XQ^{-1})$,
+$c_{D^T}(X)=c_D(X^T)$ and $c_{\sigma(D)}(X)=c_D(\sigma^{-1}(X))$, because $\Sing_n$ is
+invariant under all these maps.
+(b) Removing one element from a $(t+1)$-fold covering leaves a $t$-fold covering, since every
+$c(X)$ drops by at most one.
+(c) The number of $h$ with $(D_1+h)\cap D_2\ne\emptyset$ is at most $|D_1||D_2|<q^{n^2}$,
+so some translate $D_1+h$ is disjoint from $D_2$, and $c_{(D_1+h)\cup D_2}=c_{D_1+h}+c_{D_2}\ge t_1+t_2$.
+(d) $c_D(X)+c_E(X)=c_{M_n(\F_q)}(X)=|\Sing_n|$.
+\end{proof}
+
+\begin{remark}[Normalisation used in the computations]\label{rem:norm}
+Let $D$ be a $t$-fold covering with $|D|\ge2$. Choose $d\ne d'$ in $D$ with
+$r=\rank(d'-d)$ minimal. Translating by $-d$ and applying $(P,Q)$ with
+$P(d'-d)Q=J_r=\mathrm{diag}(1,\dots,1,0,\dots,0)$ (rank $r$), we obtain by
+Lemma~\ref{lem:basic}(a) a $t$-fold covering of the same size containing $0$ and $J_r$ in which
+all differences have rank $\ge r$. Thus it suffices to solve one instance for each
+$r=1,\dots,n$.
+\end{remark}
+
+\section{Row-supported coverings and \texorpdfstring{$t$}{t}-fold affine blocking sets}
+
+A \emph{$t$-fold blocking set} (with respect to hyperplanes) of $\AG(n,q)$ is a point set
+meeting every affine hyperplane in at least $t$ points. Let $\tau_t(n,q)$ denote its minimum
+size. Such a set exists if and only if $t\le q^{n-1}$ (the whole space is a $q^{n-1}$-fold
+blocking set, and a hyperplane has only $q^{n-1}$ points).
+
+\begin{proposition}\label{prop:row}
+Let $D$ consist of matrices supported in the first row, and let $B\subseteq\F_q^n$ be the set of
+their first rows. Then $D$ is a $t$-fold covering if and only if $B$ is a $t$-fold blocking set of
+$\AG(n,q)$. Consequently, for $1\le t\le q^{n-1}$,
+\[
+\kappa_t(M_n(\F_q))\le\tau_t(n,q),
+\]
+with equality among row-supported coverings. For $t>q^{n-1}$ there is no row-supported $t$-fold
+covering. By Lemma~\ref{lem:basic}(a) the same holds for coverings contained in a translate of
+$\{C:\operatorname{im}C\subseteq U\}$ or of $\{C:H\subseteq\ker C\}$ ($\dim U=1$,
+$\dim H=n-1$).
+\end{proposition}
+\begin{proof}
+This is the argument of~\cite[Proposition~3.2]{DS1}. Let $X$ have first row $a$ and let $S$ be
+its last $n-1$ rows. If $\rank S<n-1$, then $X+C$ is singular for every $C\in D$, so
+$c_D(X)=|D|=|B|$; if $B$ is a $t$-fold blocking set, then $|B|\ge t$. If $\rank S=n-1$, let $H$ be
+the row space of $S$. Then $X+C$ is singular iff $a+b\in H$, i.e.\ $b\in H-a$, where $b$ is the
+first row of $C$. So $c_D(X)=|B\cap(H-a)|$. Every affine hyperplane arises as $H-a$. Hence $D$
+is a $t$-fold covering iff $|B\cap\Sigma|\ge t$ for every affine hyperplane $\Sigma$. Since a
+hyperplane has $q^{n-1}$ points, no $B$ works for $t>q^{n-1}$.
+\end{proof}
+
+\begin{proposition}[explicit upper bound]\label{prop:upper}
+For $1\le t\le q$,
+\[
+\kappa_t(M_n(\F_q))\ \le\ \tau_t(n,q)\ \le\ \tau_t(n-1,q)+t(q-1)\ \le\ t(2q-t)+(n-2)\,t(q-1).
+\]
+For $t=1$ the right-hand side is $n(q-1)+1$, and for $n=2$, $t\in\{1,q-1,q\}$ it equals
+$\tau_t(2,q)$.
+\end{proposition}
+\begin{proof}
+\emph{$n=2$.} Let $A,C\subseteq\F_q$ with $|A|=|C|=t$ and
+$B_2=\{(x,y):x\in A\text{ or }y\in C\}$, so $|B_2|=q^2-(q-t)^2=t(2q-t)$. A vertical line
+$x=c$ meets $B_2$ in $q$ points if $c\in A$ and in $|C|=t$ points otherwise; horizontal lines are
+symmetric. A line $y=mx+b$ with $m\ne0$ contains the $t$ points with $x\in A$.
+
+\emph{Induction.} Let $B'$ be a $t$-fold blocking set of $\AG(n-1,q)$, and let
+$B=(B'\times\{0\})\cup\bigcup_{c\ne0}(T_c\times\{c\})$, where each $T_c\subseteq\F_q^{n-1}$ has $t$
+points. A hyperplane $x_n=c$ meets $B$ in $|B'|\ge t$ or $|T_c|=t$ points. Any other
+hyperplane $\Sigma$ meets $\F_q^{n-1}\times\{0\}$ in an affine hyperplane of $\AG(n-1,q)$, which
+contains at least $t$ points of $B'$. Thus $\tau_t(n,q)\le\tau_t(n-1,q)+t(q-1)$, and the
+displayed bound follows from the case $n=2$. Proposition~\ref{prop:row} gives the first
+inequality. For $n=2$: $t(2q-t)$ equals $2q-1$, $q^2-1$, $q^2$ for $t=1,q-1,q$, which are the
+values of $\tau_t(2,q)$ (see below).
+\end{proof}
+
+The explicit matrices are: all $C$ with zero rows $2,\dots,n$ whose first row lies in $B$; for
+$n=2$, $t=1$ and $A=C=\{0\}$ this is the canonical set $D_0=\{0\}\cup\{xE_{1j}:x\ne0\}$.
+
+\begin{lemma}\label{lem:top}
+For $0\le j\le n-1$, $\tau_{q^{n-1}-j}(n,q)=q^n-j$.
+\end{lemma}
+\begin{proof}
+A set $B$ is a $(q^{n-1}-j)$-fold blocking set iff its complement $S$ meets every hyperplane in at
+most $j$ points. Any $\min(|S|,n)$ points of $\AG(n,q)$ lie in a common hyperplane, so $|S|\ge j+1$
+is impossible, while any $j$-set $S$ works.
+\end{proof}
+
+\subsection*{What is known about \texorpdfstring{$\tau_t(n,q)$}{tau}}
+\begin{itemize}
+\item $t=1$: $\tau_1(n,q)=n(q-1)+1$ (Jamison~\cite{Jamison}, Brouwer--Schrijver~\cite{BS}).
+\item Bruen~\cite{Bruen}: $\tau_t(n,q)\ge(n+t-1)(q-1)+1$ for all $t$.
+\item Ball~\cite[Theorem~2 as quoted in~\cite{LR}]{Ball}: for $t<q$,
+$\tau_t(n,q)\ge(n+t-1)(q-1)+k$ whenever some $j$ with $k-1\le j<t$ has
+$\binom{k-n-t}{j}\not\equiv0\pmod p$. In particular
+$\tau_t(n,q)\ge(n+t-1)q-n+1$ if $\binom{-n}{t-1}\not\equiv0\pmod p$.
+\item Plane case: for $t<q$, $\tau_t(2,q)\ge(t+1)q-p^{e}$ where $p^e\,\|\,t$, i.e.
+\[
+\tau_t(2,q)\ \ge\ (t+1)q-\gcd(t,q)\qquad(1\le t<q).
+\]
+For $\gcd(t,q)=1$ this is Blokhuis' theorem $\tau_t(2,q)\ge(t+1)q-1$~\cite{Blokhuis}
+(the affine case of the Lunelli--Sce conjecture; see~\cite[Theorem~2.4]{BallSurvey}); the
+general form is \cite[Corollary~4]{LR}, derived from~\cite{Ball}.
+\item Sharpness in the plane: $\tau_1(2,q)=2q-1$; $\tau_{q-1}(2,q)=q^2-1$ (complement of a
+point); $\tau_q(2,q)=q^2$; and $\tau_2(2,q)=3q-\gcd(2,q)$, i.e.\ $3q-1$ for odd $q$ and $3q-2$ for even
+$q$ (Ball~\cite{Ball} proved that the bound is attained for double blocking sets, as stated
+in~\cite{LR}; an explicit example is obtained by deleting one of the four lines from the
+$(4q-\gcd(2,q),3)$-blocking set of $\PG(2,q)$ in \cite[Lemma~1]{CMO}). We did not find in the
+literature whether $(t+1)q-\gcd(t,q)$ is attained for all $3\le t\le q-2$; our computations
+(Table~\ref{tab:tau}) show that it is attained for all $q\le7$.
+\item Zanella~\cite{Zanella}: Bruen's bound can be attained only if $t\le\frac12(n-1)(q-1)+1$.
+Landjev--Rousseva~\cite{LR} construct $(q^2,q-n+2)$-blocking sets in $\AG(n,q)$, $3\le n\le q+1$,
+attaining Bruen's bound, and give tables for triple blocking sets in $\AG(n,q)$, $n=3,4,5$;
+the minimum size of triple blocking sets is open in general.
+\end{itemize}
+
+\section{The conjecture}
+
+\begin{conjecture}\label{conj:t}
+For every $n\ge2$, every prime power $q$ and every $1\le t\le q$,
+\[
+\kappa_t(M_n(\F_q))=\tau_t(n,q).
+\]
+In words: \emph{no $t$-fold covering beats the best $t$-fold covering whose members are all
+supported in one row.}
+\end{conjecture}
+
+For $t=1$ this is exactly the conjecture $\kappa(M_n(\F_q))=n(q-1)+1$ of~\cite{DS1,DS2}, since $\tau_1(n,q)=n(q-1)+1$. For $n=2$
+the conjecture predicts
+\[
+\kappa_t(M_2(\F_q))=\tau_t(2,q)\ \ge\ (t+1)q-\gcd(t,q)\qquad(1\le t<q),
+\]
+with equality whenever the bound of Blokhuis and Ball is sharp (at least for $t\in\{1,2,q-1\}$ and
+for all $t$ when $q\le7$), and $\kappa_q(M_2(\F_q))=q^2$, which we prove below.
+
+\paragraph{The range $q<t\le q^{n-1}$ ($n\ge3$).}
+Row-supported coverings exist exactly for $t\le q^{n-1}$, so for $n\ge3$ the statement makes sense
+in the larger range $1\le t\le q^{n-1}$. We do not have enough evidence to conjecture it there with
+confidence and state it as a question.
+
+\begin{question}\label{q:large}
+Is $\kappa_t(M_n(\F_q))=\tau_t(n,q)$ for all $1\le t\le q^{n-1}$? In particular, is
+$\kappa_{q^{n-1}}(M_n(\F_q))=q^n$?
+\end{question}
+
+The only case with $n\ge3$ that we could settle, $(n,q)=(3,2)$, gives a positive answer for all
+$t\le4=q^{n-1}$ (Theorem~\ref{thm:32}).
+
+\paragraph{The range $t>q^{n-1}$.}
+Here no row-supported covering exists (Proposition~\ref{prop:row}), and $\kappa_t$ is defined
+for $q^{n-1}<t\le|\Sing_n|$. If $\kappa_{q^{n-1}}=q^n$ (proved for $n=2$ below, and for
+$(n,q)=(3,2)$), Lemma~\ref{lem:basic}(b) gives
+\[
+\kappa_t(M_n(\F_q))\ \ge\ q^n+(t-q^{n-1})\qquad(t>q^{n-1}).
+\]
+This bound is not sharp: for $n=2$ the data give
+\[
+\kappa_{q+1}(M_2(\F_q))=q^2+q,\qquad \kappa_{q+2}(M_2(\F_q))=q^2+2q\qquad(q=2,3),
+\]
+and for $q=2$ the whole sequence $(\kappa_t)_{t=1}^{10}$ is $3,4,6,8,9,10,12,14,15,16$. By
+Lemma~\ref{lem:basic}(d) the top of the range is governed by packing numbers: $\kappa_t=q^{n^2}-\pi_s$
+with $s=|\Sing_n|-t$. For example $\kappa_{|\Sing_n|}=q^{n^2}$ and $\kappa_{|\Sing_n|-1}=q^{n^2}-1$, because
+every matrix is a difference of two singular matrices (split off its last column), so any two
+distinct $e,e'$ have a common $X$ with $X+e,X+e'$ singular. We do not see a natural closed formula
+for $t>q^{n-1}$ and formulate only:
+
+\begin{question}\label{q:qplus1}
+Is $\kappa_t(M_2(\F_q))=tq$ for $q\le t\le q+2$ (and $q\ge3$)? In particular, is
+$\kappa_{q+1}(M_2(\F_q))=q^2+q$ for every $q$?
+\end{question}
+
+The value $tq$ is exactly the bound of Lemma~\ref{lem:fixrow} for a fibre with $z_s=0$; for $t>q$
+such a fibre need not exist, so the lemma alone does not give it. For $q=4$, $t=5$, neither a
+covering of size $20$ nor the non-existence for size $19$ was decided within $15$ minutes.
+
+\section{Results for \texorpdfstring{$n=2$}{n=2}}
+
+\begin{lemma}\label{lem:fixrow}
+Let $D$ be a $t$-fold covering of $M_2(\F_q)$. For $s\in\F_q^2$ put
+$z_s=\#\{d\in D:\text{the second row of $d$ is }-s\}$. If $z_s<t$, then
+\[
+|D|\ \ge\ z_s+(t-z_s)\,q .
+\]
+\end{lemma}
+\begin{proof}
+Consider the $q^2$ matrices $X$ with second row $s$ and first row $a\in\F_q^2$. For $d\in D$ with
+rows $d_1,d_2$, the sum $X+d$ has second row $s+d_2$. If $s+d_2=0$, then $X+d$ is singular for
+every $a$; this happens for $z_s$ members. Otherwise $X+d$ is singular iff
+$a\in -d_1+\langle s+d_2\rangle$, an affine line $\ell_d$. So every point $a$ of $\AG(2,q)$ lies
+on at least $t-z_s$ of the $|D|-z_s$ lines $\ell_d$. Counting incidences,
+$(|D|-z_s)q\ge(t-z_s)q^2$, i.e.\ $|D|\ge z_s+(t-z_s)q$.
+\end{proof}
+
+\begin{lemma}[fibre inequality]\label{lem:fibre}
+Let $D$ be a $t$-fold covering of $M_2(\F_q)$, let $s\in\F_q^2$, and let $L$ be an affine line
+of $\AG(2,q)$. With $\ell_d=-d_1+\langle s+d_2\rangle$ for $d_2\ne-s$ as in Lemma~\ref{lem:fixrow}, put
+$w_d=q$ if $d_2=-s$ or $\ell_d=L$, $w_d=1$ if $\ell_d$ meets $L$ in one point, and $w_d=0$ if
+$\ell_d\parallel L$, $\ell_d\ne L$. Then
+\[
+\sum_{d\in D}w_d\ \ge\ tq .
+\]
+In particular, if no $d\in D$ has $w_d=q$, then at most $|D|-tq$ members $d$ have $\ell_d$
+parallel to $L$. Hence, if $z_s=0$, every parallel class of $\AG(2,q)$ either occurs completely
+among the lines $\ell_d$ $(d\in D)$, or contains at most $|D|-tq$ of them.
+\end{lemma}
+\begin{proof}
+Sum the inequalities $c_D(X)\ge t$ over the $q$ matrices $X$ with second row $s$ and first row in
+$L$: the member $d$ contributes $|L|=q$ if $d_2=-s$, and $|\ell_d\cap L|=w_d$ otherwise. For the
+last claim apply this to a line $L$ of the class that is not among the $\ell_d$.
+\end{proof}
+
+The weakened form ``some $d$ with $w_d=q$ lies in $D$, or at most $|D|-tq$ members have $w_d=0$''
+is a clause-level constraint; added for every $(s,L)$ and for the images of $D$ under row swap and
+transposition, it speeds up the SAT model of Section~\ref{sec:comp} by several orders of magnitude
+(e.g.\ $(q,t,k)=(3,4,11)$: $1936$\,s $\to$ under $1$\,s).
+
+\begin{theorem}\label{thm:tq}
+Let $1\le t\le q$. Every $t$-fold covering $D$ of $M_2(\F_q)$ with $|D|<q^2$ satisfies
+$|D|\ge tq$. In particular
+\[
+\kappa_q(M_2(\F_q))=q^2=\tau_q(2,q),
+\]
+so Conjecture~\ref{conj:t} holds for $n=2$ and $t=q$, for every prime power $q$. Moreover
+$\kappa_t(M_2(\F_q))\ge q^2+(t-q)$ for every $t>q$.
+\end{theorem}
+\begin{proof}
+Since $\sum_s z_s=|D|<q^2$, some $s$ has $z_s=0$, and Lemma~\ref{lem:fixrow} gives $|D|\ge tq$.
+For $t=q$ this contradicts $|D|<q^2$, so $\kappa_q\ge q^2$. The set of all $q^2$ matrices
+supported in the first row is a $q$-fold covering by Proposition~\ref{prop:row}. The last claim
+follows from Lemma~\ref{lem:basic}(b).
+\end{proof}
+
+\begin{remark}
+For $1<t<q$ the bound $|D|\ge tq$ is weaker than $\tau_t(2,q)\ge(t+1)q-\gcd(t,q)$ by about $q$, and
+for $t=1$ it is much weaker than the bounds of~\cite{DS2}. Closing this gap of about $q$ for
+$1<t<q$ is the $t$-fold analogue of the original problem. The extreme case $t=q-1$ (predicted
+value $q^2-1$, i.e.\ \emph{one} matrix less than the trivial $q$-fold covering) looks the most
+accessible; it is open for $q\ge5$.
+\end{remark}
+
+\begin{corollary}\label{cor:t1}
+For $n=2$, Conjecture~\ref{conj:t} holds for $t=q$ and every $q$, and for $t=1$ whenever
+$\kappa(M_2(\F_q))=2q-1$ is known, namely for every prime $q$ and for $q=4$~\cite{DS2}, for
+$q=8$ (the note on $M_2(\F_8)$ in this repository), for $q=9$ (computer-assisted; the folder on
+$M_2(\F_9)$ in this repository) and for $q=2$ (computed).
+\end{corollary}
+
+\section{The case \texorpdfstring{$(n,q)=(3,2)$}{(n,q)=(3,2)}}
+
+\begin{theorem}[computer-assisted]\label{thm:32}
+$\kappa_t(M_3(\F_2))=\tau_t(3,2)$ for $t=1,2,3,4$; the common values are $4,6,7,8$. Moreover
+$\kappa_t(M_3(\F_2))\ge t+4$ for $t\ge5$.
+\end{theorem}
+\begin{proof}
+The values $\tau_t(3,2)$ are elementary: $\tau_1(3,2)=4$ by Jamison/Brouwer--Schrijver. For
+$t\ge2$, the complement $S$ of a $t$-fold blocking set meets every plane of $\AG(3,2)$ in at most
+$4-t$ points; since any three points of $\AG(3,2)$ lie in a plane and any two lie in a plane,
+$|S|\le2,1,0$ for $t=2,3,4$, and the complements of two points, one point and the empty set
+attain this. So $\tau_t(3,2)=4,6,7,8$ for $t=1,2,3,4$.
+Upper bounds for $\kappa_t$ follow from Proposition~\ref{prop:row}.
+For the lower bounds, an exhaustive search (\texttt{bf32.c}; all sets of size $k$ containing $0$
+and $J_r$ whose differences have rank $\ge r$, for $r=1,2,3$, see Remark~\ref{rem:norm}) shows that
+there is no $1$-fold covering of size $3$ and no $2$-fold covering of size $5$ ($21{,}978{,}620$,
+$8{,}785{,}552$ and $160$ candidate sets for $r=1,2,3$; $2.6$\,s). The SAT model
+(\texttt{tfold2.py}) confirms the case $t=1$ for $r=1,2,3$ and the case $t=2$ for $r=1$ ($629$\,s, earlier run) and $r=3$, while \texttt{bf32.c} itself finds $1$-fold coverings of size $4$ (positive control). Hence $\kappa_1\ge4$ and $\kappa_2\ge6$, so $\kappa_1=4$ and $\kappa_2=6$, and Lemma~\ref{lem:basic}(b) gives $\kappa_3\ge7$,
+$\kappa_4\ge8$ and $\kappa_t\ge\kappa_4+(t-4)=t+4$.
+\end{proof}
+
+Thus for $(n,q)=(3,2)$ the answer to Question~\ref{q:large} is positive in the whole range
+$t\le q^{n-1}$, including two values $t=3,4$ beyond $t=q$.
+
+\section{Computations}\label{sec:comp}
+
+\paragraph{Programs.} The scripts are in \texttt{bounds/scripts/tfold/} and the run logs in
+\texttt{bounds/logs/tfold/} of this repository.
+\begin{itemize}
+\item \texttt{tfold2.py} (model) and \texttt{tf.py} (driver): CNF model with one variable per
+matrix, a sequential-counter encoding of $c_D(X)\ge t$ for every $X$ and of $|D|\le k$, solved by
+CaDiCaL~1.5.3 (PySAT). Normalisation of Remark~\ref{rem:norm}: $0,J_r\in D$ and all differences of
+rank $\ge r$, one instance per $r$. Every SAT answer is verified directly.
+\item \texttt{tf.py row}: the same model for $t$-fold blocking sets of $\AG(n,q)$, with the
+normalisation $0\in B$ (translation); this computes $\tau_t(n,q)$.
+\item \texttt{orbsplit.py}: for $n=2$ and $r=1$, splits the search further along the orbits
+$O_1,\dots,O_m$ of the group $G_0$ generated by $X\mapsto PXQ$ ($PJ_1Q=J_1$), transposition, the
+Frobenius map and $X\mapsto J_1-X$, all of which fix $\{0,J_1\}$. Case $i$ requires the
+representative of $O_i$ to lie in $D$ and $D\cap(O_1\cup\dots\cup O_{i-1})=\emptyset$. This is
+sound: if a normalised $D$ meets $O_i$ first, some $g\in G_0$ maps a point of $D\cap O_i$ to the
+representative, and $g(D)$ is again normalised and avoids $O_1,\dots,O_{i-1}$.
+\item \texttt{bf32.c}: exhaustive enumeration for $M_3(\F_2)$ with bit-parallel counting
+(independent of the SAT model).
+\end{itemize}
+All runs used one core and a wall-clock limit of 15 minutes per run.
+
+\paragraph{Values of $\tau_t$.} Computed with \texttt{tf.py row} (exact; agrees with the
+literature values where known):
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+$(n,q)$ & $\tau_1,\tau_2,\dots,\tau_{q^{n-1}}$ & $(t+1)q-\gcd(t,q)$, $t<q$ (plane only)\\
+\midrule
+$(2,2)$ & $3,4$ & $3$\\
+$(2,3)$ & $5,8,9$ & $5,8$\\
+$(2,4)$ & $7,10,15,16$ & $7,10,15$\\
+$(2,5)$ & $9,14,19,24,25$ & $9,14,19,24$\\
+$(2,7)$ & $13,20,27,34,41,48,49$ & $13,20,27,34,41,48$\\
+$(3,2)$ & $4,6,7,8$ & --\\
+$(3,3)$ & $7,9,13,16,18,22,25,26,27$ & --\\
+\bottomrule
+\end{tabular}
+\caption{Minimum $t$-fold blocking sets of affine hyperplanes. For $(3,3)$, $t=7,8,9$ follow from
+Lemma~\ref{lem:top}; $t\le6$ were computed. For $(2,7)$ the lower bounds are Blokhuis' theorem ($\gcd(t,7)=1$) and the sets attaining them were found by SAT; for $q\le5$ the values were computed exhaustively.}\label{tab:tau}
+\end{table}
+
+\paragraph{Values of $\kappa_t$.}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llllp{6.2cm}@{}}
+\toprule
+$(n,q)$ & $t$ & $\tau_t$ & $\kappa_t(M_n(\F_q))$ & how\\
+\midrule
+$(2,2)$ & $1$ & $3$ & $3$ & computed\\
+        & $2$ & $4$ & $4$ & Thm.~\ref{thm:tq}\\
+        & $3,\dots,10$ & -- & $6,8,9,10,12,14,15,16$ & computed (\texttt{tfold2.py}); $t=3$ also \texttt{orbsplit2.py}\\
+$(2,3)$ & $1$ & $5$ & $5$ & \cite{DS2}\\
+        & $2$ & $8$ & $8$ & computed ($k=7$ UNSAT, both models)\\
+        & $3$ & $9$ & $9$ & Thm.~\ref{thm:tq}\\
+        & $4$ & -- & $12$ & computed ($k=11$ UNSAT, both models)\\
+        & $5$ & -- & $15$ & computed (\texttt{orbsplit2.py}: $k=12,13,14$ UNSAT, $k=15$ SAT)\\
+$(2,4)$ & $1$ & $7$ & $7$ & \cite{DS2}\\
+        & $2$ & $10$ & $10$ & computed (\texttt{orbsplit2.py}, $k=9$ UNSAT, 6\,s)\\
+        & $3$ & $15$ & $12\le\kappa_3\le15$ & $k=14$: $r=2$ UNSAT, $r=1$ timeout; lower bound Thm.~\ref{thm:tq}\\
+        & $4$ & $16$ & $16$ & Thm.~\ref{thm:tq}\\
+        & $5$ & -- & $17\le\kappa_5\le23$ & Thm.~\ref{thm:tq}, Lemma~\ref{lem:basic}(c); $k=19,20$ timeout\\
+$(2,5)$ & $1$ & $9$ & $9$ & \cite{DS2}\\
+        & $2$ & $14$ & $10\le\kappa_2\le14$ & Thm.~\ref{thm:tq}; $k=13$: $r=1$ timeout\\
+        & $3$ & $19$ & $15\le\kappa_3\le19$ & Thm.~\ref{thm:tq}; not attempted\\
+        & $4$ & $24$ & $20\le\kappa_4\le24$ & Thm.~\ref{thm:tq}; not attempted\\
+        & $5$ & $25$ & $25$ & Thm.~\ref{thm:tq}\\
+$(2,7)$ & $1$, $7$ & $13$, $49$ & $13$, $49$ & \cite{DS2}; Thm.~\ref{thm:tq}\\
+$(2,8)$ & $1$, $8$ & $15$, $64$ & $15$, $64$ & note on $M_2(\F_8)$; Thm.~\ref{thm:tq}\\
+$(3,2)$ & $1,2,3,4$ & $4,6,7,8$ & $4,6,7,8$ & Thm.~\ref{thm:32}\\
+        & $\ge5$ & -- & $\ge t+4$ & Thm.~\ref{thm:32}\\
+$(3,3)$ & $1$ & $7$ & $7$ & computer-assisted (folder on small rings in this repository)\\
+\bottomrule
+\end{tabular}
+\caption{Exact values and bounds for $\kappa_t$. ``Both models'': the plain model of
+\texttt{tfold2.py} and the orbit/fibre model of \texttt{orbsplit2.py}. Every ``computed'' lower
+bound includes the case $r=2$ (all differences invertible), which is always solved in
+under a second by \texttt{tf.py}.}\label{tab:kappa}
+\end{table}
+
+In every case that has been decided, $\kappa_t=\tau_t$ for $t\le q^{n-1}$, as predicted by
+Conjecture~\ref{conj:t} and Question~\ref{q:large}. \emph{Skipped or not decided within the
+time limit:} $(2,4)$, $t=3$ and $t=5$; $(2,5)$, $t=2$ ($k=13$ timed out; the model has $625$ variables and about $1.9\cdot10^6$ clauses) and $t=3,4$ (not attempted for that reason); all $t\ge2$ for $M_3(\F_3)$
+($19{,}683$ variables, each covering constraint has $8{,}451$ literals).
+
+\section{Summary and open problems}
+
+\begin{itemize}
+\item \textbf{Results.} The correspondence row-supported coverings $\leftrightarrow$ $t$-fold
+affine blocking sets (Proposition~\ref{prop:row}); the explicit upper bound
+$\kappa_t\le\tau_t\le t(2q-t)+(n-2)t(q-1)$ for $t\le q$ (Proposition~\ref{prop:upper});
+$\kappa_q(M_2(\F_q))=q^2$ for every $q$ and $\kappa_t(M_2(\F_q))\ge q^2+t-q$ for $t>q$
+(Theorem~\ref{thm:tq}); $|D|\ge tq$ for every $t$-fold covering of $M_2(\F_q)$ with $|D|<q^2$;
+the fibre inequality (Lemma~\ref{lem:fibre}); the elementary facts of Lemma~\ref{lem:basic}.
+\item \textbf{Computations.} See Table~\ref{tab:kappa}.
+\item \textbf{Open.} Conjecture~\ref{conj:t} for $n=2$, $2\le t\le q-1$, $q\ge5$ (first open
+cases: $\kappa_2(M_2(\F_5))\overset?=14$ and $\kappa_{q-1}(M_2(\F_q))\overset?=q^2-1$); $n\ge3$
+beyond $(n,q)=(3,2)$ (first open case: $\kappa_2(M_3(\F_3))\overset?=\tau_2(3,3)=9$);
+Questions~\ref{q:large} and~\ref{q:qplus1}; the exact value of $\tau_t(2,q)$ for $3\le t\le q-2$
+in general.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{DS1} D.~Dol\v{z}an, R.~\v{S}krekovski, Domination versus covering in total graphs of
+finite rings, manuscript (2026).
+\bibitem{DS2} D.~Dol\v{z}an, R.~\v{S}krekovski, Covering $2\times2$ matrices over finite fields
+by translates of the singular matrices, manuscript (2026).
+\bibitem{Ball} S.~Ball, On intersection sets in Desarguesian affine spaces,
+\emph{European J. Combin.} \textbf{21} (2000) 441--446.
+\bibitem{BallSurvey} S.~Ball, Multiple blocking sets and arcs in finite planes,
+\emph{J. London Math. Soc.} (2) \textbf{54} (1996) 581--593. (Preprint version:
+\url{https://web.mat.upc.edu/simeon.michael.ball/blocking.pdf}.)
+\bibitem{Blokhuis} A.~Blokhuis, On multiple nuclei and a conjecture of Lunelli and Sce,
+\emph{Bull. Belg. Math. Soc. Simon Stevin} \textbf{3} (1994) 349--353.
+\bibitem{BS} A.~E.~Brouwer, A.~Schrijver, The blocking number of an affine space,
+\emph{J. Combin. Theory Ser. A} \textbf{24} (1978) 251--253.
+\bibitem{Bruen} A.~A.~Bruen, Polynomial multiplicities over finite fields and intersection sets,
+\emph{J. Combin. Theory Ser. A} \textbf{60} (1992) 19--33.
+\bibitem{CMO} E.~J.~Cheon, T.~Maruta, T.~Okazaki, Construction of some triple blocking sets in
+$\PG(2,q)$, \emph{Proc. ACCT 2016}, Albena, Bulgaria, 96--101.
+\bibitem{Jamison} R.~E.~Jamison, Covering finite fields with cosets of subspaces,
+\emph{J. Combin. Theory Ser. A} \textbf{22} (1977) 253--256.
+\bibitem{LR} I.~Landjev, A.~Rousseva, On the sharpness of the Jamison--Bruen bound,
+\emph{Proc. ACCT 2012}, Pomorie, Bulgaria, 223--227.
+\bibitem{Zanella} C.~Zanella, Intersection sets in $\AG(n,q)$ and a characterization of the
+hyperbolic quadric in $\PG(3,q)$, \emph{Discrete Math.} \textbf{255} (2002) 381--386.
+\end{thebibliography}
+
+\end{document}

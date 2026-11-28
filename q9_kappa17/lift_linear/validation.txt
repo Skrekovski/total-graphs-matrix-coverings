@@ -1,0 +1,5 @@
+F9 field axioms passed
+24 actual 17-coverings: linear equations and direct determinant checks passed
+20 independent full-polynomial coefficient comparisons passed
+Independent Python determinant enumeration: case71_class2.txt, 7382 candidates, all rejected
+ALL VALIDATION TESTS PASSED

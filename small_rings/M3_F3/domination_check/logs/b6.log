@@ -1,0 +1,11 @@
+n=3 q=3 m=6 part=B  |M|=19683 singular=8451 invertible=11232
+universe 11232, candidates 19682, |T[x]| min 8451 max 8451
+tables built 7.5s
+level 1: x0=6643, 8451 candidates in 15 orbits
+  level2: |H|=192 x1=6644 |Stab_H(x1)|=192 |K|=8451 orbits=173
+orbit 0 rep 2 size 117: sols 0 nodes 1 173 1095155 17167368 0  819.6s
+  level2: |H|=16 x1=6591 |Stab_H(x1)|=16 |K|=8391 orbits=1230
+orbit 1 rep 30 size 1404: sols 0 nodes 1 1230 8009267 7726463 0  5716.0s
+  level2: |H|=24 x1=6595 |Stab_H(x1)|=24 |K|=7788 orbits=806
+orbit 2 rep 34 size 936: sols 0 nodes 1 806 4859081 3491508 0  3156.0s
+  level2: |H|=24 x1=6716 |Stab_H(x1)|=24 |K|=7410 orbits=768

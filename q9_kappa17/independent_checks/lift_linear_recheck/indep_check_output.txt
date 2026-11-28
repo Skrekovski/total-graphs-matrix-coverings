@@ -1,0 +1,11 @@
+case20_classA.txt: m=16 rank=22 unnormalised_kernel_dim=10 fibres_with_certificate=3 best=((0, 6), (1, 0), 3, 3)
+case20_classB.txt: m=16 rank=22 unnormalised_kernel_dim=10 fibres_with_certificate=2 best=((0, 7), (1, 0), 7, 3)
+case56_class1.txt: m=16 rank=22 unnormalised_kernel_dim=10 fibres_with_certificate=3 best=((1, 2), (1, 1), 3, 3)
+case56_class2.txt: m=16 rank=22 unnormalised_kernel_dim=10 fibres_with_certificate=3 best=((1, 2), (1, 1), 3, 3)
+case56_class3.txt: m=16 rank=24 unnormalised_kernel_dim=8 fibres_with_certificate=3 best=((0, 6), (1, 0), 1, 4)
+case56_class4.txt: m=16 rank=24 unnormalised_kernel_dim=8 fibres_with_certificate=3 best=((0, 6), (1, 0), 1, 4)
+case56_class5.txt: m=16 rank=24 unnormalised_kernel_dim=8 fibres_with_certificate=3 best=((0, 6), (1, 0), 1, 4)
+case71_class1.txt: m=16 rank=24 unnormalised_kernel_dim=8 fibres_with_certificate=3 best=((0, 6), (1, 0), 1, 4)
+case71_class2.txt: m=16 rank=24 unnormalised_kernel_dim=8 fibres_with_certificate=3 best=((0, 6), (1, 0), 1, 4)
+sanity: lemma equations hold on 0 covered fibres of 16-subsets of real 17-coverings
+INDEPENDENT CHECK PASSED

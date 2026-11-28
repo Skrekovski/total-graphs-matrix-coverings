@@ -1,0 +1,20 @@
+q=3 m=4 k=1 (theorem applies: True): solutions of (O)+(F): 81; counterexamples: 0
+   N=1  all line weights<=k: False  H in (lam_i^q): True  : 9 solutions
+   N=2  all line weights<=k: False  H in (lam_i^q): True  : 72 solutions
+real 0.04
+q=4 m=5 k=1 (theorem applies: True): solutions of (O)+(F): 256; counterexamples: 0
+   N=1  all line weights<=k: False  H in (lam_i^q): True  : 16 solutions
+   N=2  all line weights<=k: False  H in (lam_i^q): True  : 240 solutions
+real 0.25
+q=4 m=6 k=2 (theorem applies: False): solutions of (O)+(F): 2784; counterexamples: 0
+   N=1  all line weights<=k: False  H in (lam_i^q): True  : 16 solutions
+   N=2  all line weights<=k: False  H in (lam_i^q): True  : 480 solutions
+   N=3  all line weights<=k: False  H in (lam_i^q): False  : 480 solutions
+   N=3  all line weights<=k: False  H in (lam_i^q): True  : 1760 solutions
+   N=6  all line weights<=k: True  H in (lam_i^q): False  : 48 solutions
+real 1.70
+q=5 m=7 k=2 (theorem applies: True): solutions of (O)+(F): 8125; counterexamples: 0
+   N=1  all line weights<=k: False  H in (lam_i^q): True  : 25 solutions
+   N=2  all line weights<=k: False  H in (lam_i^q): True  : 1200 solutions
+   N=3  all line weights<=k: False  H in (lam_i^q): True  : 6900 solutions
+real 41.81

@@ -1,0 +1,8 @@
+        if pen not in FAM: return 'F'
+PGammaL(2,9) on directions: order 1440
+FAM size 205740 orbits 252
+partitions of 16, <=8 parts, max<=7: 120 missing from file: 0
+Baer sublines: 30
+AGammaL(2,9) order 933120
+1-moves: {'OK': 648, 'O': 143416, 'E': 10368, 'A': 1656, 'B': 1976}
+1+2-moves total: {'OK': 648, 'O': 455589, 'E': 70290, 'A': 7359, 'B': 9582} new accepted configs: 0

@@ -1,0 +1,5 @@
+PG(2,8), nontrivial blocking set with at most 12 points (normalised): UNSAT (0.2s)
+
+real	0m0.301s
+user	0m0.273s
+sys	0m0.014s

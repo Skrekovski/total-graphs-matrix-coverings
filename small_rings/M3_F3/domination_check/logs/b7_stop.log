@@ -1,0 +1,11 @@
+n=3 q=3 m=7 part=B  |M|=19683 singular=8451 invertible=11232
+universe 11232, candidates 19682, |T[x]| min 8451 max 8451
+tables built 7.6s
+level 1: x0=6643, 8451 candidates in 15 orbits
+  level2: |H|=192 x1=6644 |Stab_H(x1)|=192 |K|=8451 orbits=173
+SOLUTION verified |D|=7 |W(D)|=0 D = 0 2 1 18 9 3 6
+STOP after first solution
+
+real	0m8.917s
+user	0m7.717s
+sys	0m0.060s

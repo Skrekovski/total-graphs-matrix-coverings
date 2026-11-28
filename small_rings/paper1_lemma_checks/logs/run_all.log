@@ -1,0 +1,26 @@
+q=3 |D|=6: instances of Lemma P tested 2300, failures 0, min |W| over non-coverings 610 (bound 5)
+q=3 |D|=7: instances of Lemma P tested 2240, failures 176, min |W| over non-coverings 313 (bound 5)
+n=3 q=2 |D|=3: cosets tested 2520, nonzero sums 0, cosets meeting W in exactly one point 0
+n=3 q=3 |D|=6: cosets tested 936, nonzero sums 0, cosets meeting W in exactly one point 0
+n=3 q=3 |D|=7: cosets tested 936, nonzero sums 0, cosets meeting W in exactly one point 0
+n=3 q=3 |D|=8: cosets tested 936, nonzero sums 588, cosets meeting W in exactly one point 0
+q=3 |D|=1: nonzero sums 0/200, |W|=1 in 0 
+q=3 |D|=2: nonzero sums 0/200, |W|=1 in 0 
+q=3 |D|=3: nonzero sums 0/200, |W|=1 in 0 
+q=3 |D|=4: nonzero sums 0/200, |W|=1 in 0 
+q=3 |D|=5: nonzero sums 0/200, |W|=1 in 0 
+q=3 |D|=6: nonzero sums 125/200, |W|=1 in 22    <-- outside the range
+q=3 |D|=7: nonzero sums 125/200, |W|=1 in 52    <-- outside the range
+q=5 |D|=1: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=2: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=3: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=4: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=5: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=6: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=7: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=8: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=9: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=10: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=11: nonzero sums 0/100, |W|=1 in 0 
+q=5 |D|=12: nonzero sums 79/100, |W|=1 in 0    <-- outside the range
+q=5 |D|=13: nonzero sums 84/100, |W|=1 in 0    <-- outside the range

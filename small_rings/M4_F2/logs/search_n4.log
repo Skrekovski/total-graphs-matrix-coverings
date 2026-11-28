@@ -1,0 +1,6 @@
+n=4 matrices=65536 GL=20160
+r=1 admissible_C=30 C_orbits=4 covers_at_most_4=0
+r=2 admissible_C=1576 C_orbits=16 covers_at_most_4=0
+r=3 admissible_C=31424 C_orbits=41 covers_at_most_4=0
+r=4 admissible_C=65536 C_orbits=34 covers_at_most_4=0
+NO COVER WITH AT MOST FOUR CENTRES; checked_C_orbits=95

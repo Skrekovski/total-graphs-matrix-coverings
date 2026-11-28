@@ -1,0 +1,12 @@
+TOTAL p=3 m=3: tested 0 multisets (normal form), bad 0, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=3 m=4: tested 3 multisets (normal form), bad 2, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=5 m=5: tested 0 multisets (normal form), bad 0, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=5 m=6: tested 5 multisets (normal form), bad 2, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=5 m=7: tested 351 multisets (normal form), bad 73, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=5 m=8: tested 9345 multisets (normal form), bad 1243, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=7 m=7: tested 0 multisets (normal form), bad 0, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=7 m=8: tested 7 multisets (normal form), bad 2, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=7 m=9: tested 1324 multisets (normal form), bad 145, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=7 m=10: tested 92505 multisets (normal form), bad 4753, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=7 m=11: tested 3536995 multisets (normal form), bad 99265, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0
+TOTAL p=7 m=12: tested 87936541 multisets (normal form), bad 1523573, light bad (every line <= m-p) 0, bad without a 1-D-bad collinear sub-multiset 0

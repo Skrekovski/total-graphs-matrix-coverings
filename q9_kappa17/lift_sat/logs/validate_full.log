@@ -1,0 +1,21 @@
+test1 q=4 m=7: 300 sets D, J/X/D encoding agrees with brute force; V, and its primal and dual forms separately, agree (holds: 54, only dual violated: 0, only primal violated: 0, both: 246)  [101s]
+test1 q=5 m=9: 300 sets D, J/X/D encoding agrees with brute force; V, and its primal and dual forms separately, agree (holds: 70, only dual violated: 0, only primal violated: 0, both: 230)  [459s]
+test1 q=5 m=8: 200 sets D, J/X/D encoding agrees with brute force; V, and its primal and dual forms separately, agree (holds: 0, only dual violated: 0, only primal violated: 0, both: 200)  [200s]
+test2 q=4 m=7 cone: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=4 m=7 D_0: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=4 m=7 cone^T: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=4 m=7 D_0^T: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=5 m=9 cone: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=5 m=9 D_0: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=5 m=9 cone^T: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=5 m=9 D_0^T: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test3 q=4 m=7: 120 random first-column multisets, lifting with V, with Ee, with EeV == plain lifting (50 liftable; 120 instances have a near-tight line)
+      E/e encoding vs brute force on the coverings found and perturbations, (option, holds, nontrivial): count = [(('E', False, True), 153), (('E', True, False), 84), (('E', True, True), 63), (('e', False, True), 208), (('e', True, True), 92)]
+test3 q=5 m=9: 80 random first-column multisets, lifting with V, with Ee, with EeV == plain lifting (25 liftable; 74 instances have a near-tight line)
+      E/e encoding vs brute force on the coverings found and perturbations, (option, holds, nontrivial): count = [(('E', False, True), 44), (('E', True, False), 84), (('E', True, True), 22), (('e', False, True), 96), (('e', True, False), 30), (('e', True, True), 24)]
+test1 q=9 m=16: 10 sets D, J/X/D encoding agrees with brute force; V, and its primal and dual forms separately, agree (holds: 0, only dual violated: 0, only primal violated: 0, both: 10)  [875s]
+test2 q=9 m=17 cone: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=9 m=17 D_0: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=9 m=17 cone^T: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+test2 q=9 m=17 D_0^T: covering satisfies V (brute force and encoding); lift with V SAT, covering verified
+ALL VALIDATION TESTS PASSED

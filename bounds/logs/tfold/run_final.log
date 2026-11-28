@@ -1,0 +1,11 @@
+CHECK n=2 q=3 t=5 k=13 r=2: UNSAT (0.0s) 
+CHECK n=2 q=3 t=5 k=14 r=2: UNSAT (0.0s) 
+TAU n=2 q=7 t=3: smallest feasible size >= 27 is 27
+TAU n=2 q=7 t=4: smallest feasible size >= 34 is 34
+TAU n=2 q=7 t=5: smallest feasible size >= 41 is 41
+### 3 5 15
+q=3 t=5 k=15: orbits [36, 12, 12, 18, 1], fibre constraints 432, clauses 28466
+  case 0 (orbit size 36): SAT (1.0s)
+   D= [(0, 0, 0, 0), (0, 0, 0, 1), (0, 0, 0, 2), (0, 0, 2, 0), (0, 1, 1, 0), (0, 1, 1, 1), (0, 1, 1, 2), (0, 1, 2, 0), (0, 1, 2, 2), (1, 0, 0, 0), (1, 1, 1, 1), (1, 1, 2, 1), (2, 0, 1, 0), (2, 1, 0, 1), (2, 1, 2, 1)]
+RESULT SAT/INCOMPLETE
+JOBS8DONE

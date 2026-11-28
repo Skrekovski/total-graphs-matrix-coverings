@@ -1,0 +1,689 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,textwidth=16cm,textheight=23cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts,amssymb,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Mat}{M_2(\F_q)}
+\newcommand{\GL}{\mathrm{GL}}
+\DeclareMathOperator{\PG}{PG}
+\DeclareMathOperator{\AG}{AG}
+\emergencystretch=2em
+
+\title{Counting lower bounds for coverings of $M_2(\F_q)$ by translates of the singular matrices}
+\author{D.~Dol\v{z}an and R.~\v{S}krekovski}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $\kappa(\Mat)$ be the least number of translates of the set of
+singular matrices that cover $\Mat$. It is conjectured that
+$\kappa(\Mat)=2q-1$. The companion paper~\cite{DS2} proves
+$\kappa(\Mat)\ge2q-q/p$ for $q=p^h$, which settles prime fields. This note
+collects three further lower bounds, obtained by counting in $\PG(3,q)$:
+$\kappa(\Mat)\ge b(q)+1$ for $q\ge7$, where $b(q)$ is the least size of a
+nontrivial blocking set of $\PG(2,q)$; $\kappa(\Mat)\ge(\sqrt7-1)q-O(1)$
+by a three-dimensional pair count; and $\kappa(\Mat)\ge c_0q-O(1)$ with
+$c_0=1.66731\ldots$ by combining the pair count with a cubic count. The
+last bound is the best known lower bound for $q=2^h\ge16$, and it is at
+least as good as $2q-q/p$ for the powers of $3$ that we checked. This note
+is supplementary material to~\cite{DS1,DS2}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+For a finite ring $R$ with zero-divisors $Z(R)$ (including $0$) let
+$\kappa(R)$ be the least size of a set $D\subseteq R$ such that every
+$x\in R$ has some $d\in D$ with $x+d\in Z(R)$. For $R=M_n(\F_q)$ this is
+the least number of translates of the singular matrices covering $R$,
+equivalently the least size of a rank-metric code in $\F_q^{n\times n}$
+with covering radius $n-1$. The canonical set
+$\{0\}\cup\{xE_{1j}:x\ne0\}$ gives $\kappa(M_n(\F_q))\le n(q-1)+1$, and it
+is conjectured that equality holds. By~\cite[Theorem~6.1]{DS2},
+$\kappa(M_n(\F_q))\ge\kappa(M_{n-1}(\F_q))$, so all lower bounds below also
+hold for $\kappa(M_n(\F_q))$, $n\ge3$; by~\cite[Theorem~1.1(b)]{DS1},
+$\gamma(\tau(\Mat))=\min\{\kappa(\Mat),2q-2\}$ for odd $q$, so for odd $q$
+they also bound the domination number of the total graph of $\Mat$.
+
+Let $b(q)$ be the least size of a set of points of $\PG(2,q)$ that meets
+every line and contains no line (a \emph{nontrivial blocking set}).
+
+\begin{theorem}\label{Tm_A}
+$\kappa(\Mat)\ge\min\{2q-1,b(q)\}$ for $q\ge3$, and $\kappa(\Mat)\ge
+b(q)+1$ for $q\ge7$. Consequently $\kappa(\Mat)\ge q+\lceil\sqrt
+q\rceil+2$ for $q\ge7$, and $\kappa(M_2(\F_p))\ge(3p+5)/2$ for primes
+$p\ge7$.
+\end{theorem}
+
+\begin{theorem}\label{Tm_B}
+Every covering of $\Mat$ with $m\le2q-2$ members satisfies
+$m(m-1)\ge2q(3q-3-m)$. Hence
+\[
+\kappa(\Mat)\ge\min\Bigl\{2q-1,\ \Bigl\lceil\tfrac12\bigl(\sqrt{28q^2-28q+1}-2q+1\bigr)\Bigr\rceil\Bigr\}
+=(\sqrt7-1)q-O(1).
+\]
+\end{theorem}
+
+\begin{theorem}\label{Tm_C}
+$\kappa(\Mat)\ge m_0(q)$, where $m_0(q)$ is defined in
+Theorem~\ref{Tm_c0}. In particular $\kappa(\Mat)\ge c_0q-O(1)$, where
+$c_0=1.66731\ldots$ is the positive root of $8x^3+29x^2-49x-36$.
+\end{theorem}
+
+Theorem~\ref{Tm_B} gives
+$\kappa(\Mat)\ge26,41,44,52,80,105,133,166,327$ for
+$q=16,25,27,32,49,64,81,101,199$, and Theorem~\ref{Tm_C} gives
+$\kappa(\Mat)\ge27,42,45,53,82,107,135,168,332$ for the same $q$, and
+$427$, $1707$ for $q=256,1024$. Table~\ref{Tab_compare} compares these
+bounds with the bound $2q-q/p$ of~\cite{DS2}. For primes $q$, the bound
+$2q-q/p=2q-1$ is sharp. For $q=p^h$ with $p\ge5$, $h\ge2$ it is the best of
+the four. For $q=2^h\ge16$ the cubic bound is the best known, since
+$c_0>3/2$. For $q=3^h$ the two bounds are close ($c_0>5/3$, but
+$m_0(q)-c_0q$ is about $-0.5$); for $q=9,27,81,243,729$ they coincide. The
+computations are done by \texttt{scripts/bounds\_table/bounds\_table.py},
+which also re-checks every numerical statement of this note.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrr|rrrr|r@{}}
+\toprule
+$q$&$p$&$h$&$b(q)+1$&Thm.~\ref{Tm_B}&Thm.~\ref{Tm_C}&$2q-q/p$&$2q-1$\\
+\midrule
+16&2&4&22&26&\textbf{27}&24&31\\
+25&5&2&32&41&42&\textbf{45}&49\\
+27&3&3&35&44&\textbf{45}&\textbf{45}&53\\
+32&2&5&40&52&\textbf{53}&48&63\\
+49&7&2&58&80&82&\textbf{91}&97\\
+64&2&6&74&105&\textbf{107}&96&127\\
+81&3&4&92&133&\textbf{135}&\textbf{135}&161\\
+125&5&3&139&205&208&\textbf{225}&249\\
+128&2&7&142&210&\textbf{213}&192&255\\
+243&3&5&261&400&\textbf{405}&\textbf{405}&485\\
+256&2&8&274&421&\textbf{427}&384&511\\
+1024&2&10&1058&1685&\textbf{1707}&1536&2047\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for $\kappa(\Mat)$ for some non-prime $q$. The
+column $b(q)+1$ uses the lower bound $b(q)\ge q+\lceil\sqrt q\rceil+1$ of
+Bruen. Best bounds are in bold.}
+\label{Tab_compare}
+\end{table}
+
+\section{Preliminaries}\label{Sec_prelim}
+
+\subsection*{The line model}
+A set $\mathcal X\subseteq\Mat$ is a \emph{covering} if every
+$Y\in\Mat$ has $\det(Y-X)=0$ for some $X\in\mathcal X$. Since $x+d$ is
+singular if and only if $x-(-d)$ is, $\kappa(\Mat)$ is the least size of a
+covering. Translations, the maps $X\mapsto PXQ$ with
+$P,Q\in\GL_2(\F_q)$, transposition and field automorphisms preserve
+coverings, and every covering can be enlarged by adding matrices.
+
+View $\PG(3,q)$ as the projective space of $\F_q^2\oplus\F_q^2$, let $L$
+be the line of $\{(0,w)\}$, and for $X\in\Mat$ let $L_X$ be the line of
+$\{(v,Xv)\}$. Then $X\mapsto L_X$ is a bijection onto the lines skew to
+$L$, and $L_X$ meets or equals $L_Y$ if and only if $\det(X-Y)=0$. Hence
+$\mathcal X$ is a covering if and only if every line skew to $L$ meets a
+member of $\mathcal C=\{L_X:X\in\mathcal X\}$. Such a set of lines is also
+called a covering, with \emph{members} its elements. Throughout,
+$\mathcal C$ is a covering with $m$ members and $S$ is the union of its
+members.
+\begin{enumerate}
+\item[(F1)] A member meets every plane through $L$ in exactly one point,
+not on $L$.
+\item[(F2)] Two coplanar lines meet; so a plane containing a line
+disjoint from $S$ contains no member.
+\end{enumerate}
+For a point $Y$ let $\mu(Y)$ be the number of members through $Y$, for a
+plane $\pi$ let $k(\pi)$ be the number of members in $\pi$, for a member
+$v$ let $N(v)$ be the number of other members meeting $v$, and let
+$J=\frac12\sum_vN(v)$ be the number of intersecting pairs of members. A
+line $g\ne L$ meeting $L$ is \emph{free} if it is disjoint from $S$.
+
+\subsection*{Duality}
+A polarity of $\PG(3,q)$ maps lines skew to $L$ onto lines skew to
+$L^{\perp}$ and preserves meeting; composing with a collineation mapping
+$L^\perp$ to $L$, the image of a covering with $m$ members is again a
+covering with $m$ members, and points on $j$ members correspond to planes
+containing $j$ members of the image, and vice versa.
+
+\subsection*{Results used}
+\begin{enumerate}
+\item[(J)] (Jamison~\cite{Ja}, Brouwer and Schrijver~\cite{BS}) A set of
+points of $\AG(2,q)$ that meets every line has at least $2q-1$ points.
+\item[(Br)] (Bruen~\cite{Br70}) $b(q)\ge q+\sqrt q+1$.
+\item[(Bl)] (Blokhuis~\cite{Bl}) $b(p)\ge3(p+1)/2$ for odd primes $p$.
+\item[(G)] (Glynn~\cite{Glynn}; see~\cite[Theorem~1.2]{DeBoeck}) A
+maximal partial spread of $\PG(3,q)$ which is not a spread has at least
+$2q$ lines.
+\end{enumerate}
+
+\section{The bound $b(q)+1$}\label{Sec_A}
+
+\begin{lemma}[missing points]\label{L_missing}
+If $m\le2q-2$ and $g\ne L$ meets $L$ at $R$, then $g\setminus\{R\}$
+contains a point outside $S$.
+\end{lemma}
+
+\begin{proof}
+Suppose that all $q$ points of $g\setminus\{R\}$ belong to $S$, and put
+$\rho=\langle g,L\rangle$. By (F1), at least $q$ members meet $g$, leaving
+at most $q-2$ points of $S\cap\rho$ outside $g$. Of the $q-1$ lines of
+$\rho$ through $R$ other than $g$ and $L$, at least one, say $g'$, misses
+$S$. Fix $Z\in g'\setminus\{R\}$. Every line through $Z$ other than $g'$
+meets $S$: a line through $Z$ in $\rho$ other than $g'$ meets $g$ away
+from $R$, and a line through $Z$ outside $\rho$ is skew to $L$. Project
+from $Z$ onto a plane $\pi$ avoiding $Z$. For each member $c$ the plane
+$\langle Z,c\rangle$ cuts $\pi$ in a line, and $X\in\pi$ lies on one of
+these lines if and only if $ZX$ meets $S$. For $P=g'\cap\pi$ we have
+$ZP=g'$, whereas every other line through $Z$ meets $S$. So the projected
+lines cover exactly $\pi\setminus\{P\}$. In the dual plane, with $P^*$ as
+the line at infinity, they become at most $m$ affine points meeting every
+affine line, and (J) gives $m\ge2q-1$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{L_general}
+For every prime power $q\ge3$, $\kappa(\Mat)\ge\min\{2q-1,b(q)\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $m\le2q-2$. If the members are pairwise skew, then
+$\mathcal C\cup\{L\}$ is a maximal partial spread, since every line meets
+one of its members. It has $m+1\le2q-1<q^2+1$ lines, so it is not a
+spread, and (G) gives $m+1\ge2q$, a contradiction.
+
+Choose two members meeting at $Y$, and a plane $\rho$ through $L$
+avoiding $Y$. The set $S\cap\rho$ has at most $m\le2q-2$ points, all
+outside $L$, so by (J) some affine line of $\rho\setminus L$ misses it.
+Its projective completion $n$ is disjoint from $S$. Put
+$\sigma=\langle n,Y\rangle$ and $Q=n\cap L$. Then $\sigma\cap L=\{Q\}$, and
+$\sigma$ contains no member, since such a member would meet $n$. Put
+$B=(S\cap\sigma)\cup\{Q\}$. Lines of $\sigma$ through $Q$ meet $B$, and
+every other line of $\sigma$ is skew to $L$ and hence meets $S$; so $B$ is
+a blocking set. It contains no line: a line of $\sigma$ avoiding $Q$
+meets $n$ outside $B$, while a line through $Q$ has a point outside
+$S\cup\{Q\}$ by Lemma~\ref{L_missing}. Thus $|B|\ge b(q)$. Each member
+contributes one point to $S\cap\sigma$, and the two chosen members
+contribute the same point $Y$. Hence $|B|\le m$.
+\end{proof}
+
+\begin{theorem}\label{Tm_strict}
+For every prime power $q\ge7$, $\kappa(\Mat)\ge b(q)+1$.
+\end{theorem}
+
+\begin{proof}
+We first record that $b(q)\le3(q+1)/2$. For a function
+$f:\F_q\to\F_q$, take its graph together with the points at infinity of
+its secant directions. This set meets every line: in a missing direction
+the $q$ graph points lie on distinct parallel lines. It contains no line
+if $f$ is not affine, since the vertical direction is missing and no
+affine line contains all $q$ graph points. For odd $q$, take $f(0)=0$,
+$f(x)=x$ on nonzero squares and $f(x)=-x$ on nonsquares. Besides $1$ and
+$-1$, the slopes have the form $(1+t)/(1-t)$ with $t$ a nonsquare, so
+there are at most $(q+3)/2$ directions. For even $q$, take the absolute
+trace $f(x)=\operatorname{Tr}_{\F_q/\F_2}(x)$. Its nonzero slopes are $1/h$
+with $\operatorname{Tr}(h)=1$, so there are at most $q/2+1$ directions
+including slope zero. Both functions are not affine for $q\ge7$.
+
+Since $b(q)\le3(q+1)/2\le2q-2$, Lemma~\ref{L_general} reduces the proof to
+excluding a covering with $m=b(q)$ members. Every plane $\rho$ through $L$
+contains a free line, by (J) applied to $S\cap\rho$. For any plane
+$\sigma$ through such a line $n$, other than $\langle n,L\rangle$, the
+proof of Lemma~\ref{L_general} shows that $(S\cap\sigma)\cup\{n\cap L\}$
+is a nontrivial blocking set, and no member lies in $\sigma$. The $m$
+members therefore meet $\sigma$ in $m$ points counted with multiplicity,
+of which at least $b(q)-1=m-1$ are distinct. Thus at most one point occurs
+twice, and none occurs three times.
+
+For $Y\in S$, choose a plane through $L$ avoiding $Y$ and a free line $n$
+in it. Applying the preceding observation to $\langle n,Y\rangle$ shows
+that at most two members pass through $Y$. By duality, at most two members
+lie in any plane. Hence no three members are pairwise intersecting, since
+three pairwise intersecting lines are concurrent or coplanar.
+
+The intersection points of the $J$ intersecting pairs are distinct. For a
+plane $\rho$ through $L$, let $J_\rho$ count those points in $\rho$, and
+choose a free line in $\rho$. Each of the $q$ other planes $\sigma$
+through this line contains at most one such point: two would give
+$|S\cap\sigma|\le m-2$, whereas $|S\cap\sigma|\ge m-1$. Thus
+$J-J_\rho\le q$. Each intersection point lies in exactly one plane through
+$L$, so summing over the $q+1$ planes gives $J\le q+1$.
+
+Put $\mathcal M=\mathcal C\cup\{L\}$ and $v=|\mathcal M|=m+1$. For a line
+$u\notin\mathcal M$ let $i(u)$ count the members of $\mathcal M$ meeting
+$u$; then $i(u)\ge1$. Write $(a)_k=a(a-1)\cdots(a-k+1)$ and
+$S_k=\sum_{u\notin\mathcal M}(i(u))_k$. Let $t_j$ count the unordered
+triples in $\mathcal M$ with $j$ intersecting pairs; $t_3=0$. Put
+$P=\sum_{w\in\mathcal M}(d_w)_3$, where $d_w$ counts the other members of
+$\mathcal M$ meeting $w$. Counting ordered incidences gives
+\begin{align*}
+S_0&=(q^2+1)(q^2+q+1)-v,\\
+S_1&=vq(q+1)^2-2J,\\
+S_2&=(v)_2(q+1)^2+2(q^2-q-2)J-2t_2,\\
+S_3&=(v)_3(q+1)+6q(v-2)J-6(q+1)t_2-P.
+\end{align*}
+Indeed, a line meets $q(q+1)^2$ other lines. Two skew lines have
+$(q+1)^2$ common transversals. For two intersecting lines, the
+transversals lie in their plane or pass through their common point,
+giving $2q^2+q-1$ after the two lines themselves are excluded. A member of
+$\mathcal M$ counted as a transversal of two other members contributes to
+the correction $2t_2$. For triples with zero, one or two intersecting
+pairs, the numbers of transversals outside the triple are $q+1$, $2q+1$,
+$2q$. (For three skew lines, each point of the first lies on a unique
+transversal. If just two lines intersect, their plane meets the third
+line at a point $T$, and the transversals form the pencil in that plane
+through $T$ and the pencil joining their intersection point to the third
+line, with one line in common. If two pairs intersect, the common member
+meets the two skew members at points $A,B$, and a transversal other than
+the common member joins $A$ to a point other than $B$ on the opposite
+line, or $B$ to a point other than $A$ on the other line.) Now use
+$t_0+t_1+t_2=\binom v3$ and $t_1+2t_2=(v-2)J$, and subtract $P$ to exclude
+transversals in $\mathcal M$.
+
+Since $(i-1)(i-3)(i-4)\ge0$ for every integer $i\ge1$,
+\[
+0\le S_3-5S_2+12S_1-12S_0
+=F_q(v)+\bigl(6q(v-2)-10(q^2-q-2)-24\bigr)J-(6q-4)t_2-P,
+\]
+where
+\[
+F_q(v)=(v)_3(q+1)-5(v)_2(q+1)^2+12vq(q+1)^2-12\bigl((q^2+1)(q^2+q+1)-v\bigr).
+\]
+Put $V=(3q+5)/2$, so $v\le V$. On $[0,V]$,
+$F_q''(v)\le F_q''(V)=-(q+1)^2$ and $F_q'(V)=(5q+9)(3q^2-10q-1)/4>0$, so
+$F_q(v)\le F_q(V)$. The coefficient of $J$ is at most $-q^2+13q-4\le38$.
+Using $J\le q+1$ and writing $x=q-7\ge0$, we obtain
+\[
+0\le8\bigl(F_q(V)+38(q+1)\bigr)=-352-4736x-2028x^2-300x^3-15x^4<0.
+\]
+This excludes $m=b(q)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{Tm_A}]
+The first two statements are Lemma~\ref{L_general} and
+Theorem~\ref{Tm_strict}. By (Br), $b(q)\ge q+\lceil\sqrt q\rceil+1$, and by
+(Bl), $b(p)\ge3(p+1)/2$ for odd primes.
+\end{proof}
+
+\section{Free lines through every point of $L$}\label{Sec_free}
+
+A polynomial $f\in\F_q[z]$ of degree $m\ge q$ is \emph{lacunary} if the
+coefficients of $z^j$ vanish for $m-q+1\le j\le q-1$, that is,
+$f=z^qA+B$ with $\deg B\le m-q$. If all roots of a monic lacunary $f$ lie
+in $\F_q$, they are roots of the nonzero polynomial $zA+B$ of degree
+$m-q+1$, so $f$ has at most $m-q+1$ distinct roots.
+
+\begin{theorem}\label{Tm_lacunary}
+Let $\mathcal X$ be a covering of $\Mat$ with $q\le m\le2q-2$ elements,
+let $\psi$ be a nonzero row and $a$ a nonzero column. Then
+$\prod_{X\in\mathcal X}(z-\psi Xa)$ is lacunary. Consequently, for every
+plane $\rho\supset L$ and every point $R\in L$, at least $2q-1-m\ge1$ of
+the lines of $\rho$ through $R$ other than $L$ are free.
+\end{theorem}
+
+\begin{proof}
+Translating $\mathcal X$ replaces each $\psi Xa$ by $\psi Xa-\beta$, and
+since $(z+\beta)^q=z^q+\beta^q$ this preserves lacunarity; so assume
+$0\in\mathcal X$, put $\mathcal X'=\mathcal X\setminus\{0\}$ and
+$G(y)=\prod_{B\in\mathcal X'}\det(I-yB)$ for $y\in\Mat\cong\F_q^4$. The
+coefficient of $z^{m-j}$ in the product is $(-1)^je_j$, where $e_j$ is the
+$j$-th elementary symmetric polynomial of the values $\psi Ba$,
+$B\in\mathcal X'$; we show that $e_j=0$ identically for $m-q+1\le j\le
+q-1$.
+
+(A) $G(0)=1$, and $G(y)=0$ for invertible $y$: the matrix $y^{-1}$ is
+covered by some $B\in\mathcal X'$, and
+$0=\det(y^{-1}-B)=\det(y^{-1})\det(I-yB)$.
+(B) As a function, $G$ is a polynomial of degree at most $m+q-2$: expand
+$\det(I-yB)=1-\mathrm{tr}(yB)+\det(B)\det(y)$; a term
+$\prod_{\ell\le i}\mathrm{tr}(yB_\ell)\det(y)^j$ with $i+j\le m-1$ has
+degree $\le m-1+j$, and for $j\ge q$ we may replace $\det(y)^j$ by
+$\det(y)^{j-q+1}$.
+(C) For every monomial $\nu$ of degree $k\le3q-3-m$ in the entries of $y$,
+$\sum_{a,\psi\in\F_q^2}\nu(a\psi)\prod_{B}(1-\psi Ba)=0$. Indeed $\nu G$ has
+degree $\le4q-5<4(q-1)$, so $\sum_y\nu(y)G(y)=0$; by (A) the sum runs over
+singular $y=a\psi$; each rank-one matrix has $q-1$ and $0$ has $2q^2-1$
+such representations, both $\equiv-1$; and $\det(I-a\psi B)=1-\psi Ba$.
+
+Write $\nu(a\psi)=a^\alpha\psi^\beta$ with $\alpha,\beta$ the row and
+column sums of the exponent matrix of $\nu$. The sum over $\F_q^4$ of a
+monomial is nonzero only if all four exponents are positive multiples of
+$q-1$; the $a$-degree of $a^\alpha e_j$ is $k+j\le3q-4$, so only
+$k+j=2q-2$ contributes, through the monomial with all exponents $q-1$.
+Hence the coefficient of $a^{(q-1,q-1)-\alpha}\psi^{(q-1,q-1)-\beta}$ in
+$e_{2q-2-k}$ vanishes. For $m-q+1\le j\le q-1$ and a monomial
+$a^{\alpha'}\psi^{\beta'}$ of bidegree $(j,j)$, the vectors
+$(q-1,q-1)-\alpha'$ and $(q-1,q-1)-\beta'$ are nonnegative with the same
+sum $2q-2-j\le3q-3-m$, hence the row and column sums of a nonnegative
+integral $2\times2$ matrix; so its coefficient in $e_j$ vanishes.
+
+For the geometric statement take $\rho=\{(\lambda a,w)\}$. The member
+$L_X$ meets $\rho$ in $(a,Xa)$, and the lines of $\rho$ through
+$R=(0,w_0)$ other than $L$ are $\{\psi w=\lambda\}$, $\lambda\in\F_q$,
+with $\psi w_0=0$, $\psi\ne0$. The member $L_X$ meets the line with
+$\lambda=\psi Xa$, so at most $m-q+1$ of these $q$ lines meet $S$.
+\end{proof}
+
+\section{A three-dimensional pair count}\label{Sec_B}
+
+For a plane $\rho\supset L$ put $N_\rho=|S\cap\rho|$; by (F1),
+$N_\rho\le m$. By Lemma~\ref{L_general}, $\kappa(\Mat)\ge q+1$, so we may
+assume $q\le m\le2q-2$.
+
+\begin{theorem}\label{Tm_pairs3d}
+Let $\mathcal C$ be a covering of $\Mat$ with $m\le2q-2$ members. Then
+$m(m-1)\ge2q(3q-3-m)$, and Theorem~\ref{Tm_B} holds.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a free line through every point of $L$.} This is
+Theorem~\ref{Tm_lacunary}. (A direct argument: if every line $g\ne L$
+through $Q\in L$ met $S$, projecting from $Q$ the $m$ members would give
+$m$ lines covering all points of a plane except the image of $L$, and
+(J) in the dual plane would give $m\ge2q-1$.)
+
+\emph{Step 2: the planar estimate.} Let $Q\in L$, let $n$ be a free line
+through $Q$, and let $\sigma\supset n$ be a plane with $\sigma\cap
+L=\{Q\}$. No member lies in $\sigma$, so $S\cap\sigma$ consists of
+$N_\sigma\le m$ distinct points, none on $n$. Every line of $\sigma$ not
+through $Q$ is skew to $L$ and meets $S$; as each point of $S\cap\sigma$
+lies on only $q$ of the $q^2$ lines of $\sigma$ not through $Q$,
+$N_\sigma\ge q$. Let $t\ge1$ be the number of lines of $\sigma$ through
+$Q$ missing $S$, and $d_\sigma=q+1-t$. In the affine plane
+$\sigma\setminus n$ the set $S\cap\sigma$, together with one point other
+than $Q$ on each of the $t-1$ free lines through $Q$ other than $n$, meets
+every line. By (J), $N_\sigma+t-1\ge2q-1$, that is,
+$d_\sigma\le N_\sigma-q+1$.
+
+\emph{Step 3: pairs in $\sigma$.} Let $\Pi_\sigma$ be the number of
+unordered pairs of distinct points of $S\cap\sigma$ on a common line
+through $Q$. If the $d_\sigma$ lines through $Q$ meeting $S$ contain
+$s_1,\dots,s_{d_\sigma}\ge1$ points of $S$, then
+$\Pi_\sigma=\sum_i\binom{s_i}2$. Since
+$\binom s2-(2s-3)=\frac{(s-2)(s-3)}2\ge0$ for every integer $s$,
+\[
+\Pi_\sigma\ge2N_\sigma-3d_\sigma\ge3(q-1)-N_\sigma\ge3(q-1)-m.
+\]
+
+\emph{Step 4: counting in $\PG(3,q)$.} Let $\Pi$ be the number of
+unordered pairs $\{A,B\}$ of distinct points of $S$ whose joining line
+meets $L$. Such a pair lies in the plane $\langle AB,L\rangle$, and any
+two distinct points of $S$ in a plane through $L$ form such a pair, so
+$\Pi=\sum_{\rho\supset L}\binom{N_\rho}2\le(q+1)\binom m2$. Fix $Q\in L$
+and a free line $n$ through $Q$, and let $\sigma_1,\dots,\sigma_q$ be the
+planes through $n$ other than $\langle n,L\rangle$. A pair counted in
+$\Pi_{\sigma_i}$ spans a line through $Q$ other than $n$, which lies in
+exactly one $\sigma_i$, so the pairs counted for different $i$ are
+distinct; pairs counted for different $Q$ are distinct, since $Q=AB\cap
+L$. By Step~3, $\Pi\ge(q+1)q\bigl(3(q-1)-m\bigr)$. Comparing gives
+$m(m-1)\ge2q(3q-3-m)$, that is, $m^2+(2q-1)m-6q(q-1)\ge0$, whose positive
+root is the stated bound. A smaller covering can be enlarged, so no
+covering of smaller size exists.
+\end{proof}
+
+Theorem~\ref{Tm_pairs3d} is at least as strong as the bound
+$q+\lceil\sqrt q\rceil+2$, $(3p+5)/2$ of Theorem~\ref{Tm_A} for every
+$q\ge16$, with equality only for $q=17,19$, and weaker for $q\le13$.
+Pair counting alone cannot go beyond $(\sqrt7-1)q$; combining it with a
+cubic count gives more.
+
+\section{Skew pairs and a cubic count}\label{Sec_C}
+
+In this section $\mathcal C$ is a covering with $q\le m\le2q-2$ members
+and $w=m+1$. Put
+\[
+E=\sum_Y(\mu(Y)-1)^{+},\qquad E^{\ast}=\sum_{\pi}(k(\pi)-1)^{+},
+\]
+let $P_2$ and $P_2^{\ast}$ be the numbers of points and planes with
+$\mu(Y)\ge2$ and $k(\pi)\ge2$, so that
+$J=\sum_Y\binom{\mu(Y)}2=\sum_\pi\binom{k(\pi)}2$. Points of $L$ and
+planes through $L$ carry no member, $|S|=(q+1)m-E$, and
+$\sum_{\rho\supset L}N_\rho=|S|$. Duality exchanges $E$ and $E^{\ast}$,
+$P_2$ and $P_2^{\ast}$, and fixes $m$ and $J$. Put
+\[
+\Delta=\binom m2-(q+1)(3q-3-m),\qquad
+\varepsilon=\frac{2\Delta}{m+2q+1}.
+\]
+For $Q\in L$, a free line $n$ through $Q$ and a plane $\sigma\supset n$
+with $\sigma\cap L=\{Q\}$, Steps~2 and~3 of the proof of
+Theorem~\ref{Tm_pairs3d} show that the occupied lines $g$ of $\sigma$
+through $Q$, with $s_g=|g\cap S|$, satisfy
+\begin{equation}\label{For_planar}
+\sum_g(2s_g-3)=2N_\sigma-3d_\sigma\ge3(q-1)-N_\sigma.
+\end{equation}
+
+\begin{lemma}\label{Lemma_E3d}
+$\Delta\ge0$, $E\le(q+1)\varepsilon$ and $E^{\ast}\le(q+1)\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Fix a plane $\rho^{\ast}\supset L$. By Theorem~\ref{Tm_lacunary} we may
+choose for every $Q\in L$ a free line $n(Q)\subset\rho^{\ast}$ through
+$Q$. The $q$ planes $\sigma\ne\rho^{\ast}$ through $n(Q)$ partition
+$S\setminus\rho^{\ast}$, and every pair of points of $S\cap\sigma$
+collinear with $Q$ lies in a plane through $L$ other than $\rho^{\ast}$.
+As in Step~4 of the proof of Theorem~\ref{Tm_pairs3d}, Step~3 and
+summation over $\sigma$ and $Q$ give
+\[
+\sum_{\rho\ne\rho^{\ast}}\binom{N_{\rho}}2\ge(q+1)\Bigl(3q(q-1)-\sum_{\rho\ne\rho^{\ast}}N_{\rho}\Bigr).
+\]
+With $h(N)=\binom N2+(q+1)N$ this reads
+$\sum_{\rho\ne\rho^{\ast}}h(N_\rho)\ge3q(q^2-1)$. Since $h$ is increasing
+and $N_\rho\le m$, we get $h(m)\ge3(q^2-1)$, which is $\Delta\ge0$.
+Summing over $\rho^{\ast}$ gives $\sum_{\rho}h(N_{\rho})\ge3(q+1)(q^2-1)$.
+Write $N_\rho=m-x_\rho$ with $0\le x_\rho\le m$, so that $\sum_\rho
+x_\rho=E$. Then $h(m-x)=h(m)-x(m+q+1)+\binom{x+1}2\le
+h(m)-\frac12x(m+2q+1)$, and hence
+$\frac12(m+2q+1)E\le(q+1)\bigl(h(m)-3(q^2-1)\bigr)=(q+1)\Delta$. The bound
+for $E^{\ast}$ follows by duality.
+\end{proof}
+
+\begin{lemma}\label{Lemma_skew}
+$J+E+P_2^{\ast}\le\Delta+2E^{\ast}$ and $J+E^{\ast}+P_2\le\Delta+2E$. In
+particular $J\le\Delta+\frac12(E+E^{\ast})\le\Delta+(q+1)\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Let $g\ne L$ be a line meeting $L$, with $s_g=|g\cap S|$. Call a pair of
+distinct points $P,P'\in g\cap S$ \emph{realisable} if some member
+through $P$ and some member through $P'$ are skew, and let $R_g$ be the
+number of realisable pairs on $g$.
+
+\emph{Step 1.} Two skew members $c,c'$ and $L$ are pairwise skew, so in
+every plane $\rho\supset L$ there is exactly one line meeting both $c$
+and $c'$, namely the line through $c\cap\rho$ and $c'\cap\rho$. A
+realisable pair on $g$, together with $g$, determines a skew pair
+$\{c,c'\}$, and $g$ together with $\{c,c'\}$ determines the pair. Hence,
+for every plane $\rho^{\ast}\supset L$,
+\begin{equation}\label{For_real}
+\sum_{g\not\subset\rho^{\ast}}R_g\le q\Bigl(\binom m2-J\Bigr).
+\end{equation}
+
+\emph{Step 2.} Let $P\ne P'$ be points of $g\cap S$ forming a
+non-realisable pair. A member through $P$ and a member through $P'$ are
+distinct, since a member through both would be $g$, and they intersect;
+as they meet $g$ in different points, they span a plane containing $g$.
+Fixing a member $c_0\ni P$, every member through $P'$ lies in
+$\pi=\langle g,c_0\rangle$, and then so does every member through $P$.
+Call a point of $g\cap S$ \emph{pure} for a plane $\pi\supset g$ if all
+members through it lie in $\pi$. Every point of $S$ carries a member, and
+a member lying in two planes through $g$ would be $g$, so a point is pure
+for at most one plane. So a pair is non-realisable if and only if both
+points are pure for the same plane $\pi\supset g$; the converse holds
+since coplanar lines meet. Let $b_{g,\pi}$ be the number of points of $g$
+that are pure for $\pi$. Distinct points of $g$ carry distinct members, so
+$b_{g,\pi}\le k(\pi)$, and
+$R_g=\binom{s_g}2-\sum_{\pi\supset g}\binom{b_{g,\pi}}2$.
+
+\emph{Step 3.} Put $\varphi(t)=\binom t2-(2t-3)=\frac12(t-2)(t-3)$. Then
+$\varphi(t)\ge0$ for every integer $t$, $\varphi$ is nondecreasing for
+$t\ge2$, and $\varphi(a+b)=\varphi(a)+\varphi(b)+ab-3\ge\varphi(a)+\varphi(b)$
+for $a,b\ge2$. Hence $\varphi(s_g)\ge\sum\varphi(b_{g,\pi})$, the sum over
+the planes with $b_{g,\pi}\ge2$, and therefore
+\begin{equation}\label{For_line}
+R_g\ge(2s_g-3)-\sum_{\pi\supset g,\ k(\pi)\ge2}\bigl(2k(\pi)-3\bigr).
+\end{equation}
+
+\emph{Step 4.} Fix $\rho^{\ast}\supset L$ and free lines
+$n(Q)\subset\rho^{\ast}$ as in the proof of Lemma~\ref{Lemma_E3d}. By
+\eqref{For_planar}, summed over the $q$ planes $\sigma\ne\rho^{\ast}$
+through $n(Q)$, the occupied lines $g\not\subset\rho^{\ast}$ through $Q$
+satisfy $\sum_g(2s_g-3)\ge3q(q-1)-|S\setminus\rho^{\ast}|$. A plane $\pi$
+with $k(\pi)\ge2$ does not contain $L$ and contains exactly $q$ lines that
+meet $L$ and are not contained in $\rho^{\ast}$. Summing \eqref{For_line}
+over all occupied $g\not\subset\rho^{\ast}$ and using \eqref{For_real} and
+$\sum_{k(\pi)\ge2}(2k(\pi)-3)=2E^{\ast}-P_2^{\ast}$, we get
+\[
+q\Bigl(\binom m2-J\Bigr)\ge(q+1)\bigl(3q(q-1)-|S|+N_{\rho^{\ast}}\bigr)-q(2E^{\ast}-P_2^{\ast}).
+\]
+Averaging over the $q+1$ planes $\rho^{\ast}$, using
+$\sum_{\rho^\ast}N_{\rho^{\ast}}=(q+1)m-E$, and dividing by $q$ gives
+$\binom m2-J\ge(q+1)(3q-3-m)+E-2E^{\ast}+P_2^{\ast}$, the first inequality.
+The second follows by duality, and adding them gives the bound for $J$;
+the last form follows from Lemma~\ref{Lemma_E3d}.
+\end{proof}
+
+For a line $u$ not in $\mathcal M=\mathcal C\cup\{L\}$ let $i(u)$ be the
+number of elements of $\mathcal M$ meeting $u$, and let $r(u)$ be the
+number of connected components of the graph on these elements in which
+two are adjacent when they intersect.
+
+\begin{lemma}\label{Lemma_cubic}
+With
+$K=(q+1)w(w-1)(w-2)-5w(w-1)(q+1)^2+12wq(q+1)^2-12\bigl((q^2+1)(q^2+q+1)-w\bigr)$,
+\[
+0\le K+c_1J+c_2(E+E^{\ast}),\qquad
+c_1=10(q^2+3q+m+2)-2(q+1)(m-1),\quad
+c_2=10(m+1)(q+1)-6(q^2+q+1).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $u\notin\mathcal M$, write $i=i(u)$, $r=r(u)$,
+$e=\sum_{Y\in u}(\mu(Y)-1)^{+}$ and $e^{\ast}=\sum_{\pi\supset
+u}(k(\pi)-1)^{+}$. Two elements of $\mathcal M$ meeting $u$ intersect if
+and only if they pass through a common point of $u$ or lie in a common
+plane through $u$; indeed, if they meet outside $u$, they span a plane
+containing $u$. So the graph is a union of cliques, one for each point of
+$u$ and one for each plane through $u$. The clique at the point $u\cap L$,
+if any, is $\{L\}$, and the clique at a plane through $u$ and $L$ is
+$\{L\}$; thus $e$ and $e^{\ast}$ are exactly the clique excesses.
+
+(i) Members through one point of $u$ lie in one component, so $r\le
+i-e$, and dually $r\le i-e^{\ast}$; hence $r\le i-\frac12(e+e^{\ast})$. A
+spanning forest of a union of cliques has at most $e+e^{\ast}$ edges, so
+$r\ge i-e-e^{\ast}$. Also $e,e^{\ast}\le i-1$ if $i\ge1$.
+
+(ii) $r(r-1)\ge i(i-1)-(2i-1)(e+e^{\ast})+e^2+e^{\ast2}$. If
+$e+e^{\ast}\le i-1$, this follows from $r\ge i-e-e^{\ast}\ge1$. Otherwise
+the right-hand side is a convex function of $(e,e^{\ast})$ on the polygon
+$\{e,e^{\ast}\le i-1,\ e+e^{\ast}\ge i\}$, whose values at the vertices
+$(i-1,i-1)$, $(1,i-1)$, $(i-1,1)$ are $-i(i-1)$, $2-2i$, $2-2i$, all
+$\le0$.
+
+(iii) A line meets $q(q+1)^2$ other lines, so
+$\sum_ui(u)=wq(q+1)^2-2J$, and a point $Y$ lies on $q^2+q+1-\mu(Y)$ lines
+outside $\mathcal M$, so $\sum_ue(u)=(q^2+q+1)E-2J$, and dually. With
+(i), $\sum_ur(u)\le wq(q+1)^2-\frac12(q^2+q+1)(E+E^{\ast})$.
+
+(iv) Two skew lines have $(q+1)^2$ common transversals, and two
+intersecting lines have $2q^2+q-1$ common transversals other than
+themselves. Since $\sum_vN(v)=2J$ and $N(v)\le m-1$,
+\[
+\sum_ui(i-1)=w(w-1)(q+1)^2+2J(q^2-q-2)-2\sum_v\binom{N(v)}2\ge w(w-1)(q+1)^2+2J(q^2-q-m).
+\]
+For a point $Y$ with $\mu=\mu(Y)\ge2$ and $\lambda=q^2+q+1-\mu$, the lines
+$u\ni Y$ outside $\mathcal M$ satisfy
+$\sum_{u\ni Y}i(u)\le\mu\lambda+(w-\mu)(q+1)$. Using
+$e(u)^2\ge\sum_{Y\in u}((\mu(Y)-1)^{+})^2$ we obtain
+$\sum_u\bigl((2i-1)e-e^2\bigr)\le\sum_Y(\mu-1)^{+}\bigl(\mu\lambda+2(w-\mu)(q+1)\bigr)\le2(q^2+q+1)J+2w(q+1)E$,
+and dually. With (ii),
+$\sum_ur(r-1)\ge w(w-1)(q+1)^2-2J(q^2+3q+m+2)-2w(q+1)(E+E^{\ast})$.
+
+(v) Representatives of three distinct components are pairwise skew, and
+three pairwise skew lines have $q+1$ common transversals. Each
+intersecting pair lies in $w-2$ triples of $\mathcal M$, and a triple
+contains at most three intersecting pairs, so
+$\sum_ur(r-1)(r-2)\le(q+1)w(w-1)(w-2)-2(q+1)(w-2)J$.
+
+(vi) Since $\mathcal C$ is a covering, every $u\notin\mathcal M$ meets $L$
+or a member, so $r(u)\ge1$. The weight
+$(r-1)(r-3)(r-4)=r(r-1)(r-2)-5r(r-1)+12r-12$ is nonnegative at every
+integer $r\ge1$. Summing it over the $(q^2+1)(q^2+q+1)-w$ lines
+$u\notin\mathcal M$ and inserting (iii)--(v) gives the claim.
+\end{proof}
+
+\begin{theorem}\label{Tm_c0}
+Let $m_0(q)$ be the least integer $m\le2q-2$ with $\Delta\ge0$ and
+\[
+\Psi(q,m)=K+c_1\bigl(\Delta+(q+1)\varepsilon\bigr)+2c_2(q+1)\varepsilon\ge0,
+\]
+and $m_0(q)=2q-1$ if there is none. Then $\kappa(\Mat)\ge m_0(q)$.
+Moreover $\kappa(\Mat)\ge c_0q-O(1)$, where $c_0=1.66731\ldots$ is the
+positive root of $8x^3+29x^2-49x-36$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal C$ be a covering with $q\le m\le2q-2$ members. Then
+$c_1>0$, and $c_2>0$ since $m\ge q$. By Lemmas~\ref{Lemma_E3d}
+and~\ref{Lemma_skew}, $\Delta\ge0$, $J\le\Delta+(q+1)\varepsilon$ and
+$E+E^{\ast}\le2(q+1)\varepsilon$, so Lemma~\ref{Lemma_cubic} gives
+$\Psi(q,m)\ge0$. Hence $\kappa(\Mat)\ge m_0(q)$.
+
+For the asymptotic statement put $m=xq$. Uniformly for $1\le x\le2$,
+$\Psi(q,xq)=q^4G(x)+O(q^3)$, where $2(x+2)G(x)=4(8x^3+29x^2-49x-36)$. The
+cubic is negative at $x=1.6$, positive at $x=2$, and increasing for
+$x\ge1$, so it has exactly one root $c_0$ in $[1.6,2]$, and
+$G(x)\le-\gamma(c_0-x)$ on $[1.6,c_0]$ for some $\gamma>0$. Hence
+$\Psi(q,m)<0$ whenever $1.6q\le m\le c_0q-\Gamma$ for a suitable constant
+$\Gamma$, while $m<1.6q$ is excluded by Theorem~\ref{Tm_pairs3d} for
+$q\ge18$.
+\end{proof}
+
+A computation in exact arithmetic shows $m_0(q)\ge c_0q-0.53$ for all
+prime powers $25\le q<3000$ (the minimum of $m_0(q)-c_0q$ in this range is
+$-0.523$). For $q\le13$ and for $q=17,23$ the bounds of Theorem~\ref{Tm_A}
+or Theorem~\ref{Tm_pairs3d} are at least as good. A heuristic analysis
+suggests that the combination of pair counting and the cubic count cannot
+go beyond about $1.72\,q$.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bl} A.~Blokhuis, On the size of a blocking set in $\PG(2,p)$,
+\emph{Combinatorica} \textbf{14} (1994) 111--114.
+
+\bibitem{BS} A.~E. Brouwer, A.~Schrijver, The blocking number of an affine
+space, \emph{J. Combin. Theory Ser. A} \textbf{24} (1978) 251--253.
+
+\bibitem{Br70} A.~A. Bruen, Baer subplanes and blocking sets, \emph{Bull.
+Amer. Math. Soc.} \textbf{76} (1970) 342--344.
+
+\bibitem{DeBoeck} M.~De Boeck, Small maximal partial $t$-spreads in
+$\PG(2t+1,q)$, \emph{European J. Combin.} \textbf{45} (2015) 47--58.
+
+\bibitem{DS1} D.~Dol\v{z}an, R.~\v{S}krekovski, Domination versus covering
+in total graphs of finite rings, manuscript (2026).
+
+\bibitem{DS2} D.~Dol\v{z}an, R.~\v{S}krekovski, Covering $2\times2$
+matrices over finite fields by translates of the singular matrices,
+manuscript (2026).
+
+\bibitem{Glynn} D.~G. Glynn, A lower bound for maximal partial spreads in
+$\PG(3,q)$, \emph{Ars Combin.} \textbf{13} (1982) 39--40.
+
+\bibitem{Ja} R.~E. Jamison, Covering finite fields with cosets of
+subspaces, \emph{J. Combin. Theory Ser. A} \textbf{22} (1977) 253--266.
+
+\end{thebibliography}
+
+\end{document}

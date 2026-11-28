@@ -1,0 +1,12 @@
+n=3 q=3 m=6 part=A  |M|=19683 singular=8451 invertible=11232
+universe 11231, candidates 11231, |T[x]| min 3888 max 4942
+tables built 3.7s
+level 1: x0=0, 4941 candidates in 10 orbits
+orbit 9 rep 36 size 624: sols 0 nodes 1 2256 4324071 688352 0  1120.7s
+level-2 orbits total 0
+r2 nodes pruned 4042353, big candidates total 688352
+RESULT NONE  solutions=0  total 1124.4s
+
+real	24m5.444s
+user	18m34.795s
+sys	0m9.606s

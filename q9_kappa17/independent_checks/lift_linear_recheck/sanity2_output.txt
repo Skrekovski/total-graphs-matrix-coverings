@@ -1,0 +1,2 @@
+covered fibres tested 40 equations satisfied 40 violated 0
+random D: equations violated in 40 of 40; fibres covered 0

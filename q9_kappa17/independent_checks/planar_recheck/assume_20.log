@@ -1,0 +1,12 @@
+PGammaL(2,9) on directions: order 1440
+FAM size 205740 orbits 252
+partitions of 16, <=8 parts, max<=7: 120 missing from file: 0
+Baer sublines: 30
+AGammaL(2,9) order 933120
+ALLSAT solutions with this origin pencil: 64
+case 20 opt F: 1500 configs, checker {'E': 619, 'F': 683, 'OK': 64, 'B': 134}, script {'UNSAT': 1436, 'SAT': 64}, agree 1500/1500, disagreements Counter() (321s)
+case 20 opt OF: 1500 configs, checker {'E': 619, 'O': 797, 'OK': 64, 'B': 20}, script {'UNSAT': 1436, 'SAT': 64}, agree 1500/1500, disagreements Counter() (870s)
+case 20 opt PF: 1500 configs, checker {'E': 619, 'F': 683, 'OK': 64, 'B': 134}, script {'UNSAT': 1436, 'SAT': 64}, agree 1500/1500, disagreements Counter() (1239s)
+case 20 opt PTF: 1500 configs, checker {'E': 619, 'F': 683, 'OK': 64, 'B': 134}, script {'UNSAT': 1436, 'SAT': 64}, agree 1500/1500, disagreements Counter() (272s)
+case 20 opt PTSF: 1500 configs, checker {'E': 619, 'F': 683, 'OK': 64, 'B': 134}, script {'UNSAT': 1436, 'SAT': 64}, agree 1500/1500, disagreements Counter() (240s)
+case 20 opt PTSOFR: 1500 configs, checker {'E': 619, 'O': 797, 'OK': 64, 'B': 20}, script {'UNSAT': 1436, 'SAT': 64}, agree 1500/1500, disagreements Counter() (277s)

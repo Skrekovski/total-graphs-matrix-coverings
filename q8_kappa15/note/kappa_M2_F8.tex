@@ -1,0 +1,733 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,textwidth=16cm,textheight=23cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Mat}{M_2(\F_q)}
+\newcommand{\GL}{\mathrm{GL}}
+\DeclareMathOperator{\PG}{PG}
+\DeclareMathOperator{\AG}{AG}
+\DeclareMathOperator{\tr}{Tr}
+\emergencystretch=2em
+
+\title{The covering number of $M_2(\F_8)$}
+\author{D.~Dol\v{z}an and R.~\v{S}krekovski}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $\kappa(M_n(\F_q))$ be the least number of additive translates of the
+set of singular matrices that cover $M_n(\F_q)$. We prove
+$\kappa(M_2(\F_8))=15$, which confirms the conjecture
+$\kappa(M_2(\F_q))=2q-1$ for $q=8$. Consequently the domination number and
+the total domination number of the total graph of $M_2(\F_8)$ are both
+equal to $15$. The proof is a counting argument in $\PG(3,8)$ and does not
+use a computer; the finite arithmetic it contains is re-verified by the
+scripts accompanying this note. This note is supplementary material to
+\cite{DS1,DS2}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite ring $R$ let $Z(R)$ be the set of zero-divisors, including
+$0$. The total graph $\tau(R)$ has vertex set $R$, and distinct $x,y$ are
+adjacent when $x+y\in Z(R)$. The covering number of $R$ is
+\[
+\kappa(R)=\min\bigl\{|D|:D\subseteq R,\ \text{for every }x\in R
+\text{ there is }d\in D\text{ with }x+d\in Z(R)\bigr\}.
+\]
+By \cite[Proposition~3.1]{DS1},
+$\gamma(\tau(R))\le\kappa(R)\le\gamma_t(\tau(R))$, with
+$\gamma(\tau(R))=\kappa(R)$ in characteristic two, and
+$\kappa(M_n(\F_q))\le\gamma_t(\tau(M_n(\F_q)))\le n(q-1)+1$ by the
+canonical set $D_0=\{0\}\cup\{xE_{1j}:x\in\F_q^\times,\ 1\le j\le n\}$. It
+is conjectured that $\kappa(M_n(\F_q))=n(q-1)+1$. For $n=2$ this is known
+for every prime $q$ and for $q=4$ \cite{DS2}. Here we treat $q=8$.
+
+\begin{theorem}\label{Tm_main}
+$\kappa(M_2(\F_8))=\gamma(\tau(M_2(\F_8)))=\gamma_t(\tau(M_2(\F_8)))=15$.
+\end{theorem}
+
+Section~\ref{Sec_prelim} recalls the line model and the facts on
+blocking sets that we use. Section~\ref{Sec_geometry} proves the general
+tools (a missing-point lemma, free lines through every point of the
+distinguished line, and an excess lemma); they hold for every prime power
+$q$. Section~\ref{Sec_q8} contains the proof for $q=8$.
+
+\section{Preliminaries}\label{Sec_prelim}
+
+\subsection*{Coverings as sets of lines}
+Since $x+d$ is singular if and only if $x-(-d)$ is singular, a set $D$
+satisfies the condition defining $\kappa$ if and only if every matrix $Y$
+satisfies $\det(Y-X)=0$ for some $X\in-D$. We call a set
+$\mathcal X\subseteq\Mat$ a \emph{covering} if every $Y\in\Mat$ has
+$\det(Y-X)=0$ for some $X\in\mathcal X$; so $\kappa(\Mat)$ is the least
+size of a covering. Translations $X\mapsto X+T$, multiplications
+$X\mapsto PXQ$ with $P,Q\in\GL_2(\F_q)$, transposition and field
+automorphisms applied entrywise preserve coverings. A covering with fewer
+than $m\le q^4$ elements can be enlarged to a covering with exactly $m$
+elements by adding arbitrary matrices.
+
+View $\PG(3,q)$ as the projective space of $\F_q^2\oplus\F_q^2$, let $L$
+be the line of $\{(0,w)\}$, and for $X\in\Mat$ let $L_X$ be the line of
+$\{(v,Xv):v\in\F_q^2\}$. Then $X\mapsto L_X$ is a bijection from $\Mat$
+onto the lines skew to $L$, and $L_X$ meets or equals $L_Y$ if and only if
+$\det(X-Y)=0$, since a common point corresponds to a nonzero $v$ with
+$Xv=Yv$. Hence $\mathcal X$ is a covering if and only if every line skew
+to $L$ meets a member of $\mathcal C=\{L_X:X\in\mathcal X\}$. Such a set of
+lines is also called a covering, and its elements are its
+\emph{members}. Throughout, $\mathcal C$ is a covering with $m$ members,
+and $S$ is the union of its members. We use the following two facts.
+\begin{enumerate}
+\item[(F1)] A member meets every plane through $L$ in exactly one point,
+and this point is not on $L$.
+\item[(F2)] Two coplanar lines meet. In particular, a plane containing a
+line disjoint from $S$ contains no member.
+\end{enumerate}
+For a point $Y$ let $\mu(Y)$ be the number of members through $Y$, for a
+plane $\pi$ let $k(\pi)$ be the number of members contained in $\pi$, and
+for a member $v$ let $N(v)$ be the number of other members meeting $v$;
+$J=\frac12\sum_vN(v)$ is the number of intersecting pairs of members. A
+line $g\ne L$ that meets $L$ is \emph{free} if it is disjoint from $S$,
+and a plane $\sigma\not\supseteq L$ is \emph{good} if it contains a free
+line. By (F2), a good plane contains no member, so every member meets it
+in exactly one point. For a good plane $\sigma$ we put
+$\mathrm{exc}(\sigma)=m-|S\cap\sigma|=\sum_{X\in\sigma}(\mu(X)-1)^{+}$.
+
+\subsection*{Duality}
+A polarity of $\PG(3,q)$ maps lines skew to $L$ onto lines skew to the
+polar line $L^{\perp}$ and preserves meeting. Hence the image
+$\mathcal C^{\ast}$ of a covering $\mathcal C$ is a family of $m$ lines
+skew to $L^{\perp}$ such that every line skew to $L^{\perp}$ meets one of
+them. Composing with a collineation that maps $L^{\perp}$ to $L$, we see
+that $\mathcal C^{\ast}=\{L_X:X\in\mathcal X^{\ast}\}$ for a covering
+$\mathcal X^{\ast}$ of $\Mat$ with $m$ elements. So every statement proved
+for all coverings with $m$ members applies to $\mathcal C^{\ast}$ as
+well, and points on $j$ members of $\mathcal C$ correspond to planes
+containing $j$ members of $\mathcal C^{\ast}$, and vice versa. We refer to
+this as \emph{duality}.
+
+\subsection*{Blocking sets}
+A \emph{blocking set} of a projective plane is a set of points that meets
+every line. It is \emph{nontrivial} if it contains no line, and
+\emph{minimal} if no proper subset is a blocking set; a point $P$ of a
+blocking set $B$ lies on a \emph{tangent} if some line meets $B$ only in
+$P$, and $B$ is minimal if and only if every point of $B$ lies on a
+tangent. Let $b(q)$ be the least size of a nontrivial blocking set of
+$\PG(2,q)$, and put $r(q)=b(q)-q-1$. We use the following results.
+\begin{enumerate}
+\item[(J)] (Jamison~\cite{Ja}, Brouwer and Schrijver~\cite{BS}) A set of
+points of $\AG(2,q)$ that meets every line has at least $2q-1$ points.
+\item[(Br)] (Bruen~\cite{Br70}) $b(q)\ge q+\sqrt q+1$.
+\item[(Sz)] (Sz\H{o}nyi~\cite{Sz}) If $B$ is a minimal blocking set of
+$\PG(2,q)$, $q=p^h$, with $|B|<\frac32(q+1)$, then every line meets $B$ in
+$1\pmod p$ points.
+\item[(B8)] $b(8)=13$. The set
+\[
+B_0=\{(t,\tr(t),1):t\in\F_8\}\cup\{(t,\tr(t),0):t\in\F_8^{\times}\},
+\qquad\tr(t)=t+t^2+t^4,
+\]
+is a nontrivial blocking set with $13$ points: it is the projectivisation
+of the four-dimensional $\F_2$-subspace $\{(t,\tr(t),s):t\in\F_8,\
+s\in\F_2\}$ of $\F_8^3$, and every line meets it in $1$, $3$ or $5$
+points. The lower bound $b(8)\ge13$ is known, see
+Innamorati and Zuanni~\cite{IZ} and~\cite[Theorem~1.9]{PS}. It can also be
+confirmed by a short computation: (Br) gives $b(8)\ge12$, and a SAT
+solver shows in a fraction of a second that $\PG(2,8)$ has no nontrivial
+blocking set with $12$ points (script
+\texttt{scripts/pg28\_blocking\_bound.py}; it fixes a flag, which is
+possible since $\mathrm{PGL}_3(8)$ is transitive on flags, and uses that a
+line contains at most $12-8=4$ points of such a set, and that every point
+of a minimal blocking set $B$ with $|B|\le2q$ lies on at least $2q+1-|B|$
+tangents~\cite{BB}).
+\end{enumerate}
+
+\section{General tools}\label{Sec_geometry}
+
+In this section $\mathcal C$ is a covering of $\Mat$ with $q\le m\le2q-2$
+members, where $q$ is any prime power.
+
+\begin{lemma}[missing points]\label{L_missing}
+Let $g\ne L$ be a line meeting $L$ in $R$. Then $g\setminus\{R\}$ contains
+a point outside $S$.
+\end{lemma}
+
+\begin{proof}
+Suppose that all $q$ points of $g\setminus\{R\}$ belong to $S$, and put
+$\rho=\langle g,L\rangle$. By (F1), at least $q$ members meet $g$, so at
+most $q-2$ points of $S\cap\rho$ lie outside $g$. Of the $q-1$ lines of
+$\rho$ through $R$ other than $g$ and $L$, at least one, say $g'$, misses
+$S$. Fix $Z\in g'\setminus\{R\}$. Every line through $Z$ other than $g'$
+meets $S$: a line through $Z$ in $\rho$ other than $g'$ meets $g$ away
+from $R$, and a line through $Z$ outside $\rho$ is skew to $L$. Project
+from $Z$ onto a plane $\pi\not\ni Z$. For each member $c$ the plane
+$\langle Z,c\rangle$ meets $\pi$ in a line, and a point $X\in\pi$ lies on
+one of these lines if and only if $ZX$ meets $S$. For $P=g'\cap\pi$ the
+line $ZP=g'$ misses $S$, whereas every other line through $Z$ meets $S$.
+So the $m$ projected lines cover exactly $\pi\setminus\{P\}$. In the dual
+plane, with the line $P^{\ast}$ at infinity, they become at most $m$
+affine points meeting every affine line, and (J) gives $m\ge2q-1$, a
+contradiction.
+\end{proof}
+
+A polynomial $f\in\F_q[z]$ of degree $m\ge q$ is \emph{lacunary} if
+$f=z^qA(z)+B(z)$ with $\deg B\le m-q$, that is, if the coefficients of
+$z^j$ vanish for $m-q+1\le j\le q-1$. If all roots of a monic lacunary $f$
+lie in $\F_q$, then they are roots of the nonzero polynomial $zA(z)+B(z)$
+of degree $m-q+1$, so $f$ has at most $m-q+1$ distinct roots.
+
+\begin{theorem}\label{Tm_lacunary}
+Let $\mathcal X$ be a covering of $\Mat$ with $q\le m\le2q-2$ elements,
+let $\psi$ be a nonzero row and $a$ a nonzero column. Then
+$\prod_{X\in\mathcal X}(z-\psi Xa)$ is lacunary. Consequently, for every
+plane $\rho\supset L$ and every point $R\in L$, at most $m-q+1$ of the $q$
+lines of $\rho$ through $R$ other than $L$ meet $S$. In particular, there
+are at least $2q-1-m\ge1$ free lines through $R$ in $\rho$.
+\end{theorem}
+
+\begin{proof}
+Replacing $\mathcal X$ by a translate $\mathcal X-X_0$ replaces every
+$\psi Xa$ by $\psi Xa-\psi X_0a$; since $(z+\beta)^q=z^q+\beta^q$, the
+lacunary property is preserved by this substitution. So we may assume
+$0\in\mathcal X$. Put $\mathcal X'=\mathcal X\setminus\{0\}$ and
+\[
+G(y)=\prod_{B\in\mathcal X'}\det(I-yB),\qquad y\in\Mat\cong\F_q^4.
+\]
+The coefficient of $z^{m-j}$ in $\prod_X(z-\psi Xa)$ is $(-1)^je_j$, where
+$e_j$ is the $j$-th elementary symmetric polynomial of the values $\psi
+Ba$, $B\in\mathcal X'$. We show that $e_j$, as a polynomial in the
+coordinates of $a$ and $\psi$, vanishes for $m-q+1\le j\le q-1$.
+
+\emph{Claim A: $G(0)=1$ and $G(y)=0$ for every invertible $y$.} For
+invertible $y$ the matrix $y^{-1}$ is covered by some $X\in\mathcal X$;
+since $y^{-1}$ is invertible, $X=B\in\mathcal X'$, and
+$0=\det(y^{-1}-B)=\det(y^{-1})\det(I-yB)$.
+
+\emph{Claim B: as a function on $\Mat$, $G$ is given by a polynomial of
+degree at most $m+q-2$.} Indeed $\det(I-yB)=1-\mathrm{tr}(yB)+\det(B)\det(y)$.
+Expanding the product, every term has the form
+$\prod_{\ell=1}^i\mathrm{tr}(yB_\ell)\cdot\det(y)^j$ with $i+j\le m-1$, of
+degree $i+2j\le m-1+j$. If $j\ge q$, replace $\det(y)^j$ by
+$\det(y)^{j-q+1}$, which gives the same function since $\det(y)\in\F_q$.
+Afterwards every term has degree at most $m+q-2$.
+
+\emph{Claim C: for every monomial $\nu$ in the entries of $y$ of degree
+$k\le3q-3-m$,}
+\[
+\sum_{a\in\F_q^2,\ \psi\in\F_q^2}\nu(a\psi)\prod_{B\in\mathcal X'}(1-\psi Ba)=0.
+\]
+By Claim~B, $\nu G$ has degree at most $4q-5<4(q-1)$, so
+$\sum_y\nu(y)G(y)=0$. By Claim~A this sum runs over singular $y$ only. A
+singular matrix has the form $a\psi$; every matrix of rank one has $q-1$
+such representations, and $0$ has $2q^2-1$; both numbers are $\equiv-1$
+in $\F_q$. Finally $\det(I-a\psi B)=1-\psi Ba$.
+
+Now write $\nu(a\psi)=a^{\alpha}\psi^{\beta}$, where $\alpha$ and $\beta$
+are the row and column sums of the exponent matrix of $\nu$, and expand
+$\prod_B(1-\psi Ba)=\sum_j(-1)^je_j$, where $e_j$ has degree $j$ in $a$
+and in $\psi$. The sum over $\F_q^4$ of a monomial is nonzero only if all
+four exponents are positive multiples of $q-1$. The $a$-degree of
+$a^{\alpha}e_j$ is $k+j\le3q-4$, so only $k+j=2q-2$ can contribute, and
+only through the monomial with all four exponents equal to $q-1$, whose
+sum is $(q-1)^4\ne0$. Hence, by Claim~C, the coefficient of
+$a^{(q-1,q-1)-\alpha}\psi^{(q-1,q-1)-\beta}$ in $e_{2q-2-k}$ vanishes.
+
+Let $m-q+1\le j\le q-1$, and let $a^{\alpha'}\psi^{\beta'}$ be a monomial
+of degree $j$ in $a$ and in $\psi$. Its exponents are at most $j\le q-1$,
+so $\alpha=(q-1,q-1)-\alpha'$ and $\beta=(q-1,q-1)-\beta'$ are nonnegative
+vectors with the same sum $2q-2-j\le3q-3-m$. Two nonnegative integral
+vectors with the same sum are the row and column sums of a nonnegative
+integral $2\times2$ matrix, so there is a monomial $\nu$ with
+$\nu(a\psi)=a^{\alpha}\psi^{\beta}$ and $k=2q-2-j$. Therefore the
+coefficient of $a^{\alpha'}\psi^{\beta'}$ in $e_j$ vanishes, and $e_j=0$.
+
+For the geometric statement take coordinates such that
+$\rho=\{(\lambda a,w)\}$. The member $L_X$ meets $\rho$ in the point
+$(a,Xa)$, and the lines of $\rho$ through $R=(0,w_0)$ other than $L$ are
+the lines $\{\psi w=\lambda\}$, $\lambda\in\F_q$, where $\psi\ne0$
+satisfies $\psi w_0=0$. The member $L_X$ meets the line with
+$\lambda=\psi Xa$, so the number of these lines meeting $S$ is the number
+of distinct roots of the lacunary polynomial above, which is at most
+$m-q+1$.
+\end{proof}
+
+\begin{lemma}[excess]\label{Lemma_excess}
+Put $e=m-q-r(q)$.
+\begin{enumerate}
+\item[\textrm{(i)}] If $\sigma$ is a good plane and $Q=\sigma\cap L$, then
+$(S\cap\sigma)\cup\{Q\}$ is a nontrivial blocking set of $\sigma$. In
+particular $\mathrm{exc}(\sigma)\le e$.
+\item[\textrm{(ii)}] $\mu(Y)\le e+1$ and $k(\pi)\le e+1$ for every point
+$Y$ and every plane $\pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Lines of $\sigma$ through $Q$ contain $Q$, and the other lines of
+$\sigma$ are skew to $L$, hence meet $S$. So $(S\cap\sigma)\cup\{Q\}$ is a
+blocking set. A line of $\sigma$ not through $Q$ meets the free line of
+$\sigma$ in a point outside $S\cup\{Q\}$, and a line through $Q$ other
+than $L$ has a point outside $S\cup\{Q\}$ by Lemma~\ref{L_missing}. So the
+blocking set is nontrivial, and $|S\cap\sigma|+1\ge b(q)=q+r(q)+1$, that
+is, $\mathrm{exc}(\sigma)=m-|S\cap\sigma|\le e$.
+
+(ii) Let $Y\in S$, and choose a plane $\rho\supset L$ with $Y\notin\rho$.
+By (J), the at most $m\le2q-2$ points of $S\cap\rho$ do not block the
+affine plane $\rho\setminus L$, so some affine line of $\rho\setminus L$
+misses $S$, and its projective completion $n$ is a free line. The plane
+$\langle n,Y\rangle$ is good, since $L\subseteq\langle n,Y\rangle$ would
+give $\langle n,Y\rangle=\rho$. The point $Y$ alone contributes
+$\mu(Y)-1$ to its excess, so $\mu(Y)-1\le e$ by (i). For planes, use
+duality.
+\end{proof}
+
+\section{The case $q=8$}\label{Sec_q8}
+
+In this section $q=8$. By Proposition~\ref{Prop_upper_lower} below it
+suffices to exclude a covering $\mathcal C$ with exactly $m=14$ members.
+Then $e=m-q-r(8)=14-8-4=2$, and by Theorem~\ref{Tm_lacunary}, in every
+plane through $L$ there is a free line through every point of $L$.
+
+\begin{proposition}\label{Prop_upper_lower}
+If $M_2(\F_8)$ has no covering with $14$ elements, then
+$\kappa(M_2(\F_8))\ge15$.
+\end{proposition}
+
+\begin{proof}
+A covering with fewer than $14$ elements can be enlarged to a covering with
+exactly $14$ elements.
+\end{proof}
+
+We first record two properties of a nontrivial blocking set $B$ of
+$\PG(2,8)$ with $13$ points. By (B8), $B$ is minimal (a proper blocking
+subset would be a nontrivial blocking set with fewer than $13$ points).
+Since $13<\frac32\cdot9$, (Sz) shows that every line meets $B$ in an odd
+number of points. Moreover, if $l$ is a line and $P\in l\setminus B$, then
+each of the other eight lines through $P$ contains a point of $B$ outside
+$l$, so $|B\cap l|\le13-8=5$. Hence:
+\begin{enumerate}
+\item[(B8a)] every line meets $B$ in $1$, $3$ or $5$ points;
+\item[(B8b)] every point of $B$ lies on at least four tangents. Indeed, if a
+point lies on $t$ tangents, take one of them as the line at infinity,
+remove the point and add one affine point on each of the other $t-1$
+tangents. This gives a set of $12+t-1$ affine points meeting every affine
+line, so $t\ge4$ by~(J).
+\end{enumerate}
+A point $Y$ with $\mu(Y)=3$ is a \emph{triple point}, and a plane $\pi$
+with $k(\pi)=3$ is a \emph{triple plane}. For a triple point $Y$, let
+$K_Y$ be the number of ordered pairs of distinct members not through $Y$
+that span the same plane with $Y$.
+
+\begin{lemma}\label{Lemma_q8}
+Let $\mathcal C$ be a covering of $M_2(\F_8)$ with $14$ members. Then
+$\mu,k\le3$. Moreover, for every triple point $Y$, exactly one plane
+through $Y$ contains three members not through $Y$, $K_Y=6$, and every
+member through $Y$ meets $N\in\{2,4\}$ other members. The dual statements
+hold for triple planes, and the relation
+\[
+Y\in\pi,\qquad\mu(Y)=k(\pi)=3,\qquad\text{no member in }\pi\text{
+passes through }Y
+\]
+is a bijection between triple points and triple planes. In particular,
+the numbers $T_{\rm pt}$ of triple points and $T_{\rm pl}$ of triple
+planes are equal.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{Lemma_excess}(i), every good plane $\sigma$ has
+$\mathrm{exc}(\sigma)\le2$, and by Lemma~\ref{Lemma_excess}(ii),
+$\mu,k\le3$. Fix a triple point $Y$, with members $c_1,c_2,c_3$ through
+it, and put $\rho_Y=\langle Y,L\rangle$.
+
+\medskip
+\noindent\textbf{Claim A.} \emph{If $\sigma$ is a good plane through $Y$,
+then $B_{\sigma}=(S\cap\sigma)\cup\{\sigma\cap L\}$ has exactly $13$
+points, every line of $\sigma$ meets it in $1$, $3$ or $5$ points, and
+$Y$ lies on at least four tangents of $B_{\sigma}$, none of which meets
+$L$.}\smallskip
+
+\noindent The point $Y$ uses the whole excess $2$ of $\sigma$, so the
+other eleven members meet $\sigma$ in distinct points different from $Y$,
+and $|B_{\sigma}|=13$. By Lemma~\ref{Lemma_excess}(i), $B_{\sigma}$ is a
+nontrivial blocking set, so (B8a) and (B8b) apply. The line of $\sigma$
+through $Y$ and $\sigma\cap L$ contains two points of $B_{\sigma}$, so it
+is not a tangent.
+
+\medskip
+\noindent\textbf{Claim B.} \emph{$Y$ is the only point of $\rho_Y$ with
+$\mu\ge2$. For $R\in L$ let $k_R$ be the number of members not through $Y$
+that meet $YR\setminus\{Y\}$. Then $k_R=3$ for exactly one $R$, and
+$k_R=1$ for the other eight points $R\in L$.}\smallskip
+
+\noindent For each $R\in L$ choose a plane $\rho\supset L$ other than
+$\rho_Y$ and a free line $n\subset\rho$ through $R$
+(Theorem~\ref{Tm_lacunary}). The plane $\langle Y,n\rangle$ is good and
+contains the line $YR$. Every point of $\rho_Y$ other than $Y$ lies on
+one of the lines $YR$, so a second multiple point in $\rho_Y$ would give
+a good plane with excess at least $3$. Hence the eleven members not
+through $Y$ meet $\rho_Y$ in distinct points, and in a good plane
+$\sigma$ through $YR$ the line $YR$ contains $2+k_R$ points of
+$B_{\sigma}$. By Claim~A, $k_R\in\{1,3\}$. Since $\sum_Rk_R=11$ and $L$
+has nine points, Claim~B follows.
+
+\medskip
+We now project from $Y$ onto a plane, taking the image of $\rho_Y$ as the
+line at infinity. The eleven members not through $Y$ become a multiset
+$\mathcal A$ of affine lines; by Claim~B its total multiplicity is $3$ in
+one \emph{exceptional} direction and $1$ in each of the other eight
+directions. The members $c_i$ become three distinct affine points $A_i$,
+called \emph{marked} points. For an affine point $P$ let $y(P)$ be the
+number of lines of $\mathcal A$ through $P$, and put
+\[
+Z=\{P\notin\{A_1,A_2,A_3\}:y(P)=0\}.
+\]
+An affine line $h$ corresponds to a plane $\tau\ni Y$ other than $\rho_Y$.
+If $h$ has multiplicity $b_h$ in $\mathcal A$ and contains $a_h$ marked
+points, then $k(\tau)=b_h+a_h\le3$. The line $h$ is \emph{good} if $\tau$
+is good. A good line contains no marked point and no line of $\mathcal
+A$, and for $P\in h$ the line $YP$ of $\tau$ contains $1+y(P)$ points of
+$B_{\tau}$. By Claim~A, on a good line every weight $y(P)$ belongs to
+$\{0,2,4\}$, and a good line contains at least four points of $Z$.
+
+\medskip
+\noindent\textbf{Claim C.} \emph{Every affine line through a point of $Z$
+that avoids $A_1,A_2,A_3$ is good.}\smallskip
+
+\noindent Let $\tau\ni Y$ be a plane other than $\rho_Y$ containing no
+member, and put $R=\tau\cap L$. Since $Y$ absorbs the excess $2$,
+$|S\cap\tau|\le12$, and $(S\cap\tau)\cup\{R\}$ is a blocking set with at
+most $13$ points. If it contains no line, then it is a nontrivial blocking
+set with $13=b(8)$ points, hence minimal, and a tangent at $R$ is a free
+line of $\tau$, so $\tau$ is good. Otherwise it contains a line $W$. By
+Lemma~\ref{L_missing}, $R\notin W$, so $W\subseteq S$, and $W$ is not a
+member. If moreover $\tau$ contains a line through $Y$ corresponding to a
+point of $Z$, that line has no point of $S$ other than $Y$, so $W$ passes
+through $Y$.
+
+There is at most one such line $W\subseteq S$ through $Y$. Indeed, each of
+its eight points other than $Y$ lies on a member not through $Y$, so two
+such lines would both meet at least $8+8-11=5$ common members, which would
+then lie in their common plane, contrary to $k\le3$. Assume that $W$
+exists, and let $w$ be its projection. Notice that $w$ is an affine point
+which is not marked, and $y(w)\ge8$. Coincidences in $\mathcal A$ occur
+only in the exceptional direction, so at least six distinct lines of
+$\mathcal A$ pass through $w$. Their points have positive weight, so $Z$
+lies on at most three other lines through $w$. Choose $z\in Z$ and a line
+$h\ni z$ that avoids $w,A_1,A_2,A_3$; at most four of the nine directions
+are excluded. The plane of $h$ contains no member, since $y(z)=0$ and $h$
+has no marked point, and it does not contain $W$. By the first paragraph
+it is good, so $h$ contains four points of $Z$. But $h$ meets the at most
+three lines through $w$ that carry $Z$ in at most three points, a
+contradiction. Therefore $W$ does not exist, and the first paragraph gives
+Claim~C.
+
+\medskip
+\noindent\textbf{Claim D.} \emph{All affine weights $y(P)$ are
+even.}\smallskip
+
+\noindent By Claim~C, for $z\in Z$ at least six lines through $z$ are
+good, and each contains at least three further points of $Z$, so
+$|Z|\ge19$. Assume that $P$ is not marked and $y(P)$ is odd. Then $P$ lies
+on no good line, so by Claim~C every point of $Z$ lies on one of the three
+lines $PA_i$. Each of them contains at most six points of $Z$, which
+contradicts $|Z|\ge19$. Next, for an affine line $h$ in a direction $d$,
+\[
+\sum_{P\in h}y(P)=11-k_d+8b_h,
+\]
+where $k_d\in\{1,3\}$ is the multiplicity of direction $d$. This number
+is even. If some $y(A_i)$ were odd, a line through $A_i$ avoiding the
+other two marked points would have an odd weight sum, a contradiction.
+
+\medskip
+For $n$ distinct lines of $\PG(2,8)$ with point weights $v(P)$ (the number
+of these lines through $P$) we have the moment identities $\sum_Pv(P)=9n$
+and $\sum_Pv(P)(v(P)-1)=n(n-1)$. If $n=10$ and all weights are even, they
+give $\sum_Pv(P)(v(P)-2)=0$, so all weights lie in $\{0,2\}$, and the ten
+lines form a dual hyperoval. The three lines of $\mathcal A$ in the
+exceptional direction have one of the multiplicity patterns $2+1$,
+$1+1+1$ or $3$.
+
+\medskip
+\noindent\textbf{Claim E.} \emph{The patterns $2+1$ and $1+1+1$ do not
+occur.}\smallskip
+
+\noindent Assume first the pattern $2+1$, and remove the two copies of the
+doubled line $d$. The remaining nine lines of $\mathcal A$, one in each
+direction, together with the line at infinity, are ten distinct lines
+with even weights, so they form a dual hyperoval. Hence their eight affine
+intersections with $d$ fall into four points, and after restoring $d$
+these four points have weight $4$, while every other affine weight is at
+most $2$. In each ordinary direction, four parallel lines avoid the four
+points of weight $4$, and none of them belongs to $\mathcal A$, since the
+line of $\mathcal A$ in that direction meets $d$ in a point of weight
+$4$. Such a line has weight sum $10$, so it has five points of weight $2$
+and three points of weight $0$. If it avoided the marked points, it would
+be good by Claim~C and would contain four points of $Z$. So all four lines
+meet one of the three marked points, which is impossible.
+
+Assume next the pattern $1+1+1$. Then the eleven lines of $\mathcal A$ are
+distinct, and together with the line at infinity they form twelve
+distinct lines with even weights. Writing $n_j$ for the number of points
+of weight $j$, the moment identities give
+\[
+n_4+3n_6+6n_8+10n_{10}+15n_{12}=3.
+\]
+The exceptional point at infinity has weight $4$, so no weight exceeds $4$
+and exactly two affine points have weight $4$. In an ordinary direction at
+least six lines avoid these two points, only one of them belongs to
+$\mathcal A$, and at most three meet a marked point. A remaining line has
+five points of weight $2$ and three of weight $0$, and it is good by
+Claim~C, a contradiction.
+
+\medskip
+So the exceptional direction carries one line $d$ with multiplicity $3$.
+It represents the unique plane $\pi\ni Y$ that contains three members not
+through $Y$. Since $k\le3$, the plane $\pi$ contains no $c_i$, so the
+marked points lie outside $d$. Removing two copies of $d$ and adding the
+line at infinity gives ten distinct lines with even weights, so all their
+weights are $0$ or $2$. In particular $y(A_i)\in\{0,2\}$, and
+$N(c_i)=2+y(A_i)\in\{2,4\}$. The only coincident lines of $\mathcal A$ are
+the three copies of $d$, so $K_Y=3\cdot2=6$.
+
+Finally, duality preserves the covering property and exchanges $\mu$ and
+$k$. So each triple plane contains exactly one triple point lying on none
+of its members. This is the same incidence relation as the one assigning
+$\pi$ to $Y$, so the two assignments are inverse bijections.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{Tm_main}]
+The canonical set $D_0$ shows $\kappa\le\gamma_t\le15$, and $\gamma=\kappa$
+in characteristic two~\cite[Proposition~3.1]{DS1}. By
+Proposition~\ref{Prop_upper_lower} it remains to show that there is no
+covering $\mathcal C$ with $14$ members. Assume to the contrary that such a
+covering exists, and put $\mathcal M=\mathcal C\cup\{L\}$. For a line
+$u\notin\mathcal M$ let $i(u)\ge1$ be the number of lines of $\mathcal M$
+meeting $u$, let $\epsilon(u)=1$ if $u$ meets $L$ and $\epsilon(u)=0$
+otherwise, and put $f(i)=(i-1)(i-3)(i-4)$, which is nonnegative for every
+integer $i\ge1$. For a member $v$ let $p_v$ be the number of triple points
+on $v$ and $l_v$ the number of triple planes containing $v$. Then
+$2p_v\le N(v)$ and $2l_v\le N(v)$, and if $p_v+l_v>0$, then
+$N(v)\in\{2,4\}$ by Lemma~\ref{Lemma_q8}. Moreover
+$\sum_vp_v=3T_{\rm pt}=3T_{\rm pl}=\sum_vl_v$.
+
+\medskip
+\noindent\textbf{Step 1: the count.} Write
+$f(i)=(i)_3-5(i)_2+12i-12$, where $(a)_k=a(a-1)\cdots(a-k+1)$, and
+$S_k=\sum_{u\notin\mathcal M}(i(u))_k$, so that
+$\sum_uf(i(u))=S_3-5S_2+12S_1-12S_0$. We use the following numbers of
+lines of $\PG(3,8)$. There are $65\cdot73=4745$ lines, and every line
+meets $648$ other lines. Two skew lines have $81$ common transversals, and
+two intersecting lines have $135$ common transversals other than
+themselves. Three lines with no, one or two intersecting pairs have $9$,
+$17$ and $16$ common transversals. Three pairwise intersecting lines are
+concurrent or coplanar; if they are concurrent but not coplanar, or
+coplanar but not concurrent, they have $70$ common transversals, and if
+they form a pencil (concurrent and coplanar), they have $134$. For
+instance, the common transversals of three concurrent, noncoplanar lines
+through $Y$ are exactly the other lines through $Y$, and there are
+$q^2+q-2=70$ of them.
+
+Let $t_0,t_1,t_2$ be the numbers of triples of members of $\mathcal M$
+with $0,1,2$ intersecting pairs, and let $t_{\rm c}$, $t_{\rm p}$ and
+$t_{\rm cp}$ be the numbers of pairwise intersecting triples that are
+concurrent only, coplanar only, or a pencil. Since $L$ is skew to all
+members, the triples containing $L$ have at most one intersecting pair.
+Counting, for each intersecting pair, the third lines of $\mathcal M$, and,
+for each member $v$, the pairs of members meeting $v$, we obtain
+\[
+t_1+2t_2+3t_3=13J,\qquad t_2+3t_3=\sum_v\binom{N(v)}2,
+\qquad t_0+t_1+t_2+t_3=\binom{15}3,
+\]
+where $t_3=t_{\rm c}+t_{\rm p}+t_{\rm cp}$. Since $\mu,k\le3$, every triple
+point carries exactly one concurrent triple and every triple plane exactly
+one coplanar triple, so $t_{\rm c}+t_{\rm cp}=T_{\rm pt}$ and
+$t_{\rm p}+t_{\rm cp}=T_{\rm pl}$. Now
+\begin{align*}
+S_0&=4745-15,\qquad S_1=15\cdot648-2J,\\
+S_2&=81(15\cdot14-2J)+135\cdot2J-\sum_vN(v)(N(v)-1),\\
+S_3&=6\bigl(9t_0+17t_1+16t_2+70(t_{\rm c}+t_{\rm p})+134t_{\rm cp}\bigr)
+-\sum_vN(v)(N(v)-1)(N(v)-2),
+\end{align*}
+where the subtracted sums remove the transversals that belong to
+$\mathcal M$. Substituting $t_0,t_1,t_2$ from the three relations and
+$J=\frac12\sum_vN(v)$, we obtain
+\begin{equation}\label{For_count8}
+\sum_{u\notin\mathcal M}f(i(u))=-600+\sum_{v\in\mathcal C}b(N(v))
++384\,(T_{\rm pt}+T_{\rm pl}),
+\end{equation}
+where $b(N)=30N-22N(N-1)-N(N-1)(N-2)$. The constant is
+$15\cdot14\cdot13\cdot9-5\cdot15\cdot14\cdot81+12(15\cdot648+15-4745)=-600$.
+A pencil is counted once in $T_{\rm pt}$ and once in $T_{\rm pl}$, in
+accordance with its weight $768=2\cdot384$.
+
+\medskip
+\noindent\textbf{Step 2: claims and refunds.} To a triple point on $u$ we
+assign the claim $P(i,\epsilon)=\frac52(i-3)(i-4)+2\epsilon(i-4)$, and to a
+triple plane containing $u$ the claim $H(i)=\frac{15}2(i-4)$. If a triple
+point and a triple plane on $u$ share $d\ge1$ members, we refund
+$\Lambda_d(i)=H(i)-V_d(i)$, where
+\[
+V_1(i)=\frac{10i-41}3,\qquad V_2(i)=4i-20,\qquad V_3(i)=0.
+\]
+Let $\Phi(u)$ be $f(i(u))$ minus all claims plus all refunds. We first
+show that $\Phi(u)\ge0$. Several refunds to the same plane may be replaced
+by a single refund, since $2\Lambda_1-\Lambda_2=\frac{29i-136}6\ge0$ for
+$i\ge7$ and $\Lambda_1+\Lambda_2-\Lambda_3=\frac{i+22}6\ge0$ for $i\ge6$,
+and these are the only values of $i$ for which such incidences are
+possible. After this replacement, let $a$ be the number of triple points on
+$u$, $h$ the number of triple planes through $u$ sharing no member with
+them, and $r$ and $s$ the numbers of triple planes sharing one and two
+members, respectively; planes sharing three members carry the claim
+$V_3=0$. A member meeting $u$ meets it in one point and spans one plane
+with it, so the stars at the triple points are pairwise disjoint, the
+triples of members in the triple planes are pairwise disjoint, and the
+shared members belong to the stars. With $T=i-\epsilon$ we obtain
+\[
+3a+3h+2r+s\le T,\qquad r+2s\le3a,
+\]
+and $r>0$ requires $T\ge5$, while $s>0$ requires $T\ge4$. Maximising
+$aP+hH+rV_1+sV_2$ under these constraints for each $1\le i\le15$ and
+$\epsilon\in\{0,1\}$ shows that the total claim never exceeds $f(i)$;
+among positive claims, equality holds only for
+$(i,\epsilon)\in\{(5,0),(6,0),(7,1)\}$, with values $8$, $30$ and $72$. For
+$i\le4$ all admissible claims are nonpositive. Thus $\Phi(u)\ge0$ for
+every $u$.
+
+\medskip
+\noindent\textbf{Step 3: summing the claims.} For a triple point $Y$,
+every ordered pair of distinct members not through $Y$ has one common
+transversal through $Y$, and eight more when the two members span the
+same plane with $Y$. This gives the star identity
+\[
+\sum_{u\notin\mathcal M,\,Y\in u}(i-3)(i-4)=12\cdot11+8K_Y
+-\sum_{v\in\mathcal C,\,Y\in v}(N(v)-2)(N(v)-3),
+\]
+and similarly $\sum_{u\notin\mathcal M,\,Y\in u}\epsilon(u)(i-4)=11$.
+Since $K_Y=6$, the total claim of $Y$ is
+$472-\frac52\sum_{v\ni Y}(N(v)-2)(N(v)-3)$. For a triple plane $\pi$,
+counting incidences in $\pi$ gives
+$\sum_{u\subset\pi,\,u\notin\mathcal M}(i-4)=44-\sum_{v\subset\pi}N(v)$.
+Let $Y$ be a triple point in a triple plane $\pi$ sharing $d$ members. A
+refund $r_0+r_1i$ is paid on the $9-d$ nonmember lines through $Y$ in
+$\pi$. The $6-d$ members through $Y$ or in $\pi$ meet all of them, and
+each of the other $8+d$ members and $L$ meets exactly one line of this
+pencil, unless that line is a common member. Distributing the total refund
+equally among the $d$ common members, a common member $v$ with $N(v)=N$
+receives
+\[
+\frac{(9-d)(r_0+r_1(6-d))+r_1(9+d)}d-r_1(N+d-5),
+\]
+which for our three refunds equals
+\[
+Z_1(N)=\frac{566-25N}6,\qquad Z_2(N)=\frac{175-14N}4,\qquad
+Z_3(N)=30-\frac{15N}2 .
+\]
+Distributing also the claims of triple points and triple planes, and the
+term $384(T_{\rm pt}+T_{\rm pl})$, equally among the three members
+involved, (\ref{For_count8}) turns into the exact identity
+\[
+\sum_{u\notin\mathcal M}\Phi(u)=-600+\sum_{v\in\mathcal C}c(v),
+\]
+where
+\[
+c(v)=b(N)+p\Bigl(-\frac{88}3+\frac52(N-2)(N-3)\Bigr)
++l\Bigl(18+\frac{15N}2\Bigr)+\sum_{j,k}Z_{d_{jk}}(N),
+\]
+$N=N(v)$, $p=p_v$, $l=l_v$, and the $p\times l$ matrix $(d_{jk})$ records
+the numbers of members shared by the $j$-th triple point and the $k$-th
+triple plane on $v$, so that $1\le d_{jk}\le3$. Put $x_{jk}=d_{jk}-1$. The
+members meeting $v$ through different triple points, and those in
+different triple planes, are disjoint, so
+\[
+\sum_kx_{jk}\le2,\qquad\sum_jx_{jk}\le2,\qquad
+\sum_{j,k}x_{jk}\ge2p+2l-N.
+\]
+
+\medskip
+\noindent\textbf{Step 4: the contradiction.} Add $48(p_v-l_v)$ to $c(v)$;
+by Lemma~\ref{Lemma_q8} the total correction is zero. If $p_v=l_v=0$, the
+corrected cost is $b(N)\le30$. Otherwise $N\in\{2,4\}$, and maximising
+over the admissible matrices $(x_{jk})$ gives the following maxima of the
+corrected cost (rows indexed by $p$, columns by $l$):
+\[
+\begin{array}{c|rr}
+N=2&l=0&l=1\\\hline
+p=0&16&1\\
+p=1&104/3&104/3
+\end{array}
+\qquad\qquad
+\begin{array}{c|rrr}
+N=4&l=0&l=1&l=2\\\hline
+p=0&-168&-168&-168\\
+p=1&-433/3&-200/3&-200/3\\
+p=2&-362/3&-43&104/3
+\end{array}
+\]
+For example, if $N=4$ and $p=l=2$, all row and column sums of $(x_{jk})$
+equal $2$, and the maximum $104/3$ is attained at
+$\left(\begin{smallmatrix}0&2\\2&0\end{smallmatrix}\right)$. Hence every
+corrected member cost is at most $104/3$, and
+\[
+0\le\sum_{u\notin\mathcal M}\Phi(u)\le-600+14\cdot\frac{104}3=-\frac{344}3<0,
+\]
+a contradiction. Therefore $\kappa(M_2(\F_8))=15$, and the remaining
+equalities follow as noted at the beginning of the proof.
+\end{proof}
+
+\begin{remark}[verification of the arithmetic]
+The script \texttt{scripts/q8\_constants.py} re-checks in exact rational
+arithmetic: the properties of $B_0$ in (B8); all transversal numbers of
+Step~1, by brute force over the $4745$ lines of $\PG(3,8)$; the identity
+(\ref{For_count8}) as an algebraic identity in $N(v)$, $t_{\rm c}$,
+$t_{\rm p}$, $t_{\rm cp}$; the refund identities and the maximisation of
+Step~2 including its equality cases; the constants $472$, $44$, $-88/3$,
+$18$ and the formulas for $Z_d(N)$ in Step~3; and both tables of
+Step~4. The script \texttt{scripts/pg28\_blocking\_bound.py} confirms
+$b(8)\ge13$.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{BB} A.~Blokhuis, A.~E. Brouwer, Blocking sets in Desarguesian
+projective planes, \emph{Bull. London Math. Soc.} \textbf{18} (1986)
+132--134.
+
+\bibitem{BS} A.~E. Brouwer, A.~Schrijver, The blocking number of an affine
+space, \emph{J. Combin. Theory Ser. A} \textbf{24} (1978) 251--253.
+
+\bibitem{Br70} A.~A. Bruen, Baer subplanes and blocking sets, \emph{Bull.
+Amer. Math. Soc.} \textbf{76} (1970) 342--344.
+
+\bibitem{DS1} D.~Dol\v{z}an, R.~\v{S}krekovski, Domination versus covering
+in total graphs of finite rings, manuscript (2026).
+
+\bibitem{DS2} D.~Dol\v{z}an, R.~\v{S}krekovski, Covering $2\times2$
+matrices over finite fields by translates of the singular matrices,
+manuscript (2026).
+
+\bibitem{IZ} S.~Innamorati, F.~Zuanni, Minimum blocking configurations,
+\emph{J. Geom.} \textbf{55} (1996) 86--98.
+
+\bibitem{Ja} R.~E. Jamison, Covering finite fields with cosets of
+subspaces, \emph{J. Combin. Theory Ser. A} \textbf{22} (1977) 253--266.
+
+\bibitem{PS} F.~Pambianco, L.~Storme, Minimal blocking sets in $\PG(2,9)$,
+\emph{Ars Combin.} \textbf{89} (2008) 223--234.
+
+\bibitem{Sz} T.~Sz\H{o}nyi, Blocking sets in Desarguesian affine and
+projective planes, \emph{Finite Fields Appl.} \textbf{3} (1997) 187--202.
+
+\end{thebibliography}
+
+\end{document}

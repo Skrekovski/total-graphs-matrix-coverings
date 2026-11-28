@@ -1,0 +1,40 @@
+p = 3 sets tested 306 all uncovered sets nonempty; mechanism:
+     D0 minus one: fires 5
+     dominating set of [DS1, Prop. 2.1]: fires 1
+     p triangular + random: fires 56
+     p with common column + random: fires 56
+     perturbed D0 / dominating: fires 62
+     random: fires 66
+     upper triangular: fires 60
+p = 5 sets tested 310 all uncovered sets nonempty; mechanism:
+     D0 minus one: fires 9
+     dominating set of [DS1, Prop. 2.1]: fires 1
+     p triangular + random: fires 62
+     p with common column + random: fires 46
+     perturbed D0 / dominating: fires 66
+     random: fires 63
+     upper triangular: fires 63
+p = 7 sets tested 214 all uncovered sets nonempty; mechanism:
+     D0 minus one: fires 13
+     dominating set of [DS1, Prop. 2.1]: fires 1
+     p triangular + random: fires 53
+     p with common column + random: fires 30
+     perturbed D0 / dominating: fires 39
+     random: fires 40
+     upper triangular: fires 38
+p = 11 sets tested 82 all uncovered sets nonempty; mechanism:
+     D0 minus one: fires 21
+     dominating set of [DS1, Prop. 2.1]: fires 1
+     p triangular + random: fires 12
+     p with common column + random: fires 9
+     perturbed D0 / dominating: fires 15
+     random: fires 16
+     upper triangular: fires 8
+p = 13 sets tested 46 all uncovered sets nonempty; mechanism:
+     D0 minus one: fires 25
+     dominating set of [DS1, Prop. 2.1]: fires 1
+     p triangular + random: fires 9
+     p with common column + random: fires 4
+     perturbed D0 / dominating: fires 1
+     random: fires 2
+     upper triangular: fires 4

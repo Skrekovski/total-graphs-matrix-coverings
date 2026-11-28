@@ -1,0 +1,16 @@
+obnf q=4 m=7 kappa2=7 mergebudget=0 STAR=0 cfg=cfg/cfg_q4_m7.txt range 0..1073741824
+cfg 0 [0 1 66 67 70 74 78] R:64(31343 nodes) G:1(30593) J:566 nodes, hyp0-solutions 64, coverings 0  time 0.11+0.00s
+cfg 1 [0 1 4 99 101 104 110] R:64(30743 nodes) G:1(29942) J:534 nodes, hyp0-solutions 64, coverings 0  time 0.12+0.00s
+cfg 2 [0 24 52 65 89 130 239] R:64(57746 nodes) G:64(57746) J:62116 nodes, hyp0-solutions 127, coverings 0  time 0.27+0.11s
+cfg 3 [0 24 65 117 130 174 195] R:64(56978 nodes) G:64(56978) J:33028 nodes, hyp0-solutions 127, coverings 0  time 0.30+0.08s
+cfg 4 [0 21 42 65 108 139 242] R:64(46994 nodes) G:1(46868) J:1438 nodes, hyp0-solutions 64, coverings 0  time 0.21+0.00s
+cfg 5 [0 21 24 65 117 174 195] R:1(37604 nodes) G:64(38498) J:1342 nodes, hyp0-solutions 64, coverings 0  time 0.17+0.00s
+cfg 6 [0 20 27 30 65 190 235] R:1(19076 nodes) G:64(20162) J:574 nodes, hyp0-solutions 64, coverings 0  time 0.07+0.00s
+cfg 7 [0 1 2 67 71 75 79] R:64(30068 nodes) G:1(29942) J:534 nodes, hyp0-solutions 64, coverings 0  time 0.12+0.00s
+cfg 8 [0 1 2 3 4 8 13] R:67(8096 nodes) G:1(7616) J:107 nodes, hyp0-solutions 67, coverings 0  time 0.03+0.00s
+cfg 9 [0 1 2 3 4 8 12] R:127(8156 nodes) G:1(7616) J:359 nodes, hyp0-solutions 127, coverings 0  time 0.03+0.01s
+cfg 10 [0 20 27 30 65 180 228] R:1(19076 nodes) G:4(20042) J:58 nodes, hyp0-solutions 4, coverings 0  time 0.07+0.00s
+cfg 11 [0 21 24 65 120 163 206] R:1(37604 nodes) G:64(38498) J:1342 nodes, hyp0-solutions 64, coverings 0  time 0.15+0.00s
+cfg 12 [0 21 65 108 130 139 242] R:1(37652 nodes) G:64(38546) J:1006 nodes, hyp0-solutions 64, coverings 0  time 0.15+0.00s
+cfg 13 [0 21 45 65 84 179 202] R:64(57746 nodes) G:64(57746) J:62116 nodes, hyp0-solutions 127, coverings 0  time 0.27+0.11s
+DONE q=4 m=7 cfgs 0..13: J-nodes 165120 hyp0-solutions 1091 coverings 0 star-rejected 0 time 2.4s

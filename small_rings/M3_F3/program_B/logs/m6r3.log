@@ -1,0 +1,24 @@
+n=3 m=6 R=3 N=19683 singular=8451
+gens=300 tries=300 admissible d3 reps=21
+orbit 0 rep=6666 rank=2 size=234: found=0 nodes=50270356 lastcalls=50261904 time=47s
+orbit 1 rep=13286 rank=3 size=1: found=0 nodes=50272948 lastcalls=50264496 time=54s
+orbit 2 rep=13309 rank=3 size=234: found=0 nodes=50272732 lastcalls=50264280 time=48s
+orbit 3 rep=16120 rank=3 size=234: found=0 nodes=50270356 lastcalls=50261904 time=52s
+orbit 4 rep=16141 rank=2 size=1872: found=0 nodes=50633908 lastcalls=50625456 time=57s
+orbit 5 rep=16975 rank=3 size=864: found=0 nodes=50271004 lastcalls=50262552 time=67s
+orbit 6 rep=17663 rank=3 size=104: found=0 nodes=50272948 lastcalls=50264496 time=74s
+orbit 7 rep=17990 rank=3 size=1404: found=0 nodes=50394286 lastcalls=50385834 time=62s
+orbit 8 rep=17998 rank=3 size=1404: found=0 nodes=50270356 lastcalls=50261904 time=51s
+orbit 9 rep=19047 rank=3 size=1248: found=0 nodes=50270356 lastcalls=50261904 time=57s
+orbit 10 rep=19049 rank=3 size=1404: found=0 nodes=50638744 lastcalls=50630292 time=51s
+orbit 11 rep=19050 rank=3 size=208: found=0 nodes=50270356 lastcalls=50261904 time=46s
+orbit 12 rep=19104 rank=2 size=1404: found=0 nodes=50270356 lastcalls=50261904 time=47s
+orbit 13 rep=19105 rank=3 size=1872: found=0 nodes=50443858 lastcalls=50435406 time=52s
+orbit 14 rep=19107 rank=3 size=702: found=0 nodes=50270356 lastcalls=50261904 time=53s
+orbit 15 rep=19112 rank=3 size=1872: found=0 nodes=50443858 lastcalls=50435406 time=55s
+orbit 16 rep=19145 rank=3 size=624: found=0 nodes=50270788 lastcalls=50262336 time=54s
+orbit 17 rep=19163 rank=3 size=864: found=0 nodes=50271004 lastcalls=50262552 time=48s
+orbit 18 rep=19165 rank=3 size=864: found=0 nodes=50270356 lastcalls=50261904 time=56s
+orbit 19 rep=19167 rank=3 size=1404: found=0 nodes=50270788 lastcalls=50262336 time=56s
+orbit 20 rep=19168 rank=3 size=864: found=0 nodes=50270788 lastcalls=50262336 time=55s
+DONE n=3 m=6 R=3 orbits 0..20: TOTAL found=0 nodes=1056890502 time=1142s

@@ -1,0 +1,31 @@
+n=3 q=3 m=5 part=A  |M|=19683 singular=8451 invertible=11232
+universe 11231, candidates 11231, |T[x]| min 3888 max 4942
+tables built 3.5s
+level 1: x0=0, 4941 candidates in 10 orbits
+  level2: |H|=192 x1=6561 |Stab_H(x1)|=192 |K|=4698 orbits=94
+orbit 0 rep 82 size 117: sols 0 nodes 1 94 8 0  0.1s
+  level2: |H|=192 x1=6642 |Stab_H(x1)|=192 |K|=3855 orbits=80
+orbit 1 rep 1 size 117: sols 0 nodes 1 80 2 0  0.1s
+  level2: |H|=24 x1=6596 |Stab_H(x1)|=24 |K|=3835 orbits=401
+orbit 2 rep 35 size 936: sols 0 nodes 1 401 11 0  0.2s
+  level2: |H|=24 x1=7200 |Stab_H(x1)|=24 |K|=3459 orbits=366
+orbit 3 rep 37 size 936: sols 0 nodes 1 366 6 0  0.2s
+  level2: |H|=22464 x1=830 |Stab_H(x1)|=216 |K|=3241 orbits=57
+orbit 4 rep 0 size 1: sols 0 nodes 1 57 3 0  5.9s
+  level2: |H|=216 x1=6646 |Stab_H(x1)|=216 |K|=3241 orbits=57
+orbit 5 rep 3 size 104: sols 0 nodes 1 57 2 0  0.0s
+  level2: |H|=32 x1=6561 |Stab_H(x1)|=32 |K|=3432 orbits=279
+orbit 6 rep 31 size 702: sols 0 nodes 1 279 5 0  0.1s
+  level2: |H|=32 x1=6561 |Stab_H(x1)|=32 |K|=3072 orbits=252
+orbit 7 rep 32 size 702: sols 0 nodes 1 252 5 0  0.1s
+  level2: |H|=32 x1=6561 |Stab_H(x1)|=32 |K|=2712 orbits=225
+orbit 8 rep 33 size 702: sols 0 nodes 1 225 5 0  0.1s
+  level2: |H|=36 x1=6886 |Stab_H(x1)|=36 |K|=2485 orbits=196
+orbit 9 rep 36 size 624: sols 0 nodes 1 196 7 0  0.1s
+level-2 orbits total 2007
+r2 nodes pruned 1957, big candidates total 54
+RESULT NONE  solutions=0  total 10.3s
+
+real	0m16.069s
+user	0m10.260s
+sys	0m0.089s

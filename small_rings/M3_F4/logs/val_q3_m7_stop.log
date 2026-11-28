@@ -1,0 +1,2 @@
+obnf q=3 m=7 kappa2=5 mergebudget=2 STAR=0 cfg=cfg/cfg_q3_m7.txt range 0..1073741824
+COVERING (verify=1 star=1): 6561 6620 6725 6986 7220 6756 6643  [sigma rho gamma u: (0,0,0,1) (16,0,0,1) (28,0,0,1) (28,0,5,1) (28,0,7,1) (48,0,0,1) (56,0,0,1)]

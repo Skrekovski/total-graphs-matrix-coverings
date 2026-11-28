@@ -1,0 +1,5 @@
+verified r=1: 4 orbits, 30 possible third centres
+verified r=2: 16 orbits, 1576 possible third centres
+verified r=3: 41 orbits, 31424 possible third centres
+verified r=4: 34 orbits, 65536 possible third centres
+VERIFIED: kappa(M_4(F_2)) = gamma = gamma_t = 5; no cover with <=4 centres.

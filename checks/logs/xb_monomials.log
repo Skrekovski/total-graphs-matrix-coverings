@@ -1,0 +1,7 @@
+monomials of H: 18   interior (all exponents <= 8): 1
+digit sums (B_0,B_1) of the interior monomials: [(0, 5)]
+sample interior monomials: [(6, 3, 6)]
+
+real	0m0.026s
+user	0m0.014s
+sys	0m0.006s
